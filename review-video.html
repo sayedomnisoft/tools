@@ -285,6 +285,18 @@ window.gSrc=(function(){try{var q=new URLSearchParams(location.search),s=q.get('
 if(!window.__redir){try{gtag('event','review_view',{source:window.gSrc,page:'video'});gtag('event','vsl_page_view',{source:window.gSrc,page:'video',screen:(window.matchMedia&&matchMedia('(min-width:1000px)').matches)?'desktop':'mobile'});}catch(e){}}</script>
 <script src="/config.js"></script><script src="/track.js" defer></script><script src="/gantry-ui.js" defer></script>
 <meta name="gantry-checked" content="2026-11-10">
+<style id="resp-2026-11-30">
+/* 2026-11-30 responsive polish (mobile + desktop): tap targets, compact privacy notice on phones */
+.foot nav a, .foot a[href*="privacy"], a.back, .faq a, .vsl-sound, .ht-all { display: inline-flex; align-items: center; min-height: 44px; }
+.foot nav { display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 0; }
+.mark { min-height: 44px; }
+.ht-arr { width: 44px !important; height: 44px !important; margin-top: -22px !important; }
+@media (max-width: 899px) {
+  #gantry-notice { font-size: 13px !important; line-height: 1.4 !important; padding: 10px 12px !important; left: 10px !important; right: 10px !important; max-width: none !important; }
+  #gantry-notice > div { margin-top: 6px !important; }
+  #gantry-notice button { min-height: 40px; padding-left: 18px !important; padding-right: 18px !important; }
+}
+</style>
 </head>
 <body>
 <header class="wrap top">
