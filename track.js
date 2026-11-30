@@ -320,3 +320,22 @@
     if (a && /cal\.com\/sayed\.r|review\.html/.test(h)) window.gantryLead('review_click');
   }, true);
 })();
+
+/* 30 Nov 2026 PageSpeed: the newsletter embed in the gate modal loads only when the modal opens (it pulled about 2.3 MB of Substack app on every tool page). */
+(function () {
+  function hydrate() {
+    var fs = document.querySelectorAll('iframe[data-src]');
+    for (var i = 0; i < fs.length; i++) {
+      var f = fs[i];
+      if (f.closest && f.closest('.hidden')) continue;
+      f.src = f.getAttribute('data-src'); f.removeAttribute('data-src');
+    }
+  }
+  function watch() {
+    var g = document.getElementById('gate');
+    if (!g || !window.MutationObserver) return;
+    hydrate();
+    new MutationObserver(hydrate).observe(g, { attributes: true, attributeFilter: ['class'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+})();
