@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>InvoiceNow IRSP List: Solution Providers vs Access Points</title>
-<meta name="description" content="The IMDA InvoiceNow IRSP list has 209 accredited InvoiceNow-Ready Solution Providers and 47 Access Point Providers. They do different jobs. Check whether your software (Xero, QuickBooks, AutoCount, Zoho, NetSuite, Odoo) is listed before you pay for either.">
+<meta name="description" content="The IMDA InvoiceNow IRSP list has 82 accredited InvoiceNow-Ready Solution Providers plus 222 resellers, and there are 51 Access Point Providers. They do different jobs. Check whether your software (Xero, QuickBooks, AutoCount, Zoho, NetSuite, Odoo) is listed before you pay for either.">
 <meta property="og:title" content="InvoiceNow IRSP List: Solution Providers vs Access Points">
-<meta property="og:description" content="209 solution providers, 47 access points, two different jobs. Most businesses only need one.">
+<meta property="og:description" content="82 solution providers, 222 resellers, 51 access points, two different jobs. Most businesses only need one.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://tools.gantry.work/og-invoicenow-providers.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -56,12 +56,12 @@
 
   <div class="two">
     <div class="box">
-      <div class="cnt">209</div>
+      <div class="cnt">82</div>
       <div class="lbl">SOLUTION PROVIDERS (IRSP)</div>
       <div class="d">Accounting and ERP software that can generate and send compliant e-invoices. If your books already live in one of these, this is your route.</div>
     </div>
     <div class="box">
-      <div class="cnt">47</div>
+      <div class="cnt">51</div>
       <div class="lbl">ACCESS POINT PROVIDERS (AP)</div>
       <div class="d">The plumbing. They carry documents across the Peppol network. If your system is custom or not on the IRSP list, you connect through one of these.</div>
     </div>
@@ -76,8 +76,8 @@
       <label for="route">Where do your invoices come from today?</label>
       <select id="route">
         <option value="">Select…</option>
-        <option value="listed">A named accounting package — Xero, ABSS, AutoCount, Sage, SAP, Odoo, Dynamics…</option>
-        <option value="notlisted">A package that is not on the accredited list — QuickBooks, NetSuite, Zoho…</option>
+        <option value="listed">A named accounting package: Xero, QuickBooks Online, ABSS, AutoCount, Sage, SAP, Odoo, Dynamics…</option>
+        <option value="notlisted">A package that is not on the accredited list: NetSuite, Zoho…</option>
         <option value="custom">An in-house or custom-built system</option>
         <option value="manual">Word, Excel, or a PDF template</option>
       </select>
@@ -95,7 +95,7 @@
   </ul>
 
   <h2>A note on the seventy Xero resellers</h2>
-  <p class="body">If the market feels crowded, that is because it is. Of the 209 accredited solution providers, entries 140 to 209 are accounting firms reselling Xero — around seventy businesses offering the same underlying product. That is not a criticism of any of them, but it does explain why every search for InvoiceNow help returns a wall of near-identical offers.</p>
+  <p class="body">If the market feels crowded, that is because it is. On the 10 November 2026 list, 73 of the 222 listed resellers (entries 150 to 222 of the reseller table) are accounting firms reselling Xero: more than seventy businesses offering the same underlying product. That is not a criticism of any of them, but it does explain why every search for InvoiceNow help returns a wall of near-identical offers.</p>
   <p class="body">The practical implication: if you already use Xero, you may not need to buy anything. Switching on e-invoicing inside Xero is a settings task. Pay for help when your invoicing is genuinely unusual — multiple entities, heavy credit notes, or an external billing system feeding your ledger — not by default.</p>
 
   <h2>Start from your own position</h2>
@@ -104,7 +104,7 @@
     <a class="primary" style="display:inline-block;text-decoration:none;padding:13px 22px;margin-right:8px" href="invoicenow-software.html">Check your software →</a>
   </p>
 
-  <p class="disclaim">Counts taken from IMDA's accredited InvoiceNow-Ready Solution Provider list dated 17 September 2026 (209 entries) and Access Point Provider list dated 9 September 2026 (47 entries). Both change regularly — check the current lists via IRAS before committing. Independent guide, not advice, and not affiliated with IRAS or IMDA.</p>
+  <p class="disclaim">Counts taken from IMDA's accredited InvoiceNow-Ready Solution Provider list updated as of 10 November 2026 (82 solution providers and 222 resellers) and Access Point Provider list updated as of 4 November 2026 (51 entries), both read on 30 November 2026. Both change regularly, so check the current lists via IRAS before committing. Independent guide, not advice, and not affiliated with IRAS or IMDA.</p>
 
   <div class="footer">
     <a href="invoicenow-deadline.html">Deadline calculator</a> · <a href="invoicenow-software.html">Is my software ready?</a> · <a href="invoicenow-free.html">Free packages</a> · <a href="invoicenow-grants.html">Grants</a> · <a href="index.html">All tools</a> · <a href="https://www.gantry.work">The Gantry</a>
@@ -136,7 +136,7 @@ const R={
  notlisted:{t:'AN ACCESS POINT, OR A SECOND SOLUTION',
    b:'Your package is not on the accredited list, so it cannot transmit to IRAS on its own. Two routes: connect it to an accredited Access Point Provider, or run an accredited package alongside it — several are free of charge. Price the manual effort of any workaround honestly before you accept it.'},
  custom:{t:'AN ACCESS POINT PROVIDER',
-   b:'This is exactly what the 47-provider Access Point list is for. You keep your system and connect it to the network through an accredited AP, which handles delivery and the IRAS leg. Scope the field mapping against the SG PINT billing format specifically, not generic Peppol.'},
+   b:'This is exactly what the 51-provider Access Point list is for. You keep your system and connect it to the network through an accredited AP, which handles delivery and the IRAS leg. Scope the field mapping against the SG PINT billing format specifically, not generic Peppol.'},
  manual:{t:'A SOLUTION PROVIDER — START FREE',
    b:'If you are invoicing from Word, Excel or a PDF template, you need software that can produce a structured e-invoice. Start with the free-of-charge packages: for a smaller GST-registered business the cost of compliance here can genuinely be zero. <a href="invoicenow-free.html">See the 13 free packages</a>.'}
 };
@@ -146,7 +146,7 @@ sel.addEventListener('change',()=>{
   out.innerHTML = r ? '<div class="res"><div class="t">'+r.t+'</div>'+r.b+'</div>' : '';
 });
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"InvoiceNow Solution Providers vs Access Points","url":"https://tools.gantry.work/invoicenow-providers.html","author":{"@id":"https://tools.gantry.work/#sayed"},"publisher":{"@id":"https://tools.gantry.work/#sayed"},"inLanguage":"en-SG","isAccessibleForFree":true,"about":{"@type":"Thing","name":"GST InvoiceNow Requirement"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an InvoiceNow-Ready Solution Provider?","acceptedAnswer":{"@type":"Answer","text":"Accounting or ERP software accredited by IMDA to generate and send compliant e-invoices. There are 209 on the list as of 17 September 2026. If your books already live in one of these, it is usually your route to compliance."}},{"@type":"Question","name":"What is an InvoiceNow Access Point Provider?","acceptedAnswer":{"@type":"Answer","text":"A provider that carries documents across the Peppol network — the delivery layer. There are 47 accredited Access Point Providers. Businesses running custom or in-house systems connect through one of these."}},{"@type":"Question","name":"Do I need both a solution provider and an access point?","acceptedAnswer":{"@type":"Answer","text":"Usually not. Most accredited accounting packages bundle both, so the access point is invisible to you. You only need to choose an Access Point Provider separately if your invoicing system is custom or is not on the accredited solution provider list."}}]},{"@type":"Person","@id":"https://tools.gantry.work/#sayed","name":"Sayed Rashid","url":"https://www.gantry.work","jobTitle":"ERP & Business Systems Consultant","sameAs":["https://www.linkedin.com/in/sayedomni","https://www.gantry.work","https://github.com/sayedomnisoft"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"InvoiceNow Solution Providers vs Access Points","url":"https://tools.gantry.work/invoicenow-providers.html","author":{"@id":"https://tools.gantry.work/#sayed"},"publisher":{"@id":"https://tools.gantry.work/#sayed"},"inLanguage":"en-SG","isAccessibleForFree":true,"about":{"@type":"Thing","name":"GST InvoiceNow Requirement"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an InvoiceNow-Ready Solution Provider?","acceptedAnswer":{"@type":"Answer","text":"Accounting or ERP software accredited by IMDA to generate and send compliant e-invoices. There are 82 on the list updated as of 10 November 2026, plus 222 listed resellers. If your books already live in one of these, it is usually your route to compliance."}},{"@type":"Question","name":"What is an InvoiceNow Access Point Provider?","acceptedAnswer":{"@type":"Answer","text":"A provider that carries documents across the Peppol network — the delivery layer. There are 51 accredited Access Point Providers on the list updated as of 4 November 2026. Businesses running custom or in-house systems connect through one of these."}},{"@type":"Question","name":"Do I need both a solution provider and an access point?","acceptedAnswer":{"@type":"Answer","text":"Usually not. Most accredited accounting packages bundle both, so the access point is invisible to you. You only need to choose an Access Point Provider separately if your invoicing system is custom or is not on the accredited solution provider list."}}]},{"@type":"Person","@id":"https://tools.gantry.work/#sayed","name":"Sayed Rashid","url":"https://www.gantry.work","jobTitle":"ERP & Business Systems Consultant","sameAs":["https://www.linkedin.com/in/sayedomni","https://www.gantry.work","https://github.com/sayedomnisoft"]}]}</script>
 <script src="/guide-dates.js" defer></script>
 </body>
 </html>
