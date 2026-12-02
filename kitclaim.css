@@ -71,6 +71,7 @@
   .kc-ready { padding: 16px; }
   .kc-tick { width: 34px; height: 34px; }
   .kc .kc-ready p.kc-ok { font-size: 19px; }
+  .kc .kc-ready .kc-dl { font-size: 17px; padding: 14px 12px; gap: 8px; }
   .kc { padding: 16px; }
   .kc-in { grid-template-columns: 1fr; gap: 12px; }
   .kc-img { width: 96px; }

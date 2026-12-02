@@ -38,17 +38,17 @@
       extra: '' },
     /* 2 Dec 2026, family kits: one giveaway per tool family, offered under every tool result by /gantry-ui.js (FAMILY_KIT there).
        Printable kits are the weekly offer kits (growth2026/offer_posts/weekly/v2/<word>/); the three "prompt kits" are web pages (kits/build_kit.py). */
-    paid: { name: 'The Get-Paid Kit', pdf: '/kits/The-Get-Paid-Kit.pdf', img: '/kits/get-paid-kit-p1.jpg', pages: 3,
+    paid: { name: 'The Get-Paid Kit', pdf: '/kits/The-Get-Paid-Kit.pdf', xlsx: '/kits/The-Get-Paid-Tracker.xlsx', img: '/kits/get-paid-kit-p1.jpg', pages: 3,
       items: ['Five checks on your own side before you chase anyone', 'Reminder wording for day 1, 7 and 14, a statement note and a call script', 'A stop-supply rule your sales team can live with'] },
     count: { name: 'The Year-End Stock Take Kit', pdf: '/kits/The-Year-End-Stock-Take-Kit.pdf', img: '/kits/year-end-stock-take-kit-p1.jpg', pages: 3,
       items: ['The count plan from two weeks out, and the freeze and cut-off note', 'A count sheet to print, with no system quantity column', 'How to turn the differences into dollars, and the three likeliest causes'] },
-    claim: { name: 'The Job Money Tracker', pdf: '/kits/The-Job-Money-Tracker.pdf', img: '/kits/job-money-tracker-p1.jpg', pages: 3,
+    claim: { name: 'The Job Money Tracker', pdf: '/kits/The-Job-Money-Tracker.pdf', xlsx: '/kits/The-Job-Money-Tracker.xlsx', img: '/kits/job-money-tracker-p1.jpg', pages: 3,
       items: ['One sheet per job: progress claims, variations and retention', 'The 20-minute routine to run a week before each claim', 'A worked fit-out example that finds the money not yet claimed'] },
-    margin: { name: 'The Margin Leak Check', pdf: '/kits/The-Margin-Leak-Check.pdf', img: '/kits/margin-leak-check-p1.jpg', pages: 3,
+    margin: { name: 'The Margin Leak Check', pdf: '/kits/The-Margin-Leak-Check.pdf', xlsx: '/kits/The-Margin-Leak-Check.xlsx', img: '/kits/margin-leak-check-p1.jpg', pages: 3,
       items: ['Four places margin leaks, and the five sums that catch them', 'A margin sheet for your best sellers, with a discount check and a cost-rise check', 'A worked example: S$3,098 a month of costs the price list never covered'] },
     match: { name: 'The Three-Way Match Check', pdf: '/kits/The-Three-Way-Match-Check.pdf', img: '/kits/three-way-match-p1.jpg', pages: 2,
       items: ['Seven checks in five minutes, before any supplier bill is paid', 'What to do when the order, the delivery and the invoice disagree', 'The month-end list that catches what slipped through'] },
-    payroll: { name: '1 January 2027 on One Page', pdf: '/kits/1-January-2027-On-One-Page.pdf', img: '/kits/january-2027-payroll-p1.jpg', pages: 3,
+    payroll: { name: '1 January 2027 on One Page', pdf: '/kits/1-January-2027-On-One-Page.pdf', xlsx: '/kits/January-2027-CPF-Cost-Sheet.xlsx', img: '/kits/january-2027-payroll-p1.jpg', pages: 3,
       items: ['The CPF change for staff aged above 55 to 65, from the official pages', 'Everything else dated 2027 for payroll and hiring', 'A sheet to cost the change for your own staff, no names needed'] },
     dates: { name: 'The 2027 Year-End Dates Sheet', pdf: '/kits/The-2027-Year-End-Dates-Sheet.pdf', img: '/kits/2027-year-end-dates-p1.jpg', pages: 3,
       items: ['Every filing and payment date from January to November 2027', 'How filing the tax estimate earlier spreads it over 10, 8 or 6 instalments', 'A worked example on an estimated tax of S$24,000'] },
@@ -67,8 +67,20 @@
   var IC_DL = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var IC_OPEN = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H4.5v11.5H16V12M11 4h5v5M16 4l-7 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var IC_TICK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function ready(name, href, web, meta) {
+  /* 2 Dec 2026: kits whose pages are sums come with an Excel working sheet (kits/build_xlsx.py, every result a live formula).
+     Their ready box leads with the sheet; the PDF guide is one small link under it. */
+  var IC_XL = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3 8h14M3 12.5h14M8.5 8v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  function ready(name, href, web, meta, xlsx) {
     var file = String(href).split('/').pop().split('?')[0];
+    if (xlsx) {
+      var xf = String(xlsx).split('/').pop();
+      return '<div class="kc-ready" role="status">' +
+        '<div class="kc-ready-top"><span class="kc-tick">' + IC_TICK + '</span><div><p class="kc-ok">Your kit is ready</p>' +
+          '<p class="kc-ready-sub">' + esc(name) + '</p></div></div>' +
+        '<a class="kc-dl" href="' + esc(xlsx) + '" download="' + esc(xf) + '" data-kc="dl">' + IC_XL + '<span>Download Excel</span></a>' +
+        '<p class="kc-alt">All sums set up. Also: <a href="' + esc(href) + '" download="' + esc(file) + '" data-kc="dl">the PDF guide</a></p>' +
+        '</div>';
+    }
     return '<div class="kc-ready" role="status">' +
       '<div class="kc-ready-top"><span class="kc-tick">' + IC_TICK + '</span><div><p class="kc-ok">Your kit is ready</p>' +
         '<p class="kc-ready-sub">' + esc(name) + (meta ? ' · ' + esc(meta) : '') + '</p></div></div>' +
@@ -129,7 +141,7 @@
       '<div class="kc-in">' +
         '<img class="kc-img" src="' + k.img + '" width="300" height="424" alt="Page 1 of ' + esc(k.name) + '" loading="lazy">' +
         '<div class="kc-body">' +
-          '<p class="kc-eye">' + (k.web ? 'Free kit, ' + esc(k.web) : 'Free printable kit, ' + k.pages + ' pages') + '</p>' +
+          '<p class="kc-eye">' + (k.web ? 'Free kit, ' + esc(k.web) : k.xlsx ? 'Free Excel sheet and ' + k.pages + '-page PDF guide' : 'Free printable kit, ' + k.pages + ' pages') + '</p>' +
           '<h2 class="kc-h" id="' + id + 'h">' + esc(k.name) + '</h2>' +
           '<ul class="kc-list">' + k.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
           '<button type="button" class="kc-btn" id="' + id + 'b">Get the kit</button>' +
@@ -138,7 +150,7 @@
       '</div>' +
       '<div class="kc-gate" id="' + id + 'g" hidden></div>' +
       '<div class="kc-done" id="' + id + 'd" hidden>' +
-        ready(k.name, k.pdf, !!k.web, k.web ? k.web : k.pages + ' pages') +
+        ready(k.name, k.pdf, !!k.web, k.web ? k.web : k.pages + ' pages', k.xlsx) +
         (k.extra ? '<p class="kc-small">' + k.extra + '</p>' : '') +
         (next ? '<p class="kc-next-h">Next step, with the kit beside you:</p><a class="cta kc-next" href="' + esc(next) + '" target="_blank" rel="sponsored noopener" data-kc="next">' + esc(nextLabel || 'Start free') + '</a><p class="disc">Affiliate link: if you sign up through it, The Gantry may earn a commission at no extra cost to you.</p>' : '') +
       '</div>';
@@ -146,7 +158,7 @@
     var btn = document.getElementById(id + 'b'), gate = document.getElementById(id + 'g'), done = document.getElementById(id + 'd');
     function open() {
       root.querySelector('.kc-in').hidden = true; gate.hidden = true; done.hidden = false;
-      shown(done, k.name, k.pdf, !!k.web);
+      shown(done, k.name, k.xlsx || k.pdf, !!k.web);
     }
     btn.addEventListener('click', function () {
       ev('kit_claim_click', info());
@@ -154,7 +166,7 @@
       if (window.GantryGate) {
         btn.disabled = true; gate.hidden = false;
         window.GantryGate.open('#' + id + 'g', { source: 'kit-' + key, answers: answers(), score: 'kit',
-          title: 'One short form, then the kit opens here.', sub: 'Your name and work email. As soon as you send it, ' + (k.web ? 'a button to open the kit' : 'a Download button for the PDF') + ' appears right here.',
+          title: 'One short form, then the kit opens here.', sub: 'Your name and work email. As soon as you send it, ' + (k.web ? 'a button to open the kit' : 'a Download button') + ' appears right here.',
           onCaptured: function () { btn.disabled = false; ev('kit_lead', info()); open(); } });
       } else {
         location.href = 'https://tally.so/r/RWMRB9?source=kit-' + key + '&answers=' + encodeURIComponent(answers()) + '&score=kit';
@@ -190,9 +202,10 @@
         ev('kit_lead', o);
         var nm = ''; for (var kk in KITS) if (KITS[kk].pdf === href) nm = KITS[kk].name;
         if (!nm) nm = { 'The-13-Week-Cash-Calendar.pdf': 'The 13-Week Cash Calendar', 'The-December-Close-Checklist.pdf': 'The December Close Checklist' }[file] || file.replace(/\.pdf$/i, '').replace(/-/g, ' ');
-        host.innerHTML = ready(nm, href, false, '');
+        var gx = { 'The-Get-Paid-Kit.pdf': '/kits/The-Get-Paid-Tracker.xlsx', 'The-13-Week-Cash-Calendar.pdf': '/kits/The-13-Week-Cash-Calendar.xlsx' }[file] || '';
+        host.innerHTML = ready(nm, href, false, '', gx);
         [].forEach.call(host.querySelectorAll('a[data-kc="dl"]'), function (x) { x.addEventListener('click', function () { ev('kit_download', o); }); });
-        shown(host, nm, href, false);
+        shown(host, nm, gx || href, false);
       } });
     return true;
   }
