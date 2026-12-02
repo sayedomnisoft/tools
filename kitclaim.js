@@ -59,7 +59,7 @@
     inow: { name: 'The InvoiceNow Ready Kit', pdf: '/kits/invoicenow-ready-kit.html', img: '/kits/invoicenow-ready-kit-p1.jpg', web: '8 ready prompts',
       items: ['Your date, your data, your process and your software, in that order', 'What has to change in your invoicing before your date', 'Ready to paste into any AI chat assistant, about 20 minutes per team'] }
   };
-  var PRIVACY = 'Used only to send you the kit and to reply to you. No newsletter or marketing emails unless you ask for them. <a href="/privacy.html">Privacy</a>';
+  var PRIVACY = 'Used only to send you the kit and to reply to you, by email or, if you give a number, WhatsApp. No newsletter or marketing emails unless you ask for them. <a href="/privacy.html">Privacy</a>';
 
   /* 2 Dec 2026, the "kit is ready" step (Sayed: make sure nobody misses the download). After the form: a green ready box with one
      big Download button (download attribute, same site), an "open in a new tab" link, a save tip; the box scrolls into view, takes
@@ -145,7 +145,7 @@
           '<h2 class="kc-h" id="' + id + 'h">' + esc(k.name) + '</h2>' +
           '<ul class="kc-list">' + k.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
           '<button type="button" class="kc-btn" id="' + id + 'b">Get the kit</button>' +
-          '<p class="kc-small">Your name and work email, then a ' + (k.web ? 'button to open the kit' : 'Download button') + ' appears right here. ' + PRIVACY + '</p>' +
+          '<p class="kc-small">Your name and work email (WhatsApp optional), then a ' + (k.web ? 'button to open the kit' : 'Download button') + ' appears right here. ' + PRIVACY + '</p>' +
         '</div>' +
       '</div>' +
       '<div class="kc-gate" id="' + id + 'g" hidden></div>' +
@@ -166,7 +166,7 @@
       if (window.GantryGate) {
         btn.disabled = true; gate.hidden = false;
         window.GantryGate.open('#' + id + 'g', { source: 'kit-' + key, answers: answers(), score: 'kit',
-          title: 'One short form, then the kit opens here.', sub: 'Your name and work email. As soon as you send it, ' + (k.web ? 'a button to open the kit' : 'a Download button') + ' appears right here.',
+          title: 'One short form, then the kit opens here.', sub: 'Your name and work email, and a WhatsApp number if you prefer replies there. As soon as you send it, ' + (k.web ? 'a button to open the kit' : 'a Download button') + ' appears right here.',
           onCaptured: function () { btn.disabled = false; ev('kit_lead', info()); open(); } });
       } else {
         location.href = 'https://tally.so/r/RWMRB9?source=kit-' + key + '&answers=' + encodeURIComponent(answers()) + '&score=kit';
@@ -197,7 +197,7 @@
     var small = document.createElement('p'); small.className = 'kc-small'; small.innerHTML = PRIVACY; host.appendChild(small);
     var block = a.closest('p, li, div, section') || a; block.parentNode.insertBefore(host, block.nextSibling);
     window.GantryGate.open('#kcPdfGate', { source: 'pdf-' + o.kit, answers: 'PDF: ' + file + ' | page: ' + page, score: 'kit',
-      title: 'One short form, then the PDF is yours.', sub: 'Your name and work email. As soon as you send it, a Download button appears right here.',
+      title: 'One short form, then the PDF is yours.', sub: 'Your name and work email, and a WhatsApp number if you prefer replies there. As soon as you send it, a Download button appears right here.',
       onCaptured: function () {
         ev('kit_lead', o);
         var nm = ''; for (var kk in KITS) if (KITS[kk].pdf === href) nm = KITS[kk].name;
