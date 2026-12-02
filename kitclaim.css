@@ -39,7 +39,38 @@
 .kc a { color: var(--blue); }
 .kc-pdfgate { margin: 14px 0 18px; }
 .kc-pdfgate .lg { margin: 0; }
+/* 2 Dec 2026: the "kit is ready" step, made hard to miss (kitclaim.js ready() and shown()) */
+.kc-ready { border: 2px solid var(--green, #1f7a4d); background: var(--green-wash, #e7f4ec); border-radius: 14px; padding: 18px; text-align: left; transition: box-shadow .4s ease; }
+.kc-ready-top { display: flex; gap: 12px; align-items: center; margin: 0 0 14px; }
+.kc-tick { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--green, #1f7a4d); color: #fff; }
+.kc-tick svg { width: 22px; height: 22px; }
+.kc .kc-ready p.kc-ok { font: 800 21px/1.2 var(--font, system-ui, sans-serif); color: var(--ink, #141b3d); margin: 0; }
+.kc .kc-ready p.kc-ready-sub { font: 400 14.5px/1.4 var(--font, system-ui, sans-serif); color: var(--ink-2, #474f6e); margin: 3px 0 0; }
+.kc .kc-ready .kc-dl { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; padding: 14px 20px; box-sizing: border-box;
+  font: 800 18px/1.2 var(--font, system-ui, sans-serif); color: #fff; background: var(--green, #1f7a4d); border-radius: 12px; text-decoration: none; box-shadow: 0 6px 16px -8px rgba(20, 27, 61, .45); }
+.kc .kc-ready .kc-dl:hover { background: #17633e; color: #fff; }
+.kc .kc-ready .kc-dl svg { width: 22px; height: 22px; flex: none; }
+.kc .kc-ready .kc-dl:focus-visible { outline: 3px solid var(--ink, #141b3d); outline-offset: 3px; }
+.kc .kc-ready p.kc-alt { margin: 12px 0 0; text-align: center; font: 400 13.5px/1.4 var(--font, system-ui, sans-serif); color: var(--ink-2, #474f6e); }
+.kc .kc-ready p.kc-alt a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+/* once the kit is ready, the outer kit card steps back so there is one box, not a box in a box */
+.kc:has(> .kc-done:not([hidden])), .kc-pdfgate:has(> .kc-ready) { padding: 0; border: 0; box-shadow: none; background: transparent; }
+.kc-ready.kc-flash, .kc-flash .kc-ready { box-shadow: 0 0 0 4px rgba(31, 122, 77, .28), 0 10px 26px -12px rgba(20, 27, 61, .4); }
+.kc-flash .kc-dl { animation: kc-pop .9s ease 2; }
+@keyframes kc-pop { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.035); } }
+#kc-nudge { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 9997; display: flex; align-items: center; gap: 10px;
+  width: max-content; max-width: calc(100vw - 20px); box-sizing: border-box; padding: 8px 8px 8px 14px; border-radius: 12px;
+  background: var(--ink, #141b3d); color: #fff; font: 400 14px/1.35 var(--font, system-ui, sans-serif); box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .5); }
+#kc-nudge[hidden] { display: none; }
+#kc-nudge .kc-n-t { white-space: nowrap; }
+#kc-nudge .kc-n-a { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 9px; background: var(--green, #1f7a4d); color: #fff; font-weight: 800; text-decoration: none; }
+#kc-nudge .kc-n-a svg { width: 17px; height: 17px; }
+#kc-nudge .kc-n-x { flex: none; background: transparent; border: 0; color: #fff; font-size: 20px; line-height: 1; padding: 4px 6px; cursor: pointer; opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .kc-flash .kc-dl { animation: none; } .kc-ready { transition: none; } }
 @media (max-width: 520px) {
+  .kc-ready { padding: 16px; }
+  .kc-tick { width: 34px; height: 34px; }
+  .kc .kc-ready p.kc-ok { font-size: 19px; }
   .kc { padding: 16px; }
   .kc-in { grid-template-columns: 1fr; gap: 12px; }
   .kc-img { width: 96px; }

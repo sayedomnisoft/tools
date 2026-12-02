@@ -60,6 +60,53 @@
       items: ['Your date, your data, your process and your software, in that order', 'What has to change in your invoicing before your date', 'Ready to paste into any AI chat assistant, about 20 minutes per team'] }
   };
   var PRIVACY = 'Used only to send you the kit and to reply to you. No newsletter or marketing emails unless you ask for them. <a href="/privacy.html">Privacy</a>';
+
+  /* 2 Dec 2026, the "kit is ready" step (Sayed: make sure nobody misses the download). After the form: a green ready box with one
+     big Download button (download attribute, same site), an "open in a new tab" link, a save tip; the box scrolls into view, takes
+     focus and flashes once. If the visitor scrolls away without opening it, a small bar at the top of the screen offers it again. */
+  var IC_DL = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var IC_OPEN = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H4.5v11.5H16V12M11 4h5v5M16 4l-7 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var IC_TICK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function ready(name, href, web, meta) {
+    var file = String(href).split('/').pop().split('?')[0];
+    return '<div class="kc-ready" role="status">' +
+      '<div class="kc-ready-top"><span class="kc-tick">' + IC_TICK + '</span><div><p class="kc-ok">Your kit is ready</p>' +
+        '<p class="kc-ready-sub">' + esc(name) + (meta ? ' · ' + esc(meta) : '') + '</p></div></div>' +
+      (web
+        ? '<a class="kc-dl" href="' + esc(href) + '" target="_blank" rel="noopener" data-kc="dl">' + IC_OPEN + '<span>Open the kit</span></a>'
+        : '<a class="kc-dl" href="' + esc(href) + '" download="' + esc(file) + '" data-kc="dl">' + IC_DL + '<span>Download PDF</span></a>' +
+          '<p class="kc-alt">Nothing happened? <a href="' + esc(href) + '" target="_blank" rel="noopener" data-kc="dl">Open it in a new tab</a></p>') +
+      '</div>';
+  }
+  var nudge = null;
+  function hideNudge() { if (nudge) nudge.hidden = true; }
+  function showNudge(name, href, web, onGot) {
+    if (!nudge) {
+      nudge = document.createElement('div'); nudge.id = 'kc-nudge'; nudge.setAttribute('role', 'status'); document.body.appendChild(nudge);
+    }
+    var file = String(href).split('/').pop().split('?')[0];
+    nudge.innerHTML = '<span class="kc-n-t"><b>Your kit is ready</b></span>' +
+      '<a class="kc-n-a" href="' + esc(href) + '"' + (web ? ' target="_blank" rel="noopener"' : ' download="' + esc(file) + '"') + '>' + (web ? IC_OPEN + 'Open' : IC_DL + 'Download') + '</a>' +
+      '<button type="button" class="kc-n-x" aria-label="Close">&times;</button>';
+    nudge.hidden = false;
+    nudge.querySelector('.kc-n-a').addEventListener('click', function () { ev('kit_download', { kit: name, via: 'nudge' }); onGot(); hideNudge(); });
+    nudge.querySelector('.kc-n-x').addEventListener('click', function () { onGot(); hideNudge(); });
+  }
+  function shown(box, name, href, web) {
+    var got = false, seen = false, btn = box.querySelector('.kc-dl');
+    var mark = function () { got = true; hideNudge(); };
+    [].forEach.call(box.querySelectorAll('a[data-kc="dl"]'), function (a) { a.addEventListener('click', mark); });
+    var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    try { box.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+    try { btn.focus({ preventScroll: true }); } catch (e) {}
+    box.classList.add('kc-flash'); setTimeout(function () { box.classList.remove('kc-flash'); }, 2600);
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (e) {
+      if (got) { io.disconnect(); hideNudge(); return; }
+      if (e[0].isIntersecting) { seen = true; hideNudge(); } else if (seen) showNudge(name, href, web, mark);
+    }, { threshold: 0.15 });
+    io.observe(box);
+  }
   var ev = function (n, p) { try { window.gtag('event', n, p); } catch (e) {} };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function known() { try { return !!localStorage.getItem('gantry_lead'); } catch (e) { return false; } }
@@ -86,13 +133,12 @@
           '<h2 class="kc-h" id="' + id + 'h">' + esc(k.name) + '</h2>' +
           '<ul class="kc-list">' + k.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
           '<button type="button" class="kc-btn" id="' + id + 'b">Get the kit</button>' +
-          '<p class="kc-small">Your name and work email, then the ' + what + ' opens on this page. ' + PRIVACY + '</p>' +
+          '<p class="kc-small">Your name and work email, then a ' + (k.web ? 'button to open the kit' : 'Download button') + ' appears right here. ' + PRIVACY + '</p>' +
         '</div>' +
       '</div>' +
       '<div class="kc-gate" id="' + id + 'g" hidden></div>' +
       '<div class="kc-done" id="' + id + 'd" hidden>' +
-        '<p class="kc-ok">Your kit is ready.</p>' +
-        '<a class="kc-dl" href="' + k.pdf + '" target="_blank" rel="noopener" data-kc="dl">Open the ' + what + '</a>' +
+        ready(k.name, k.pdf, !!k.web, k.web ? k.web : k.pages + ' pages') +
         (k.extra ? '<p class="kc-small">' + k.extra + '</p>' : '') +
         (next ? '<p class="kc-next-h">Next step, with the kit beside you:</p><a class="cta kc-next" href="' + esc(next) + '" target="_blank" rel="sponsored noopener" data-kc="next">' + esc(nextLabel || 'Start free') + '</a><p class="disc">Affiliate link: if you sign up through it, The Gantry may earn a commission at no extra cost to you.</p>' : '') +
       '</div>';
@@ -100,7 +146,7 @@
     var btn = document.getElementById(id + 'b'), gate = document.getElementById(id + 'g'), done = document.getElementById(id + 'd');
     function open() {
       root.querySelector('.kc-in').hidden = true; gate.hidden = true; done.hidden = false;
-      try { done.querySelector('.kc-dl').focus({ preventScroll: true }); } catch (e) {}
+      shown(done, k.name, k.pdf, !!k.web);
     }
     btn.addEventListener('click', function () {
       ev('kit_claim_click', info());
@@ -108,7 +154,7 @@
       if (window.GantryGate) {
         btn.disabled = true; gate.hidden = false;
         window.GantryGate.open('#' + id + 'g', { source: 'kit-' + key, answers: answers(), score: 'kit',
-          title: 'One short form, then the kit opens here.', sub: 'Your name and work email. The ' + what + ' link appears on this page as soon as you send it.',
+          title: 'One short form, then the kit opens here.', sub: 'Your name and work email. As soon as you send it, ' + (k.web ? 'a button to open the kit' : 'a Download button for the PDF') + ' appears right here.',
           onCaptured: function () { btn.disabled = false; ev('kit_lead', info()); open(); } });
       } else {
         location.href = 'https://tally.so/r/RWMRB9?source=kit-' + key + '&answers=' + encodeURIComponent(answers()) + '&score=kit';
@@ -139,11 +185,14 @@
     var small = document.createElement('p'); small.className = 'kc-small'; small.innerHTML = PRIVACY; host.appendChild(small);
     var block = a.closest('p, li, div, section') || a; block.parentNode.insertBefore(host, block.nextSibling);
     window.GantryGate.open('#kcPdfGate', { source: 'pdf-' + o.kit, answers: 'PDF: ' + file + ' | page: ' + page, score: 'kit',
-      title: 'One short form, then the PDF opens.', sub: 'Your name and work email. The download link appears here as soon as you send it.',
+      title: 'One short form, then the PDF is yours.', sub: 'Your name and work email. As soon as you send it, a Download button appears right here.',
       onCaptured: function () {
         ev('kit_lead', o);
-        host.innerHTML = '<p class="kc-ok">Your PDF is ready.</p><a class="kc-dl" href="' + esc(href) + '" target="_blank" rel="noopener" data-kc="dl">Open the PDF</a>';
-        host.querySelector('a').addEventListener('click', function () { ev('kit_download', o); });
+        var nm = ''; for (var kk in KITS) if (KITS[kk].pdf === href) nm = KITS[kk].name;
+        if (!nm) nm = { 'The-13-Week-Cash-Calendar.pdf': 'The 13-Week Cash Calendar', 'The-December-Close-Checklist.pdf': 'The December Close Checklist' }[file] || file.replace(/\.pdf$/i, '').replace(/-/g, ' ');
+        host.innerHTML = ready(nm, href, false, '');
+        [].forEach.call(host.querySelectorAll('a[data-kc="dl"]'), function (x) { x.addEventListener('click', function () { ev('kit_download', o); }); });
+        shown(host, nm, href, false);
       } });
     return true;
   }
