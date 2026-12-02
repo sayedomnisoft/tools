@@ -59,7 +59,197 @@
     inow: { name: 'The InvoiceNow Ready Kit', pdf: '/kits/invoicenow-ready-kit.html', img: '/kits/invoicenow-ready-kit-p1.jpg', web: '8 ready prompts',
       items: ['Your date, your data, your process and your software, in that order', 'What has to change in your invoicing before your date', 'Ready to paste into any AI chat assistant, about 20 minutes per team'] }
   };
-  var PRIVACY = 'Used only to send you the kit and to reply to you, by email or, if you give a number, WhatsApp. No newsletter or marketing emails unless you ask for them. <a href="/privacy.html">Privacy</a>';
+  /* 2 Dec 2026: what each kit is for, what it is, and how they use it (copy_patch.py). items: null keeps the KITS list. */
+  var COPY = {
+   "paid": {
+    "fmt": "Free Excel sheet + guide",
+    "cta": "Get the free sheet",
+    "value": "Get paid faster by customers who pay late.",
+    "items": [
+     "See who to chase today",
+     "Reminder messages, ready to send",
+     "See how much cash is stuck"
+    ],
+    "how": "Paste in your unpaid invoices. The sheet shows what to do next."
+   },
+   "count": {
+    "fmt": "Free printable checklist",
+    "cta": "Get the free checklist",
+    "value": "Count your stock right at year end.",
+    "items": [
+     "A step-by-step count plan",
+     "A count sheet to print",
+     "Turn missing stock into dollars"
+    ],
+    "how": "Print it and use it on count day."
+   },
+   "claim": {
+    "fmt": "Free Excel sheet + guide",
+    "cta": "Get the free sheet",
+    "value": "Claim all the work you have done on each job.",
+    "items": [
+     "Track claims, extra work and retention",
+     "See what you have not claimed yet",
+     "Never miss a retention date"
+    ],
+    "how": "Type your numbers. The sheet does the sums."
+   },
+   "margin": {
+    "fmt": "Free Excel sheet + guide",
+    "cta": "Get the free sheet",
+    "value": "Find the products that make you less money than you think.",
+    "items": [
+     "Your real margin after shipping and duty",
+     "The right price for each product",
+     "Check a discount before you give it"
+    ],
+    "how": "Type your numbers. The sheet does the sums."
+   },
+   "match": {
+    "fmt": "Free printable checklist",
+    "cta": "Get the free checklist",
+    "value": "Stop paying for goods you did not get.",
+    "items": [
+     "7 quick checks before you pay a bill",
+     "What to do when the papers do not match",
+     "A short month-end check"
+    ],
+    "how": "Print it and check each bill before you pay."
+   },
+   "payroll": {
+    "fmt": "Free Excel sheet + guide",
+    "cta": "Get the free sheet",
+    "value": "See what the 2027 CPF change costs you.",
+    "items": [
+     "Extra CPF cost, per person and in total",
+     "The money you get back, and when",
+     "How much less each person takes home"
+    ],
+    "how": "Pick each person's age group and type their pay. No names needed."
+   },
+   "dates": {
+    "fmt": "Free printable date sheet",
+    "cta": "Get the free date sheet",
+    "value": "All your 2027 tax and filing dates on one page.",
+    "items": [
+     "Every key date from January to November",
+     "How to spread your tax payments",
+     "A worked example"
+    ],
+    "how": "Print it and add the dates to your calendar."
+   },
+   "erp-select": {
+    "fmt": "Free AI prompts",
+    "cta": "Get the free prompts",
+    "value": "Choose the right business system without being sold to.",
+    "items": [
+     "Write down what you need, clearly",
+     "Compare quotes line by line",
+     "Know the full cost before you sign"
+    ],
+    "how": "Copy a prompt into ChatGPT, Claude or Gemini. It writes the first draft for you."
+   },
+   "close5": {
+    "fmt": "Free AI prompts",
+    "cta": "Get the free prompts",
+    "value": "Close your books each month in fewer days.",
+    "items": [
+     "Checks for bank, suppliers and stock",
+     "Find missing supplier bills",
+     "Check the numbers before the report goes out"
+    ],
+    "how": "Copy a prompt into ChatGPT, Claude or Gemini. It writes the first draft for you."
+   },
+   "inow": {
+    "fmt": "Free AI prompts",
+    "cta": "Get the free prompts",
+    "value": "Get ready for InvoiceNow before your start date.",
+    "items": [
+     "Find your InvoiceNow start date",
+     "Clean up customer and tax details",
+     "Questions to ask your software provider"
+    ],
+    "how": "Copy a prompt into ChatGPT, Claude or Gemini. It writes the first draft for you."
+   },
+   "wati": {
+    "fmt": "Free printable plan",
+    "cta": "Get the free plan",
+    "value": "Test a shared WhatsApp inbox for 7 days before you pay.",
+    "items": [
+     "What to prepare before the trial",
+     "One task for each of the 7 days",
+     "A checklist before you go live"
+    ],
+    "how": "Keep it open during the trial."
+   },
+   "make": {
+    "fmt": "Free printable guide",
+    "cta": "Get the free guide",
+    "value": "Build your first simple automation for free.",
+    "items": [
+     "5 easy first automations to pick from",
+     "Check it fits the free plan",
+     "Step-by-step build list"
+    ],
+    "how": "Keep it open while you build."
+   },
+   "jotform": {
+    "fmt": "Free printable guide",
+    "cta": "Get the free guide",
+    "value": "Swap paper job sheets for a phone form with a signature.",
+    "items": [
+     "Which fields to include",
+     "Which plan you need",
+     "Build steps and a first-week plan"
+    ],
+    "how": "Keep it open while you build the form."
+   },
+   "icp-rescue": {
+    "fmt": "Free printable checklist",
+    "cta": "Get the free checklist",
+    "value": "Restart a system project that has stalled.",
+    "items": [
+     "12 checks to find where it is stuck",
+     "What to fix first",
+     "A real example"
+    ],
+    "how": "Go through it with your project lead."
+   },
+   "icp-close": {
+    "fmt": "Free printable scorecard",
+    "cta": "Get the free scorecard",
+    "value": "Find what slows down your month-end close.",
+    "items": [
+     "10 questions to score your close",
+     "What to fix for each weak answer",
+     "The best order for the close"
+    ],
+    "how": "Answer it with your finance team."
+   },
+   "icp-parts": {
+    "fmt": "Free printable checklist",
+    "cta": "Get the free checklist",
+    "value": "Check a system quote for missing parts before you sign.",
+    "items": [
+     "The 9 parts every project needs",
+     "What to ask when one is missing",
+     "5 questions before you sign"
+    ],
+    "how": "Tick it against the quote on your desk."
+   },
+   "icp-migrate": {
+    "fmt": "Free printable test",
+    "cta": "Get the free test",
+    "value": "Check your data is ready before moving to a new system.",
+    "items": [
+     "12 questions to score your data",
+     "What to fix before you move it",
+     "A real example"
+    ],
+    "how": "Answer it with your finance and operations leads."
+   }
+  };
+  var PRIVACY = 'Used only to send it and reply to you. No newsletter. <a href="/privacy.html">Privacy</a>';
 
   /* 2 Dec 2026, the "kit is ready" step (Sayed: make sure nobody misses the download). After the form: a green ready box with one
      big Download button (download attribute, same site), an "open in a new tab" link, a save tip; the box scrolls into view, takes
@@ -137,15 +327,18 @@
       return 'Kit: ' + k.name + (family ? ' | family: ' + family : '') + ' | page: ' + page + (r ? ' | result: ' + r : '');
     };
     var what = k.web ? 'kit' : 'PDF';
+    var c = COPY[key] || {};
     root.innerHTML =
       '<div class="kc-in">' +
         '<img class="kc-img" src="' + k.img + '" width="300" height="424" alt="Page 1 of ' + esc(k.name) + '" loading="lazy">' +
         '<div class="kc-body">' +
-          '<p class="kc-eye">' + (k.web ? 'Free kit, ' + esc(k.web) : k.xlsx ? 'Free Excel sheet and ' + k.pages + '-page PDF guide' : 'Free printable kit, ' + k.pages + ' pages') + '</p>' +
+          '<p class="kc-eye">' + esc(c.fmt || (k.web ? 'Free kit, ' + k.web : k.xlsx ? 'Free Excel sheet and ' + k.pages + '-page PDF guide' : 'Free printable kit, ' + k.pages + ' pages')) + '</p>' +
           '<h2 class="kc-h" id="' + id + 'h">' + esc(k.name) + '</h2>' +
-          '<ul class="kc-list">' + k.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-          '<button type="button" class="kc-btn" id="' + id + 'b">Get the kit</button>' +
-          '<p class="kc-small">Your name and work email (WhatsApp optional), then a ' + (k.web ? 'button to open the kit' : 'Download button') + ' appears right here. ' + PRIVACY + '</p>' +
+          (c.value ? '<p class="kc-value">' + esc(c.value) + '</p>' : '') +
+          '<ul class="kc-list">' + (c.items || k.items).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+          (c.how ? '<p class="kc-how"><b>How you use it:</b> ' + esc(c.how) + '</p>' : '') +
+          '<button type="button" class="kc-btn" id="' + id + 'b">' + esc(c.cta || 'Get the kit') + '</button>' +
+          '<p class="kc-small">Name and work email, then it ' + (k.web ? 'opens' : 'downloads') + ' right here. ' + PRIVACY + '</p>' +
         '</div>' +
       '</div>' +
       '<div class="kc-gate" id="' + id + 'g" hidden></div>' +
