@@ -31,6 +31,14 @@
 .kc .lg-fall h3 { font-size: 16px; font-weight: 800; margin: 16px 0 8px; color: var(--ink); }
 .kc .lg-btn { display: block; text-align: center; padding: 15px; font-size: 16px; font-weight: 700; color: #fff; background: var(--blue); border-radius: 12px; text-decoration: none; }
 .kc .lg-cal { border: 1px dashed var(--line); border-radius: 14px; padding: 14px 10px; min-height: 120px; }
+/* 2 Dec 2026: the family kit inside the result ladder (gantry-ui.js) and the short form in front of a guide page's PDF link */
+.ladder .kc { margin: 0 0 14px; box-shadow: none; }
+.ladder p.ladder-or { font: 700 13px/1.3 var(--font); letter-spacing: .02em; color: var(--ink-2); margin: 16px 0 8px; }
+.ladder p.ladder-or + .kc { margin-bottom: 0; }
+.ladder .ladder-after-kit .ls { justify-content: flex-start; }
+.kc a { color: var(--blue); }
+.kc-pdfgate { margin: 14px 0 18px; }
+.kc-pdfgate .lg { margin: 0; }
 @media (max-width: 520px) {
   .kc { padding: 16px; }
   .kc-in { grid-template-columns: 1fr; gap: 12px; }

@@ -35,8 +35,31 @@
       items: ['The field list: each line of the paper sheet and its Jotform element',
         'Which plan you need, worked out from your own visits a day',
         'The seven build steps and a first-week rollout on site'],
-      extra: '' }
+      extra: '' },
+    /* 2 Dec 2026, family kits: one giveaway per tool family, offered under every tool result by /gantry-ui.js (FAMILY_KIT there).
+       Printable kits are the weekly offer kits (growth2026/offer_posts/weekly/v2/<word>/); the three "prompt kits" are web pages (kits/build_kit.py). */
+    paid: { name: 'The Get-Paid Kit', pdf: '/kits/The-Get-Paid-Kit.pdf', img: '/kits/get-paid-kit-p1.jpg', pages: 3,
+      items: ['Five checks on your own side before you chase anyone', 'Reminder wording for day 1, 7 and 14, a statement note and a call script', 'A stop-supply rule your sales team can live with'] },
+    count: { name: 'The Year-End Stock Take Kit', pdf: '/kits/The-Year-End-Stock-Take-Kit.pdf', img: '/kits/year-end-stock-take-kit-p1.jpg', pages: 3,
+      items: ['The count plan from two weeks out, and the freeze and cut-off note', 'A count sheet to print, with no system quantity column', 'How to turn the differences into dollars, and the three likeliest causes'] },
+    claim: { name: 'The Job Money Tracker', pdf: '/kits/The-Job-Money-Tracker.pdf', img: '/kits/job-money-tracker-p1.jpg', pages: 3,
+      items: ['One sheet per job: progress claims, variations and retention', 'The 20-minute routine to run a week before each claim', 'A worked fit-out example that finds the money not yet claimed'] },
+    margin: { name: 'The Margin Leak Check', pdf: '/kits/The-Margin-Leak-Check.pdf', img: '/kits/margin-leak-check-p1.jpg', pages: 3,
+      items: ['Four places margin leaks, and the five sums that catch them', 'A margin sheet for your best sellers, with a discount check and a cost-rise check', 'A worked example: S$3,098 a month of costs the price list never covered'] },
+    match: { name: 'The Three-Way Match Check', pdf: '/kits/The-Three-Way-Match-Check.pdf', img: '/kits/three-way-match-p1.jpg', pages: 2,
+      items: ['Seven checks in five minutes, before any supplier bill is paid', 'What to do when the order, the delivery and the invoice disagree', 'The month-end list that catches what slipped through'] },
+    payroll: { name: '1 January 2027 on One Page', pdf: '/kits/1-January-2027-On-One-Page.pdf', img: '/kits/january-2027-payroll-p1.jpg', pages: 3,
+      items: ['The CPF change for staff aged above 55 to 65, from the official pages', 'Everything else dated 2027 for payroll and hiring', 'A sheet to cost the change for your own staff, no names needed'] },
+    dates: { name: 'The 2027 Year-End Dates Sheet', pdf: '/kits/The-2027-Year-End-Dates-Sheet.pdf', img: '/kits/2027-year-end-dates-p1.jpg', pages: 3,
+      items: ['Every filing and payment date from January to November 2027', 'How filing the tax estimate earlier spreads it over 10, 8 or 6 instalments', 'A worked example on an estimated tax of S$24,000'] },
+    'erp-select': { name: 'The ERP Selection Kit', pdf: '/kits/erp-selection-kit.html', img: '/kits/erp-selection-kit-p1.jpg', web: '10 ready prompts',
+      items: ['Write the brief, read every quote line and run demos on your own process', 'The money questions to settle before you sign anything', 'Ready to paste into any AI chat assistant, about 30 minutes per team'] },
+    close5: { name: 'The 5-Day Close Playbook', pdf: '/kits/five-day-close-playbook.html', img: '/kits/five-day-close-playbook-p1.jpg', web: '10 ready prompts',
+      items: ['Cut-off and bank, suppliers, stock and payroll, then the reports', 'A close order to work towards five working days', 'Ready to paste into any AI chat assistant, about 20 minutes per team'] },
+    inow: { name: 'The InvoiceNow Ready Kit', pdf: '/kits/invoicenow-ready-kit.html', img: '/kits/invoicenow-ready-kit-p1.jpg', web: '8 ready prompts',
+      items: ['Your date, your data, your process and your software, in that order', 'What has to change in your invoicing before your date', 'Ready to paste into any AI chat assistant, about 20 minutes per team'] }
   };
+  var PRIVACY = 'Used only to send you the kit and to reply to you. No newsletter or marketing emails unless you ask for them. <a href="/privacy.html">Privacy</a>';
   var ev = function (n, p) { try { window.gtag('event', n, p); } catch (e) {} };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function known() { try { return !!localStorage.getItem('gantry_lead'); } catch (e) { return false; } }
@@ -46,21 +69,30 @@
     var key = root.getAttribute('data-kit'), k = KITS[key]; if (!k) return;
     var id = 'kc' + (++n), next = root.getAttribute('data-next') || '', nextLabel = root.getAttribute('data-next-label') || '';
     var page = location.pathname.replace(/^\//, '').replace(/\.html$/, '') || 'home';
+    /* family kits (2 Dec 2026): the box under a tool result carries the family, and the headline result is read at click time,
+       because the ladder keeps the same box while the visitor changes their numbers */
+    var family = root.getAttribute('data-family') || '';
+    var info = function () { var o = { kit: key, page: page }; if (family) { o.family = family; o.tool_name = page; } return o; };
+    var answers = function () {
+      var r = root.getAttribute('data-result') || '';
+      return 'Kit: ' + k.name + (family ? ' | family: ' + family : '') + ' | page: ' + page + (r ? ' | result: ' + r : '');
+    };
+    var what = k.web ? 'kit' : 'PDF';
     root.innerHTML =
       '<div class="kc-in">' +
         '<img class="kc-img" src="' + k.img + '" width="300" height="424" alt="Page 1 of ' + esc(k.name) + '" loading="lazy">' +
         '<div class="kc-body">' +
-          '<p class="kc-eye">Free printable kit, ' + k.pages + ' pages</p>' +
+          '<p class="kc-eye">' + (k.web ? 'Free kit, ' + esc(k.web) : 'Free printable kit, ' + k.pages + ' pages') + '</p>' +
           '<h2 class="kc-h" id="' + id + 'h">' + esc(k.name) + '</h2>' +
           '<ul class="kc-list">' + k.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
           '<button type="button" class="kc-btn" id="' + id + 'b">Get the kit</button>' +
-          '<p class="kc-small">Your name and work email, then the PDF opens on this page. No newsletter unless you ask for one.</p>' +
+          '<p class="kc-small">Your name and work email, then the ' + what + ' opens on this page. ' + PRIVACY + '</p>' +
         '</div>' +
       '</div>' +
       '<div class="kc-gate" id="' + id + 'g" hidden></div>' +
       '<div class="kc-done" id="' + id + 'd" hidden>' +
         '<p class="kc-ok">Your kit is ready.</p>' +
-        '<a class="kc-dl" href="' + k.pdf + '" target="_blank" rel="noopener" data-kc="dl">Open the PDF</a>' +
+        '<a class="kc-dl" href="' + k.pdf + '" target="_blank" rel="noopener" data-kc="dl">Open the ' + what + '</a>' +
         (k.extra ? '<p class="kc-small">' + k.extra + '</p>' : '') +
         (next ? '<p class="kc-next-h">Next step, with the kit beside you:</p><a class="cta kc-next" href="' + esc(next) + '" target="_blank" rel="sponsored noopener" data-kc="next">' + esc(nextLabel || 'Start free') + '</a><p class="disc">Affiliate link: if you sign up through it, The Gantry may earn a commission at no extra cost to you.</p>' : '') +
       '</div>';
@@ -71,24 +103,56 @@
       try { done.querySelector('.kc-dl').focus({ preventScroll: true }); } catch (e) {}
     }
     btn.addEventListener('click', function () {
-      ev('kit_claim_click', { kit: key, page: page });
+      ev('kit_claim_click', info());
       if (known()) { open(); return; }
       if (window.GantryGate) {
         btn.disabled = true; gate.hidden = false;
-        window.GantryGate.open('#' + id + 'g', { source: 'kit-' + key, answers: 'Kit: ' + k.name + ' | page: ' + page, score: 'kit',
-          title: 'One short form, then the kit opens here.', sub: 'Your name and work email. The PDF link appears on this page as soon as you send it.',
-          onCaptured: function () { btn.disabled = false; open(); } });
+        window.GantryGate.open('#' + id + 'g', { source: 'kit-' + key, answers: answers(), score: 'kit',
+          title: 'One short form, then the kit opens here.', sub: 'Your name and work email. The ' + what + ' link appears on this page as soon as you send it.',
+          onCaptured: function () { btn.disabled = false; ev('kit_lead', info()); open(); } });
       } else {
-        location.href = 'https://tally.so/r/RWMRB9?source=kit-' + key + '&answers=' + encodeURIComponent('Kit: ' + k.name + ' | page: ' + page) + '&score=kit';
+        location.href = 'https://tally.so/r/RWMRB9?source=kit-' + key + '&answers=' + encodeURIComponent(answers()) + '&score=kit';
       }
     });
     done.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[data-kc]') : null; if (!a) return;
-      ev(a.getAttribute('data-kc') === 'dl' ? 'kit_download' : 'kit_next_click', { kit: key, page: page });
+      ev(a.getAttribute('data-kc') === 'dl' ? 'kit_download' : 'kit_next_click', info());
     });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); ev('kit_view', { kit: key, page: page }); } }, { threshold: 0.4 }).observe(root);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); ev('kit_view', info()); } }, { threshold: 0.4 }).observe(root);
   }
   function scan() { [].forEach.call(document.querySelectorAll('.kc[data-kit]'), build); }
-  window.GantryKits = { scan: scan };   /* pages that write a box later (the WATI fit check result) call this again */
+
+  /* 2 Dec 2026: the printable PDFs linked from the open guide pages (Get-Paid, stock take, 13-week cash, December close, three-way
+     match) go behind the same short form. The page text stays open to everyone and to search engines; only the click on a PDF link
+     on this site asks for the form, once per browser. A PDF address opened directly (a LinkedIn reply, a bookmark) still works. */
+  var pdfGate = null;
+  function gateLink(a) {
+    if (known() || !a) return false;
+    var href = a.getAttribute('href') || '', file = href.split('/').pop().split('?')[0];
+    var page = location.pathname.replace(/^\//, '').replace(/\.html$/, '') || 'home';
+    var o = { kit: file.replace(/\.pdf$/i, ''), page: page, via: 'pdf_link' };
+    ev('kit_claim_click', o);
+    if (!window.GantryGate) return false;   /* no form script: let the link work rather than strand the visitor */
+    if (pdfGate && pdfGate.parentNode) pdfGate.parentNode.removeChild(pdfGate);
+    var host = document.createElement('div'); host.className = 'kc kc-pdfgate'; pdfGate = host;
+    var g = document.createElement('div'); g.id = 'kcPdfGate'; host.appendChild(g);
+    var small = document.createElement('p'); small.className = 'kc-small'; small.innerHTML = PRIVACY; host.appendChild(small);
+    var block = a.closest('p, li, div, section') || a; block.parentNode.insertBefore(host, block.nextSibling);
+    window.GantryGate.open('#kcPdfGate', { source: 'pdf-' + o.kit, answers: 'PDF: ' + file + ' | page: ' + page, score: 'kit',
+      title: 'One short form, then the PDF opens.', sub: 'Your name and work email. The download link appears here as soon as you send it.',
+      onCaptured: function () {
+        ev('kit_lead', o);
+        host.innerHTML = '<p class="kc-ok">Your PDF is ready.</p><a class="kc-dl" href="' + esc(href) + '" target="_blank" rel="noopener" data-kc="dl">Open the PDF</a>';
+        host.querySelector('a').addEventListener('click', function () { ev('kit_download', o); });
+      } });
+    return true;
+  }
+  /* on window, capture phase: runs before the guide pages' own kit_pdf_download listener, so a gated click is not counted as a download */
+  window.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a || a.closest('.kc')) return;
+    if (!/^(\/|https:\/\/tools\.gantry\.work\/)?kits\/[^?#]+\.pdf($|[?#])/i.test(a.getAttribute('href') || '')) return;
+    if (gateLink(a)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  window.GantryKits = { scan: scan, gateLink: gateLink, kits: KITS };   /* pages that write a box later (the WATI fit check result) call this again */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
 })();

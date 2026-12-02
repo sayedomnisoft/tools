@@ -73,6 +73,50 @@
     'dso-calculator': function () { return 'Reminders on day 7 and a statement each month usually bring DSO back to your terms within two cycles.'; },
     'edge-grant-calculator': function () { return 'Apply before you sign anything; a signed quote or deposit makes the cost ineligible.'; }
   };
+  /* ---- 3a. Family kits (2 Dec 2026) ----
+     Every tool family has one giveaway (kit content and the form live in /kitclaim.js). Under a result the kit takes the place of
+     the old "email me this result + the 1-page fix plan" button. Everyday calculators lead with the kit; the diagnostic tools,
+     where a call is the natural next step, keep "Book the free 20 minutes" first and offer the kit under it. Nothing is ever locked.
+     A page that already carries its own kit box (partner and ICP pages) keeps it; the ladder then points to that box.
+     GA4: kit_offer_shown {kit, family, intent}; kitclaim.js adds kit_view, kit_claim_click, kit_lead, kit_download with family. */
+  var FAMILY_KIT = {
+    'health-check': 'erp-select:start', 'singapore-sme-systems-checklist': 'erp-select:start', 'erp-readiness': 'erp-select:start', 'erp-roi': 'erp-select:start',
+    'inventory-software-cost-calculator': 'erp-select:start', 'edge-grant-calculator': 'erp-select:grants',
+    'invoice-chaser': 'paid:cash', 'ar-aging-report': 'paid:cash', 'dso-calculator': 'paid:cash', 'invoice-due-date-calculator': 'paid:cash',
+    'statement-of-account-generator': 'paid:cash', 'invoice-generator': 'paid:cash', 'receipt-generator': 'paid:cash',
+    'month-end-close': 'close5:cash', 'singapore-business-deadlines-2027': 'dates:cash',
+    'stock-take-variance-calculator': 'count:stock', 'reorder-point-calculator': 'count:stock', 'slow-moving-stock-calculator': 'count:stock',
+    'landed-cost-calculator': 'margin:stock',
+    'job-costing-calculator': 'claim:jobs', 'progress-claim-calculator': 'claim:jobs', 'quotation-generator': 'claim:jobs',
+    'profit-margin-calculator': 'margin:margin', 'markup-calculator': 'margin:margin', 'gross-profit-calculator': 'margin:margin',
+    'break-even-calculator': 'margin:margin', 'price-increase-calculator': 'margin:margin', 'gst-calculator': 'margin:margin', 'restaurant-margin-checklist': 'margin:margin',
+    'purchase-order-generator': 'match:docs', 'delivery-order-generator': 'match:docs', 'three-way-match-guide': 'match:docs',
+    'payslip-generator-singapore': 'payroll:hr', 'annual-leave-calculator-singapore': 'payroll:hr', 'sick-leave-calculator-singapore': 'payroll:hr',
+    'overtime-calculator-singapore': 'payroll:hr', 'notice-period-calculator-singapore': 'payroll:hr', 'timesheet-calculator': 'payroll:hr',
+    'singapore-public-holidays-2027': 'payroll:hr',
+    'invoicenow-deadline': 'inow:grants', 'invoicenow-explained': 'inow:grants', 'invoicenow-software': 'inow:grants', 'invoicenow-free': 'inow:grants',
+    'invoicenow-grants': 'inow:grants', 'invoicenow-providers': 'inow:grants'
+  };
+  var HIGH_INTENT = /^(health-check|singapore-sme-systems-checklist|erp-readiness|erp-roi|inventory-software-cost-calculator|edge-grant-calculator|month-end-close|invoicenow-software)$/;
+  function familyKit() { var v = FAMILY_KIT[path]; if (!v) return null; var p = v.split(':'); return { key: p[0], family: p[1], high: HIGH_INTENT.test(path) }; }
+  function pageKit() { var all = document.querySelectorAll('.kc[data-kit]'); for (var i = 0; i < all.length; i++) if (!all[i].classList.contains('kc-family')) return all[i]; return null; }
+  var kitAssets = false;
+  function ensureKits() {
+    if (window.GantryKits) { window.GantryKits.scan(); return; }
+    if (kitAssets) return; kitAssets = true;
+    if (!document.querySelector('link[href*="kitclaim.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/kitclaim.css'; document.head.appendChild(l); }
+    var add = function (src) { var s = document.createElement('script'); s.src = src; s.async = false; document.head.appendChild(s); };
+    if (!window.GantryGate && !document.querySelector('script[src*="vsl-main.js"]')) add('/vsl-main.js');
+    if (!document.querySelector('script[src*="kitclaim.js"]')) add('/kitclaim.js');
+  }
+  function kitBox(k) {
+    var d = document.createElement('div'); d.className = 'kc kc-family';
+    d.setAttribute('data-kit', k.key); d.setAttribute('data-family', k.family);
+    return d;
+  }
+  var offerSent = false;
+  function offerShown(k, where) { if (offerSent) return; offerSent = true; ev('kit_offer_shown', { kit: k.key, family: k.family, intent: k.high ? 'high' : 'low', place: where }); }
+
   function tallySrc(result) {
     return 'https://tally.so/embed/' + FORM + '?alignLeft=1&hideTitle=1&dynamicHeight=1&tool=' + encodeURIComponent(path) + '&result=' + encodeURIComponent(String(result || '').slice(0, 140)) + '&page=' + encodeURIComponent(location.href.split('?')[0]);
   }
@@ -95,6 +139,8 @@
     var curl = bookUrl('tool_ladder', rq);
     var first = !host.firstChild;
     host.className = 'ladder';
+    var fk = familyKit(), own = pageKit();
+    if (fk || own) { renderKit(host, { fix: fix, result: result, vurl: vurl, curl: curl, first: first, fk: fk, own: own }); return; }
     host.innerHTML = '<p class="ladder-fix">' + esc(fix) + '</p>' +
       '<div class="ladder-steps">' +
       '<a class="ls ls-call" data-k="call" href="' + curl + '">Book the free 20 minutes ' + ARROW + '</a>' +
@@ -111,6 +157,37 @@
     host.querySelectorAll('a.ls').forEach(function (a) { a.addEventListener('click', function () { ev('ladder_click', { step: a.getAttribute('data-k'), result_band: result.slice(0, 60) }); }); });
     track(host.querySelector('.ls-call'), 'tool_ladder');
     if (first) ev('ladder_shown', { result_band: result.slice(0, 60) });
+    host._gantryResult = result;
+  }
+  /* the ladder when the tool has a family kit, or the page its own kit box */
+  function renderKit(host, o) {
+    var fk = o.fk, own = o.own, high = !fk || fk.high, result = o.result;
+    /* a recalculation redraws the ladder: the same kit box is moved back in, so a half-filled form is never lost */
+    var keep = host.querySelector('.kc-family') || (fk ? document.querySelector('.kc-family[data-kit="' + fk.key + '"]') : null);
+    var call = '<a class="ls' + (high ? ' ls-call' : '') + '" data-k="call" href="' + o.curl + '">' + (high ? 'Book the free 20 minutes ' + ARROW : ARROW + '<span>Or book the free 20 minutes</span>') + '</a>';
+    var video = '<a class="ls" data-k="video" href="' + o.vurl + '">' + PLAY + '<span>Get a 2-minute video on this number</span></a>';
+    var toOwn = own ? '<a class="ls" data-k="kit" href="#' + (own.id || (own.id = 'gt-own-kit')) + '">' + MAIL + '<span>Get the free kit for this</span></a>' : '';
+    var slot = fk && !own ? '<div class="kc-slot"></div>' : '';
+    host.innerHTML = '<p class="ladder-fix">' + esc(o.fix) + '</p>' +
+      (high ? '<div class="ladder-steps">' + call + '<div class="ls-alt">' + (toOwn || video) + (toOwn ? video : '') + '</div></div>' + (slot ? '<p class="ladder-or">Or start with the free kit</p>' + slot : '')
+            : slot + '<div class="ladder-steps ladder-after-kit"><div class="ls-alt">' + call + video + '</div>' + toOwn + '</div>') +
+      '<p class="ladder-note">All free. Nothing you typed is sent. The kit form carries only your name, work email, company and the headline result.</p>';
+    if (slot) {
+      var s = host.querySelector('.kc-slot'), box = keep || kitBox(fk);
+      box.setAttribute('data-result', String(result || '').slice(0, 120));
+      s.parentNode.replaceChild(box, s);
+      ensureKits();
+      offerShown(fk, 'ladder');
+    }
+    host.querySelectorAll('a.ls').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var k = a.getAttribute('data-k');
+        ev('ladder_click', { step: k, result_band: String(result).slice(0, 60) });
+        if (k === 'kit' && own) { e.preventDefault(); try { own.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) {} }
+      });
+    });
+    var c = host.querySelector('a[data-k="call"]'); if (c) track(c, 'tool_ladder');
+    if (o.first) ev('ladder_shown', { result_band: String(result).slice(0, 60) });
     host._gantryResult = result;
   }
   window.addEventListener('message', function (e) {
@@ -169,6 +246,11 @@
     card.parentNode.insertBefore(after, card.nextSibling);
     var mw = getComputedStyle(card).maxWidth; if (mw && mw !== 'none' && parseFloat(mw) > 300) after.style.maxWidth = Math.min(parseFloat(mw), 900) + 'px';
     kids(card, '.auto').forEach(function (a) { if (onlyBooking(a)) a.classList.add('gt-dup'); });
+    /* 2 Dec 2026: a page with no result box (guides, lists) gets its family kit just above the booking card */
+    var fk = familyKit();
+    if (fk && !pageKit() && !$('ladder') && !$('result') && !$('results')) { after.appendChild(kitBox(fk)); ensureKits(); offerShown(fk, 'page'); }
+    /* the printable PDFs on the open guide pages go behind the same short form (kitclaim.js) */
+    if (document.querySelector('a[href*="kits/"][href$=".pdf"]')) ensureKits();
     after.appendChild(bookCard());
     var move = function (sel) { kids(card, sel).forEach(function (el) { after.appendChild(el); }); };
     /* on a tool page the short answer and the long guide come after the tool; on a guide page the text is the page and stays put */
