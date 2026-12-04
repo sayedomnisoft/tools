@@ -248,6 +248,8 @@
     // here it only gets its sub-IDs. Before this, both pages counted it and this page logged it as ".../go/".
     var gm = h.match(/\/go\/\?u=([^&#]+)/);
     if (gm) { var inner = decodeURIComponent(gm[1]), tagged = tagPartner(inner); if (tagged !== inner) a.setAttribute('href', h.replace(gm[1], encodeURIComponent(tagged))); return; }
+    // 4 Dec 2026: free templates and open data downloads.
+    if (/\.(xlsx|csv|json|docx|pdf)(\?|#|$)/i.test(h) && !/^https?:\/\/(?!tools\.gantry\.work)/.test(h)) { ev('template_download', { link_target: h.split('?')[0].slice(0, 90) }); return; }
     if (/cal\.com\/sayed\.r|review\.html|automation-help/.test(h)) ev('lead_click', { link_target: h.split('?')[0].slice(0, 90) });
     else if (/affiliates\.wati|pc=gntrywk|make\.com|jotform\.com/.test(h)) { a.setAttribute('href', tagPartner(h)); ev('affiliate_click', { link_target: h.split('?')[0].slice(0, 90) }); }
     else if (/gantry\.work\/p\//.test(h)) ev('guide_click', { link_target: h.split('?')[0].slice(0, 90) });

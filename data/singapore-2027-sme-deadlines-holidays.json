@@ -1,0 +1,339 @@
+{
+ "name": "Singapore 2027 SME deadlines and public holidays",
+ "publisher": "The Gantry (tools.gantry.work)",
+ "license": "CC BY 4.0",
+ "assumptions": "Private company, 31 December financial year end, standard GST calendar quarters, with employees. Dates on a weekend are listed as the agency lists them.",
+ "updated": "2026-12-04",
+ "rows": [
+  {
+   "date": "2027-01-01",
+   "day": "Fri",
+   "category": "public holiday",
+   "item": "New Year's Day",
+   "applies_to": "All employees",
+   "rule": "Gazetted public holiday",
+   "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-01-14",
+   "day": "Thu",
+   "category": "CPF",
+   "item": "CPF contributions for December 2026",
+   "applies_to": "Employers",
+   "rule": "Due on the last day of the month; enforcement and 1.5% monthly late interest if not paid by the 14th of the next month (next working day if the 14th is a weekend or public holiday)",
+   "source_url": "https://www.cpf.gov.sg/service/article/when-is-the-due-date-to-submit-cpf-contributions",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-01-31",
+   "day": "Sun",
+   "category": "GST",
+   "item": "GST return (F5) and payment, October to December 2026",
+   "applies_to": "GST-registered, standard calendar quarters",
+   "rule": "One month after the end of each accounting period",
+   "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/filing-gst/due-dates-and-requests-for-extension",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-02-06",
+   "day": "Sat",
+   "category": "public holiday",
+   "item": "Chinese New Year (day 1)",
+   "applies_to": "All employees",
+   "rule": "Gazetted public holiday",
+   "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-02-07",
+   "day": "Sun",
+   "category": "public holiday",
+   "item": "Chinese New Year (day 2)",
+   "applies_to": "All employees",
+   "rule": "Gazetted public holiday",
+   "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-02-08",
+   "day": "Mon",
+   "category": "public holiday",
+   "item": "Chinese New Year (in lieu)",
+   "applies_to": "Employees whose rest day is Sunday 7 Feb",
+   "rule": "MOM: Monday 8 Feb is a public holiday if your rest day falls on 7 Feb",
+   "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-02-15",
+   "day": "Mon",
+   "category": "CPF",
+   "item": "CPF contributions for January",
+   "applies_to": "Employers",
+   "rule": "Due on the last day of the month; enforcement and 1.5% monthly late interest if not paid by the 14th of the next month (next working day if the 14th is a weekend or public holiday)",
+   "source_url": "https://www.cpf.gov.sg/service/article/when-is-the-due-date-to-submit-cpf-contributions",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-03-01",
+   "day": "Mon",
+   "category": "Income tax",
+   "item": "Employment income for 2026 (IR8A) under the Auto-Inclusion Scheme",
+   "applies_to": "Employers",
+   "rule": "By 1 March each year",
+   "source_url": "https://www.iras.gov.sg/taxes/individual-income-tax/employers/auto-inclusion-scheme-(ais)-for-employment-income",
+   "checked": "2026-11-20"
+  },
+  {
+   "date": "2027-03-10",
+   "day": "Wed",
+   "category": "public holiday",
+   "item": "Hari Raya Puasa",
+   "applies_to": "All employees",
+   "rule": "Gazetted public holiday",
+   "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-03-15",
+   "day": "Mon",
+   "category": "CPF",
+   "item": "CPF contributions for February",
+   "applies_to": "Employers",
+   "rule": "Due on the last day of the month; enforcement and 1.5% monthly late interest if not paid by the 14th of the next month (next working day if the 14th is a weekend or public holiday)",
+   "source_url": "https://www.cpf.gov.sg/service/article/when-is-the-due-date-to-submit-cpf-contributions",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-03-26",
+   "day": "Fri",
+   "category": "public holiday",
+   "item": "Good Friday",
+   "applies_to": "All employees",
+   "rule": "Gazetted public holiday",
+   "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-03-31",
+   "day": "Wed",
+   "category": "Income tax",
+   "item": "Estimated Chargeable Income (ECI), year ended 31 Dec 2026",
+   "applies_to": "Companies with a 31 Dec year end, unless waived",
+   "rule": "Within 3 months after the financial year end",
+   "source_url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/basic-guide-to-corporate-income-tax-for-companies",
+   "checked": "2026-11-20"
+  },
+  {
+   "date": "2027-04-14",
+   "day": "Wed",
+   "category": "CPF",
+   "item": "CPF contributions for March",
+   "applies_to": "Employers",
+   "rule": "Due on the last day of the month; enforcement and 1.5% monthly late interest if not paid by the 14th of the next month (next working day if the 14th is a weekend or public holiday)",
+   "source_url": "https://www.cpf.gov.sg/service/article/when-is-the-due-date-to-submit-cpf-contributions",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-04-30",
+   "day": "Fri",
+   "category": "GST",
+   "item": "GST return (F5) and payment, January to March 2027",
+   "applies_to": "GST-registered, standard calendar quarters",
+   "rule": "One month after the end of each accounting period",
+   "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/filing-gst/due-dates-and-requests-for-extension",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-05-01",
+   "day": "Sat",
+   "category": "public holiday",
+   "item": "Labour Day",
+   "applies_to": "All employees",
+   "rule": "Gazetted public holiday",
+   "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-05-14",
+   "day": "Fri",
+   "category": "CPF",
+   "item": "CPF contributions for April",
+   "applies_to": "Employers",
+   "rule": "Due on the last day of the month; enforcement and 1.5% monthly late interest if not paid by the 14th of the next month (next working day if the 14th is a weekend or public holiday)",
+   "source_url": "https://www.cpf.gov.sg/service/article/when-is-the-due-date-to-submit-cpf-contributions",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-05-17",
+   "day": "Mon",
+   "category": "public holiday",
+   "item": "Hari Raya Haji",
+   "applies_to": "All employees",
+   "rule": "Gazetted public holiday",
+   "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-05-20",
+   "day": "Thu",
+   "category": "public holiday",
+   "item": "Vesak Day",
+   "applies_to": "All employees",
+   "rule": "Gazetted public holiday",
+   "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-06-14",
+   "day": "Mon",
+   "category": "CPF",
+   "item": "CPF contributions for May",
+   "applies_to": "Employers",
+   "rule": "Due on the last day of the month; enforcement and 1.5% monthly late interest if not paid by the 14th of the next month (next working day if the 14th is a weekend or public holiday)",
+   "source_url": "https://www.cpf.gov.sg/service/article/when-is-the-due-date-to-submit-cpf-contributions",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-06-30",
+   "day": "Wed",
+   "category": "ACRA",
+   "item": "AGM for the year ended 31 Dec 2026",
+   "applies_to": "Non-listed companies that must hold an AGM, 31 Dec year end",
+   "rule": "Within 6 months after the financial year end (non-listed)",
+   "source_url": "https://www.acra.gov.sg/manage/companies/legal-requirements-common-offences/holding-annual-general-meetings/due-dates-requirements/",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-07-14",
+   "day": "Wed",
+   "category": "CPF",
+   "item": "CPF contributions for June",
+   "applies_to": "Employers",
+   "rule": "Due on the last day of the month; enforcement and 1.5% monthly late interest if not paid by the 14th of the next month (next working day if the 14th is a weekend or public holiday)",
+   "source_url": "https://www.cpf.gov.sg/service/article/when-is-the-due-date-to-submit-cpf-contributions",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-07-31",
+   "day": "Sat",
+   "category": "ACRA",
+   "item": "Annual return to ACRA",
+   "applies_to": "Companies with a 31 Dec year end",
+   "rule": "Within 7 months after the financial year end",
+   "source_url": "https://www.acra.gov.sg/manage/companies/legal-requirements-common-offences/filing-annual-returns-companies/deadline-requirements/",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-07-31",
+   "day": "Sat",
+   "category": "GST",
+   "item": "GST return (F5) and payment, April to June 2027",
+   "applies_to": "GST-registered, standard calendar quarters",
+   "rule": "One month after the end of each accounting period",
+   "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/filing-gst/due-dates-and-requests-for-extension",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-08-09",
+   "day": "Mon",
+   "category": "public holiday",
+   "item": "National Day",
+   "applies_to": "All employees",
+   "rule": "Gazetted public holiday",
+   "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-08-16",
+   "day": "Mon",
+   "category": "CPF",
+   "item": "CPF contributions for July",
+   "applies_to": "Employers",
+   "rule": "Due on the last day of the month; enforcement and 1.5% monthly late interest if not paid by the 14th of the next month (next working day if the 14th is a weekend or public holiday)",
+   "source_url": "https://www.cpf.gov.sg/service/article/when-is-the-due-date-to-submit-cpf-contributions",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-09-14",
+   "day": "Tue",
+   "category": "CPF",
+   "item": "CPF contributions for August",
+   "applies_to": "Employers",
+   "rule": "Due on the last day of the month; enforcement and 1.5% monthly late interest if not paid by the 14th of the next month (next working day if the 14th is a weekend or public holiday)",
+   "source_url": "https://www.cpf.gov.sg/service/article/when-is-the-due-date-to-submit-cpf-contributions",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-10-14",
+   "day": "Thu",
+   "category": "CPF",
+   "item": "CPF contributions for September",
+   "applies_to": "Employers",
+   "rule": "Due on the last day of the month; enforcement and 1.5% monthly late interest if not paid by the 14th of the next month (next working day if the 14th is a weekend or public holiday)",
+   "source_url": "https://www.cpf.gov.sg/service/article/when-is-the-due-date-to-submit-cpf-contributions",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-10-28",
+   "day": "Thu",
+   "category": "public holiday",
+   "item": "Deepavali",
+   "applies_to": "All employees",
+   "rule": "Gazetted public holiday",
+   "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-10-31",
+   "day": "Sun",
+   "category": "GST",
+   "item": "GST return (F5) and payment, July to September 2027",
+   "applies_to": "GST-registered, standard calendar quarters",
+   "rule": "One month after the end of each accounting period",
+   "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/filing-gst/due-dates-and-requests-for-extension",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-11-15",
+   "day": "Mon",
+   "category": "CPF",
+   "item": "CPF contributions for October",
+   "applies_to": "Employers",
+   "rule": "Due on the last day of the month; enforcement and 1.5% monthly late interest if not paid by the 14th of the next month (next working day if the 14th is a weekend or public holiday)",
+   "source_url": "https://www.cpf.gov.sg/service/article/when-is-the-due-date-to-submit-cpf-contributions",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-11-30",
+   "day": "Tue",
+   "category": "Income tax",
+   "item": "Form C-S, Form C-S (Lite) or Form C, YA 2027",
+   "applies_to": "Companies",
+   "rule": "By 30 November each year",
+   "source_url": "https://www.iras.gov.sg/taxes/corporate-income-tax/form-c-s-form-c-s-(lite)-form-c-filing/guidance-on-filing-form-c-s-form-c-s-(lite)-form-c",
+   "checked": "2026-11-20"
+  },
+  {
+   "date": "2027-12-14",
+   "day": "Tue",
+   "category": "CPF",
+   "item": "CPF contributions for November",
+   "applies_to": "Employers",
+   "rule": "Due on the last day of the month; enforcement and 1.5% monthly late interest if not paid by the 14th of the next month (next working day if the 14th is a weekend or public holiday)",
+   "source_url": "https://www.cpf.gov.sg/service/article/when-is-the-due-date-to-submit-cpf-contributions",
+   "checked": "2026-12-04"
+  },
+  {
+   "date": "2027-12-25",
+   "day": "Sat",
+   "category": "public holiday",
+   "item": "Christmas Day",
+   "applies_to": "All employees",
+   "rule": "Gazetted public holiday",
+   "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+   "checked": "2026-12-04"
+  }
+ ]
+}
