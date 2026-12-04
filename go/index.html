@@ -41,7 +41,7 @@
   var done = false;
   function go() { if (done) return; done = true; location.replace(u); }
   document.addEventListener('DOMContentLoaded', function () { var a = document.getElementById('l'); if (a) a.href = u; });
-  try { gtag('event', 'affiliate_click', { link_target: u.split('?')[0].slice(0, 90), tool_name: 'go', tool_category: 'affiliate', event_callback: go, event_timeout: 600 }); } catch (e) {}
+  try { gtag('event', 'affiliate_click', { link_target: u.split('?')[0].slice(0, 90), tool_name: 'go:' + (page || 'link'), tool_category: 'aff:' + (src || 'direct'), /* 4 Dec 2026: page and source in GA4 (registered params) */ event_callback: go, event_timeout: 600 }); } catch (e) {}
   setTimeout(go, 800);
 })();
 </script>

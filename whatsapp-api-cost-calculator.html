@@ -181,7 +181,11 @@ function calc() {
   $('tChat').textContent = chats ? money(total / chats) : '—';
   const parts = [['promotions', mkt], ['replies', service], ['order updates', util], ['the provider plan', plan]].sort((a, b) => b[1] - a[1]);
   $('biggest').textContent = total ? `The biggest part of the bill is ${parts[0][0]} (${Math.round(parts[0][1] / total * 100)}%). ` + (parts[0][0] === 'promotions' ? 'Sending offers to recent buyers instead of everyone is the quickest saving.' : parts[0][0] === 'replies' ? 'Fewer, fuller replies and ad-started chats keep this down.' : '') : '';
-  $('waCta').innerHTML = total ? `At about <b>${money(total)} a month</b>, it is worth checking you are on the right setup. <a style="color:var(--blue)" href="https://cal.com/sayed.r/20min" target="_blank" rel="noopener">Book a free 20-minute WhatsApp setup check</a>: sometimes the answer is that the free app is enough.` : '';
+  /* 4 Dec 2026: result-led next step. A shared inbox only when the numbers say one phone is not enough; otherwise keep the free app. */
+  const nNums = Math.max(1, Math.round(num($('nums').value))), busy = chats >= 300 || replies > freeReplies || nNums > 1;
+  $('waCta').innerHTML = !total ? '' : busy
+    ? `<b>At ${Math.round(chats).toLocaleString('en-SG')} chats a month, one phone is usually the bottleneck:</b> customers wait while one person types, and nobody else can see the chat. That is the point where a shared inbox earns its fee. <a id="resPlan" style="color:var(--blue)" href="wati-free-trial-plan.html">See the 7-day WATI test plan</a>, then <a id="resWati" style="color:var(--blue)" href="https://tools.gantry.work/go/?u=https%3A%2F%2Faffiliates.wati.io%2Fgantry-trial%3Fsid1%3Dtools-whatsapp-calculator-result" target="_blank" rel="sponsored noopener">start WATI's free trial</a> (affiliate link, no card needed). Not sure? <a id="resCall" style="color:var(--blue)" href="https://cal.com/sayed.r/20min" target="_blank" rel="noopener">Book a free 20-minute setup check</a>.`
+    : `<b>At ${Math.round(chats).toLocaleString('en-SG')} chats a month, the free WhatsApp Business app is usually enough.</b> Quick replies, labels and a catalogue cost nothing. Look at a shared inbox when chats pass about 10 a day or a second person starts answering. <a id="resFit" style="color:var(--blue)" href="wati-fit-check.html">Check if you need one</a>.`;
   lastText = L.map(x => `${x[0]}: ${money(x[1])} (${x[2]})`).concat([`Meta's charges: ${money(meta)}`, plan ? `Provider plan: ${money(plan)}` : '', `Total per month: ${money(total)} (${money(total * 12)} a year)`]).filter(Boolean).join('\n');
   const s = { chargeReplies: $('chargeReplies').checked }; IDS.forEach(k => s[k] = $(k).value); store.set('wacalc', JSON.stringify(s));
 }
@@ -197,6 +201,7 @@ $('resetBtn').onclick = () => { IDS.forEach(k => $(k).value = DEF[k]); $('charge
 $('gateDone').onclick = () => { store.set('nl_subscribed', '1'); $('gate').classList.add('hidden'); ev('wacalc_gate_done'); };
 $('gateSkip').onclick = () => { store.set('wacalc_gate_skips', String(parseInt(store.get('wacalc_gate_skips', '0'), 10) + 1)); $('gate').classList.add('hidden'); ev('wacalc_gate_skip'); };
 ['watiBtn', 'guideBtn', 'reviewLink'].forEach(id => $(id).addEventListener('click', () => ev('wacalc_cta', { cta: id })));
+$('waCta').addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.id) ev('wacalc_cta', { cta: a.id }); });
 calc();
 })();
 </script>
