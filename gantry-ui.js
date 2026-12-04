@@ -16,6 +16,10 @@
   var path = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/(^|\/)index$/, '') || 'tools-home';
   var SKIP = /^(review|privacy|go)/.test(path);
   var FRAMED = false; try { FRAMED = window.top !== window.self; } catch (e) { FRAMED = true; }
+  /* 4 Dec 2026: embed view (?embed=1). The tool alone, a small credit, noindex (canonical already points to the main page) */
+  var EMBED = /[?&]embed=1(&|$)/.test(location.search);
+  if (EMBED) FRAMED = true;
+  var EMBED_TOOLS = /^(invoice-due-date-calculator|gst-calculator|dso-calculator|whatsapp-api-cost-calculator|overtime-calculator-singapore|annual-leave-calculator-singapore|notice-period-calculator-singapore|progress-claim-calculator|price-increase-calculator|markup-calculator)$/;
   var $ = function (id) { return document.getElementById(id); };
   var ev = function (n, p) { try { window.gtag('event', n, Object.assign({ tool_name: path }, p || {})); } catch (e) {} };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -284,7 +288,63 @@
     move(); document.addEventListener('DOMContentLoaded', move);
   }
 
-  function init() { header(); trust(); autoAttach(); pending(); tidy(); }
+  /* ---- 5. Embeds (4 Dec 2026) ---- */
+  function refHost() { try { return document.referrer ? new URL(document.referrer).hostname : 'direct'; } catch (e) { return 'unknown'; } }
+  function embedMode() {
+    var de = document.documentElement; de.classList.add('gt-embed');
+    var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex, follow'; document.head.appendChild(m);
+    var st = document.createElement('style');
+    st.textContent = '.gt-embed #gt-top,.gt-embed #gantry-trust,.gt-embed .gt-after,.gt-embed #gt-foot,.gt-embed .aff-box,.gt-embed .guide,.gt-embed .answer,.gt-embed .related,.gt-embed .byline,.gt-embed .auto,.gt-embed #baseFooter,.gt-embed .gate,.gt-embed #ladder,.gt-embed .disc,.gt-embed .kc,.gt-embed .gt-embed-box,.gt-embed .gantry-privacy,.gt-embed #waCta{display:none!important}' +
+      '.gt-embed body{margin:0;padding:8px;background:transparent}.gt-embed .card{margin:0 auto;box-shadow:none}' +
+      '.gt-embed-credit{font:13px/1.4 system-ui,sans-serif;color:#555;text-align:center;padding:10px 0 4px}.gt-embed-credit a{color:inherit;font-weight:600}';
+    document.head.appendChild(st);
+    var host = refHost();
+    var c = document.createElement('p'); c.className = 'gt-embed-credit';
+    c.innerHTML = 'Free tool by <a href="https://tools.gantry.work/' + esc(path) + '.html?utm_source=embed&amp;utm_medium=' + encodeURIComponent(host) + '" target="_blank" rel="nofollow noopener">The Gantry</a>';
+    document.body.appendChild(c);
+    ev('embed_load', { embed_host: host });
+    var send = function () { try { window.parent.postMessage({ gantryEmbed: path, h: Math.ceil(document.documentElement.scrollHeight) + 4 }, '*'); } catch (e) {} };
+    send(); window.addEventListener('load', send);
+    try { new ResizeObserver(send).observe(document.body); } catch (e) { setInterval(send, 1500); }
+  }
+  function embedCode() {
+    var h1 = document.querySelector('h1'), t = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : 'Free calculator';
+    var u = 'https://tools.gantry.work/' + path + '.html';
+    return '<iframe src="' + u + '?embed=1" title="' + t.replace(/"/g, '&quot;') + '" width="100%" height="760" loading="lazy" data-gantry="' + path + '" style="border:1px solid #e3e3e3;border-radius:10px;max-width:760px"></iframe>\n' +
+      '<script>addEventListener("message",function(e){if(e.origin==="https://tools.gantry.work"&&e.data&&e.data.gantryEmbed){document.querySelectorAll(\'iframe[data-gantry="\'+e.data.gantryEmbed+\'"]\').forEach(function(f){f.style.height=e.data.h+"px"})}});<\/script>\n' +
+      '<p style="font-size:13px">Free calculator by <a href="' + u + '" rel="nofollow">The Gantry</a></p>';
+  }
+  function embedBox() {
+    if (SKIP || FRAMED || !EMBED_TOOLS.test(path) || $('gt-embed-box')) return;
+    var d = document.createElement('details'); d.id = 'gt-embed-box'; d.className = 'gt-embed-box noprint';
+    d.innerHTML = '<summary>Add this calculator to your site</summary>' +
+      '<p>Free for your blog, intranet or client portal. Paste this code where you want the calculator to appear. It resizes itself and works on phones.</p>' +
+      '<textarea readonly rows="5" aria-label="Embed code"></textarea><button type="button">Copy code</button>';
+    var ta = d.querySelector('textarea'); ta.value = embedCode();
+    var btn = d.querySelector('button');
+    btn.addEventListener('click', function () {
+      ta.select(); var ok = false;
+      try { navigator.clipboard.writeText(ta.value); ok = true; } catch (e) {}
+      if (!ok) try { ok = document.execCommand('copy'); } catch (e) {}
+      btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy code'; }, 2000);
+      ev('embed_code_copy');
+    });
+    d.addEventListener('toggle', function () { if (d.open) ev('embed_box_open'); });
+    var st = document.createElement('style');
+    st.textContent = '.gt-embed-box{margin:16px 0 4px;border:1px solid #e3e3e3;border-radius:10px;padding:10px 14px;background:#fafafa}' +
+      '.gt-embed-box summary{cursor:pointer;font-weight:600;font-size:15px}.gt-embed-box p{font-size:14px;margin:8px 0;color:#444}' +
+      '.gt-embed-box textarea{width:100%;box-sizing:border-box;font:12px/1.4 ui-monospace,Menlo,monospace;padding:8px;border:1px solid #d6d6d6;border-radius:8px;resize:vertical}' +
+      '.gt-embed-box button{margin-top:8px;padding:8px 14px;border-radius:8px;border:1px solid #222;background:#fff;font-weight:600;cursor:pointer}';
+    document.head.appendChild(st);
+    var app = $('app'), lines = $('lines');
+    if (app) { app.parentNode.insertBefore(d, app.nextSibling); return; }
+    var box = (lines && lines.closest('.box')) || $('results') || $('result');
+    var wrap = box && box.parentNode && box.parentNode.parentNode ? box.parentNode : box;
+    if (wrap && wrap.parentNode) { wrap.parentNode.insertBefore(d, wrap.nextSibling); return; }
+    var card = document.querySelector('.card'); if (card) card.appendChild(d);
+  }
+
+  function init() { if (EMBED) { embedMode(); return; } header(); trust(); embedBox(); autoAttach(); pending(); tidy(); }
   window.GantryLadder = { render: render, trust: trust };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
