@@ -30,6 +30,7 @@
 
   <h2>What we measure</h2>
   <p class="body">We use Google Analytics 4 to understand which tools are useful. It records pages viewed, which tool was opened and its category, whether a tool was used, clicks on links such as "book a review", your approximate location (country or city) and device type. It does not record what you type into a tool, and it does not receive your name or email.</p>
+  <p class="body">We also use <b>Microsoft Clarity</b> to see how pages are used, through heatmaps and session replays (clicks, scrolling and mouse movement), and to see when AI assistants cite or visit these pages. Everything you type into a tool and every result area is masked, so Clarity never sees your figures. Microsoft collects this data through first- and third-party cookies and may use it as described in the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>. The opt-out below turns Clarity off too.</p>
 
   <h2>Advertising and remarketing</h2>
   <p class="body">We may use this information, through Google Analytics audiences and Google Ads, to show ads for The Gantry's free guides and reviews to people who have used these tools, on Google Search, YouTube and sites in Google's network. Google uses cookies and similar identifiers to do this, and may use Google signals data from people signed in to Google who have allowed ad personalisation. Visitors in the European Economic Area, the United Kingdom and Switzerland are not tracked for advertising by default.</p>
@@ -50,6 +51,7 @@ document.getElementById('optout').addEventListener('click', function (e) {
   e.preventDefault();
   try { localStorage.setItem('gantry_optout', '1'); localStorage.setItem('gantry_notice', '1'); } catch (x) {}
   try { gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' }); } catch (x) {}
+  try { if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); } catch (x) {}
   document.getElementById('optout-status').textContent = 'Done: analytics and advertising cookies are now off for these tools in this browser.';
 });
 </script>

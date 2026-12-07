@@ -10,6 +10,8 @@ window.GANTRY_CFG = {
   linkedinPartnerId: '9947994',
   linkedinConversionId: 30232532,
   metaPixelId: '',
+  // Microsoft Clarity project id for tools.gantry.work (Clarity > Settings > Overview > Project ID). Added 7 Dec 2026.
+  clarityId: 'zp6a9g3vt5',
   visitorId: { provider: '', id: '' },
   captureForm: 'X55QDY',
   checked: '2026-10-28',

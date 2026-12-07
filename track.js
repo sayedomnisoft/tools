@@ -266,7 +266,7 @@
       d.addEventListener('click', function (e) {
         var k = e.target && e.target.getAttribute && e.target.getAttribute('data-k'); if (!k) return;
         store.set('gantry_notice', '1');
-        if (k === 'no') { store.set('gantry_optout', '1'); gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' }); }
+        if (k === 'no') { store.set('gantry_optout', '1'); gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' }); try { if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); } catch (x) {} }
         d.parentNode.removeChild(d);
       });
       document.body.appendChild(d);
@@ -309,6 +309,35 @@
     } else if (cfg.visitorId.provider === 'snitcher') {
       addScript('https://snid.snitcher.com/' + cfg.visitorId.id + '.js');
     }
+  }
+  // ---- Microsoft Clarity (added 2026-12-07): heatmaps, recordings, AI-citation and AI-agent reports. OFF until
+  // cfg.clarityId is set; never loads after an opt-out. Privacy: everything a visitor types and every result area is
+  // masked in recordings (data-clarity-mask), so "nothing you type is recorded" stays true. Every GA4 event is mirrored
+  // as a Clarity event, the page's tool, category and traffic source are set as Clarity tags, and sessions that reach a
+  // lead step are upgraded so Clarity always keeps their recording. ----
+  if (!optedOut && cfg.clarityId) {
+    (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', String(cfg.clarityId));
+    var cl = function () { try { window.clarity.apply(null, arguments); } catch (e) {} };
+    cl('set', 'tool_name', path); cl('set', 'tool_category', cat); cl('set', 'traffic_source', curSrc());
+    var MASK = 'input,textarea,select,[contenteditable],#result,#results,.result,.results,[data-result],#ladder,#prep,#money';
+    var maskAll = function () { try { var m = document.querySelectorAll(MASK); for (var i = 0; i < m.length; i++) m[i].setAttribute('data-clarity-mask', 'true'); } catch (e) {} };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', maskAll); else maskAll();
+    // Only short labels go to Clarity tags, never the visitor's own figures (result_band is left out on purpose).
+    var TAGS = ['band', 'choice', 'via', 'cta', 'step', 'method', 'offer', 'first_action'];
+    var LEAD = /^(lead_click|review_booked|review_cta_click|video_requested|result_email_capture|report_next|report_share|report_print|sign_up)$/;
+    var g0 = window.gtag;
+    window.gtag = function () {
+      try {
+        if (arguments[0] === 'event' && arguments[1]) {
+          var n = String(arguments[1]).slice(0, 60), p = arguments[2] || {};
+          cl('event', n);
+          for (var t = 0; t < TAGS.length; t++) if (p[TAGS[t]] != null) cl('set', TAGS[t], String(p[TAGS[t]]).slice(0, 40));
+          if (LEAD.test(n)) cl('upgrade', n);
+        }
+      } catch (e) {}
+      return g0.apply(this, arguments);
+    };
+    gtag = window.gtag;
   }
   // Lead events for the pixels, mirrored from GA4 lead_click and result_email_capture.
   window.gantryLead = function (kind) {
