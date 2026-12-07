@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Written Systems Diagnostic | The Gantry</title>
+<meta name="description" content="A written diagnostic built from your ten Health Check answers: each area of the business, three priorities, a phased plan, typical costs and questions for your team.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://tools.gantry.work/health-check/report.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/shared.css">
+<style>
+  /* 7 Dec 2026: the written diagnostic. Light look from /shared.css; this block is the report only. */
+  body { display: block; }
+  #report { max-width: 780px; margin: 0 auto; padding: 28px 16px 60px; }
+  #report h1 { font-size: 34px; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 14px; }
+  #report input.co { width: 100%; font: 700 18px/1.3 var(--font); color: var(--ink); background: transparent; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0; box-shadow: none; padding: 6px 0; margin: 0 0 12px; }
+  #report input.co:focus { border-bottom-color: var(--blue); box-shadow: none; outline: none; }
+  #report input.co::placeholder { color: var(--ink-3); opacity: 1; font-weight: 600; }
+  .prep { font-size: 14px; color: var(--ink-3); margin: 0 0 22px; }
+  .scorebar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow); margin: 0 0 26px; }
+  .scorebar .num { font-size: 48px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .scorebar .num small { font-size: 20px; color: var(--ink-3); }
+  .scorebar .bname { font-size: 22px; font-weight: 800; color: var(--blue); }
+  .scorebar .lower { flex-basis: 100%; font-size: 13.5px; color: var(--ink-3); }
+  section.part { margin: 0 0 34px; }
+  section.part > h2 { font-size: 22px; letter-spacing: -0.02em; margin: 0 0 6px; display: flex; gap: 10px; align-items: baseline; }
+  section.part > h2 .n { font-size: 13px; color: var(--ink-3); font-weight: 800; letter-spacing: .08em; }
+  .intro { font: 400 16.5px/1.6 var(--serif); color: var(--ink-2); margin: 0 0 14px; }
+  .serif { font: 400 16.5px/1.6 var(--serif); color: var(--ink); }
+  /* Areas */
+  .areas { display: grid; gap: 12px; }
+  .area { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; }
+  .area-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 8px; }
+  .area-h b { font-size: 17px; }
+  .pill { font-size: 12.5px; font-weight: 800; letter-spacing: .04em; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+  .pill.ok { background: var(--green-wash); color: var(--green); }
+  .pill.mid { background: var(--canary); color: #5c4f05; }
+  .pill.bad { background: var(--red-wash); color: var(--red); }
+  .area ul { list-style: none; margin: 0; padding: 0; }
+  .area li { font: 400 15.5px/1.5 var(--serif); color: var(--ink-2); padding: 4px 0 4px 18px; position: relative; }
+  .area li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+  .area li.p2::before { background: var(--red); }
+  .area li.p1::before { background: var(--canary-line); }
+  /* Priorities */
+  .prio { background: #fff; border: 1px solid var(--rule); border-left: 4px solid var(--blue); border-radius: 14px; padding: 18px 20px; margin: 0 0 14px; box-shadow: var(--shadow); }
+  .prio h3 { font-size: 19px; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; }
+  .prio h3 .r { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+  .prio dl { margin: 0; }
+  .prio dt { font-size: 12px; letter-spacing: .1em; font-weight: 800; color: var(--ink-3); margin: 12px 0 3px; text-transform: uppercase; }
+  .prio dd { margin: 0; font: 400 16px/1.55 var(--serif); color: var(--ink); }
+  .prio dd.now { background: var(--canary); border-radius: 10px; padding: 10px 12px; color: #3a3420; }
+  /* Money */
+  .money { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; }
+  .money .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 0 0 14px; }
+  .money label { font-size: 14px; font-weight: 700; display: block; margin: 0 0 6px; }
+  .money input { width: 100%; }
+  .money .out { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin: 4px 0 6px; }
+  .money .how { font-size: 13.5px; line-height: 1.5; color: var(--ink-3); margin: 0; }
+  /* Phases and costs */
+  .phase { display: grid; grid-template-columns: 118px 1fr; gap: 4px 16px; padding: 14px 0; border-top: 1px solid var(--rule); }
+  .phase:last-child { border-bottom: 1px solid var(--rule); }
+  .phase .when { font-size: 13px; font-weight: 800; color: var(--blue); letter-spacing: .02em; padding-top: 3px; }
+  .phase h3 { font-size: 17px; margin: 0 0 4px; }
+  .phase p, .phase li { font: 400 15.5px/1.55 var(--serif); color: var(--ink-2); margin: 0 0 6px; }
+  .phase ul { margin: 4px 0 0 18px; padding: 0; }
+  table.cost { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+  table.cost th, table.cost td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 1.5; }
+  table.cost th { width: 34%; font-weight: 700; color: var(--ink); }
+  table.cost td { font-family: var(--serif); color: var(--ink-2); }
+  table.cost tr:last-child th, table.cost tr:last-child td { border-bottom: 0; }
+  .small { font-size: 13px; line-height: 1.5; color: var(--ink-3); margin: 10px 0 0; }
+  /* Roles */
+  .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .role { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 16px; }
+  .role b { display: block; font-size: 15.5px; margin: 0 0 8px; }
+  .role ol { margin: 0 0 0 18px; padding: 0; }
+  .role li { font: 400 15px/1.5 var(--serif); color: var(--ink-2); margin: 0 0 8px; }
+  /* Next step */
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .choice { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; }
+  .choice b { font-size: 17px; margin: 0 0 6px; }
+  .choice p { font: 400 15px/1.5 var(--serif); color: var(--ink-2); margin: 0 0 14px; flex: 1; }
+  .choice a.cta { margin: 0; }
+  .choice a.cta.alt, .choice a.cta.alt:visited { background: #fff; color: var(--blue); border: 1.5px solid var(--blue); box-shadow: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+  .actions button { flex: 1 1 180px; margin: 0; font: 700 15px/1.2 var(--font); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; cursor: pointer; }
+  .actions button:hover { border-color: var(--blue); color: var(--blue); }
+  .done { font-size: 13.5px; color: var(--green); min-height: 18px; margin: 8px 0 0; }
+  .note-box { background: var(--blue-wash); border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.55; color: var(--ink); margin: 26px 0 0; }
+  .missing { background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 26px; box-shadow: var(--shadow); }
+  .hidden { display: none !important; }
+  .print-only { display: none; }
+  @media (max-width: 640px) {
+    #report h1 { font-size: 28px; }
+    .roles, .choices, .money .inputs { grid-template-columns: 1fr; }
+    .phase { grid-template-columns: 1fr; }
+    table.cost th { width: 40%; }
+  }
+  @media print {
+    @page { size: A4; margin: 14mm 14mm 16mm; }
+    body { background: #fff; }
+    body > :not(#report) { display: none !important; }
+    #report { max-width: none; padding: 0; zoom: 0.8; }
+    #report > :not(#doc):not(#missing) { display: none !important; }
+    .areas { grid-template-columns: 1fr 1fr; }
+    .choice a.cta { display: none; }
+    .print-only { display: block !important; }
+    .no-print, .actions, .done { display: none !important; }
+    .co { border: 0; padding: 0; }
+    .co:placeholder-shown { display: none; }
+    .scorebar, .prio, .area, .money, .role, .choice { box-shadow: none; }
+    .prio, .area, .phase, .role, table.cost tr { break-inside: avoid; }
+    .money input { border: 0; padding: 0; font-weight: 700; }
+    a { color: var(--ink); text-decoration: none; }
+  }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EW5Y0JHSF9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});try{if(localStorage.getItem('gantry_optout')==='1')gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});}catch(e){}gtag('js',new Date());gtag('config','G-EW5Y0JHSF9');</script>
+<script src="/config.js"></script><script src="/track.js" defer></script>
+<script src="hc-data.js"></script>
+</head>
+<body>
+<main id="report">
+
+  <!-- Shown when the link has no valid answers -->
+  <div id="missing" class="missing hidden">
+    <h1>This link has no answers in it</h1>
+    <p class="intro">The written diagnostic is built from your ten Health Check answers. Take the check (about 60 seconds) and the link to your diagnostic appears with your score.</p>
+    <a class="cta" href="./?utm_source=report-missing">Take the Health Check</a>
+  </div>
+
+  <div id="doc" class="hidden">
+    <h1>Where the business leaks time and money, and what to fix first</h1>
+    <input class="co" id="co" type="text" placeholder="Your company name (optional)" aria-label="Company name, optional" autocomplete="organization">
+    <p class="prep" id="prep"></p>
+
+    <div class="scorebar">
+      <span class="num"><span id="score"></span><small> / 20</small></span>
+      <span class="bname" id="bname"></span>
+      <span class="lower">Lower is better. Each answer scores 0, 1 or 2.</span>
+    </div>
+
+    <section class="part" id="p-summary">
+      <h2><span class="n">1</span>Summary</h2>
+      <p class="serif" id="summary"></p>
+    </section>
+
+    <section class="part" id="p-areas">
+      <h2><span class="n">2</span>Where you stand, area by area</h2>
+      <p class="intro">Your ten answers, grouped into the four areas they describe. Red dots are the answers that scored 2.</p>
+      <div class="areas" id="areas"></div>
+    </section>
+
+    <section class="part" id="p-prio">
+      <h2><span class="n">3</span>Your three priorities</h2>
+      <p class="intro" id="prioIntro">Ranked by what they usually cost, money first. Each one has a fix your team can start in the next two weeks without buying anything.</p>
+      <div id="prios"></div>
+    </section>
+
+    <section class="part" id="p-money">
+      <h2><span class="n">4</span>What the manual work costs a year</h2>
+      <p class="intro">A rough figure for the hours in your band. Change the two numbers to fit your business; nothing you type here leaves this page.</p>
+      <div class="money">
+        <div class="inputs">
+          <div><label for="ppl">People who handle orders, stock or accounts</label><input id="ppl" type="number" min="1" max="500" step="1" value="5" inputmode="numeric"></div>
+          <div><label for="pay">Average monthly cost of one of them (salary plus CPF), S$</label><input id="pay" type="number" min="1000" max="30000" step="100" value="4500" inputmode="numeric"></div>
+        </div>
+        <div class="out" id="moneyOut"></div>
+        <p class="how" id="moneyHow"></p>
+      </div>
+    </section>
+
+    <section class="part" id="p-plan">
+      <h2><span class="n">5</span>A phased plan</h2>
+      <p class="intro">Small and certain first. Nothing in phase 1 needs a purchase or an outside party.</p>
+      <div id="phases"></div>
+    </section>
+
+    <section class="part" id="p-cost">
+      <h2><span class="n">6</span>What it usually costs to fix</h2>
+      <table class="cost">
+        <tr><th>Phase 1: the two-week fixes</th><td>S$0. Your own team's time, a few hours each.</td></tr>
+        <tr><th>Phase 2: one process fixed properly</th><td>Depends on the process and on what you already own. It is scoped after one walk-through of the process, and is often done with software you already pay for.</td></tr>
+        <tr><th>Phase 3: one connected system</th><td>For a trading or manufacturing company of 50 to 300 people, a full system that joins sales, stock, purchasing and accounts typically costs S$50,000 to S$200,000. Smaller firms often start with a grant-supported package: under Enterprise Singapore's EDGE grant, pre-approved ERP packages for wholesale have qualifying costs capped at S$45,000, with up to 50% support for SMEs.</td></tr>
+      </table>
+      <p class="small"><b>Grant rule worth knowing:</b> apply before you sign or pay anything for the grant-supported work. A contract or deposit before the application can disqualify it. Figures checked December 2026; confirm the current terms on the <a href="https://www.enterprisesg.gov.sg/financial-support/edge-grant" target="_blank" rel="noopener">Enterprise Singapore EDGE page</a> before you apply.</p>
+    </section>
+
+    <section class="part" id="p-roles">
+      <h2><span class="n">7</span>Questions to settle before anyone buys anything</h2>
+      <p class="intro">System decisions go wrong when one person decides alone. Send this page to the other two and agree the answers first.</p>
+      <div class="roles">
+        <div class="role"><b>Owner or managing director</b><ol>
+          <li>Which of these leaks has already cost us a customer or a margin we noticed?</li>
+          <li>If we fixed only one process this year, which one pays back first?</li>
+          <li>Who on our side owns the fix, with a day a week to give it?</li></ol></div>
+        <div class="role"><b>Finance head</b><ol>
+          <li>How many working days does our month-end close take, and which step waits longest?</li>
+          <li>Does the stock value in the system agree with the stock value in the accounts?</li>
+          <li>What does the cash flow look like for a project paid in milestones, after any grant?</li></ol></div>
+        <div class="role"><b>Operations or IT head</b><ol>
+          <li>Where is the same data typed twice between order and delivery?</li>
+          <li>Which product, customer or price lists would need cleaning before any system could use them?</li>
+          <li>Who would resist a change, and what would make their day easier?</li></ol></div>
+      </div>
+    </section>
+
+    <section class="part" id="p-next">
+      <h2><span class="n">8</span>If you want a second pair of eyes</h2>
+      <p class="intro">Optional. This report is yours either way. Pick whichever suits you.</p>
+      <div class="choices">
+        <div class="choice"><b>Talk it through: 20 minutes</b><p>Walk your first priority end to end with Sayed on a video call. You leave with three fixes ranked by payoff. Free, nothing to prepare.</p><a class="cta" id="callLink" href="/review-call.html?utm_source=health-check-report">See the open times</a></div>
+        <div class="choice"><b>No call: a 2-minute video</b><p>Describe the process in writing. Sayed records a 2-minute video on what he would fix first and sends it to you.</p><a class="cta alt" id="videoLink" href="/review-video.html?utm_source=health-check-report">Ask for the video</a></div>
+      </div>
+      <p class="print-only small">To book the 20 minutes or ask for the video, open <b>tools.gantry.work/review.html</b>.</p>
+      <div class="actions no-print">
+        <button type="button" id="btnPrint">Save as PDF or print</button>
+        <button type="button" id="btnCopy">Copy the link to send on</button>
+        <button type="button" id="btnMail">Email it to a colleague</button>
+      </div>
+      <p class="done" id="done" aria-live="polite"></p>
+      <p class="note-box">This is general guidance built from ten answers, not an audit. It reads the pattern your answers describe; your own figures will differ. Prepared with the SME Systems Health Check by Sayed Rashid, a former auditor who sets up business systems for Singapore companies. <a href="https://www.gantry.work/about" target="_blank" rel="noopener">About Sayed</a>.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function ev(name, p) { try { gtag("event", name, p || {}); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // 1. Read the ten answers from ?a=
+  var raw = new URLSearchParams(location.search).get("a") || "";
+  var ans = null;
+  if (/^\d{10}$/.test(raw)) {
+    ans = raw.split("").map(Number);
+    for (var k = 0; k < 10; k++) if (ans[k] >= QUESTIONS[k].a.length) { ans = null; break; }
+  }
+  if (!ans) { $("missing").classList.remove("hidden"); ev("report_view", { valid: "no" }); return; }
+  $("doc").classList.remove("hidden");
+
+  var pts = ans.map(function (a, q) { return hcPoints(q, a); });
+  var score = pts.reduce(function (s, p) { return s + p; }, 0);
+  var band = hcBand(score);
+  var na7 = ans[7] === 3; // single location
+  var label = "Health Check: " + score + "/20 (" + band.name + ")";
+
+  $("score").textContent = score;
+  $("bname").textContent = band.name;
+  var d = new Date();
+  $("prep").textContent = "Prepared " + d.toLocaleDateString("en-SG", { day: "numeric", month: "long", year: "numeric" }) + " from your answers to the SME Systems Health Check.";
+
+  // 2. Areas
+  var red = 0, areaRows = [];
+  HC_AREAS.forEach(function (ar) {
+    var qs = ar.qs.filter(function (q) { return !(q === 7 && na7); });
+    var got = qs.reduce(function (s, q) { return s + pts[q]; }, 0), max = qs.length * 2;
+    var r = max ? got / max : 0;
+    var st = r <= 0.25 ? ["ok", "Sound"] : r <= 0.6 ? ["mid", "Strained"] : ["bad", "Leaking"];
+    if (st[0] === "bad") red++;
+    areaRows.push({ name: ar.name, st: st });
+    var lis = ar.qs.map(function (q) {
+      var cls = pts[q] === 2 ? "p2" : pts[q] === 1 ? "p1" : "";
+      return '<li class="' + cls + '">' + esc(HC_DIAG[q].find[ans[q]]) + "</li>";
+    }).join("");
+    $("areas").insertAdjacentHTML("beforeend", '<div class="area"><div class="area-h"><b>' + esc(ar.name) + '</b><span class="pill ' + st[0] + '">' + st[1] + "</span></div><ul>" + lis + "</ul></div>");
+  });
+
+  // 3. Priorities: answers that scored 2 first, then 1, each ranked by HC_WEIGHT
+  var order = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].sort(function (a, b) { return HC_WEIGHT[b] - HC_WEIGHT[a]; });
+  var prio = order.filter(function (q) { return pts[q] === 2; }).concat(order.filter(function (q) { return pts[q] === 1; })).slice(0, 3);
+  if (!prio.length) {
+    $("p-cost").classList.add("hidden");
+    $("prioIntro").textContent = "None of your answers scored as a leak. Keep it that way: the moments to look again are a second site, a second entity, or a doubling of headcount.";
+  }
+  prio.forEach(function (q, i) {
+    var D = HC_DIAG[q];
+    $("prios").insertAdjacentHTML("beforeend",
+      '<div class="prio"><h3><span class="r">' + (i + 1) + "</span>" + esc(D.title) + "</h3><dl>" +
+      "<dt>What your answer says</dt><dd>" + esc(D.find[ans[q]]) + "</dd>" +
+      "<dt>What it costs you</dt><dd>" + esc(D.cost) + "</dd>" +
+      '<dt>Fix in the next two weeks, no purchase</dt><dd class="now">' + esc(D.now) + "</dd>" +
+      "<dt>The lasting fix</dt><dd>" + esc(D.system) + "</dd></dl></div>");
+  });
+
+  // Summary
+  var areaWord = ["none", "one", "two", "three", "all four"][red];
+  var sum = band.verdict + " ";
+  if (prio.length) {
+    sum += (red ? "Of the four areas below, " + areaWord + (red === 1 ? " is" : " are") + " leaking. " : "No area is leaking badly yet. ") +
+      "Your first priority is the one with the most money attached: " + HC_DIAG[prio[0]].title.toLowerCase() + ".";
+  }
+  $("summary").textContent = sum;
+
+  // 4. Money
+  function money() {
+    var n = Math.max(1, Math.min(500, +$("ppl").value || 0)), pay = Math.max(0, +$("pay").value || 0);
+    var f = function (h) { return Math.round(n * h * pay * 12 / 44 / 1000) * 1000; };
+    var lo = f(band.hrs[0]), hi = f(band.hrs[1]);
+    var fmt = function (v) { return "S$" + v.toLocaleString("en-SG"); };
+    $("moneyOut").textContent = lo === hi ? fmt(hi) + " a year" : (lo === 0 ? "Up to " + fmt(hi) : fmt(lo) + " to " + fmt(hi)) + " a year";
+    $("moneyHow").textContent = "Your band, " + band.name + ", usually loses " + band.hrs[0] + " to " + band.hrs[1] + " hours per person a week to retyping, checking and chasing. " +
+      n + " people × those hours × 52 weeks, at your monthly cost spread over a 44-hour week. A rough guide, not a measurement, and it leaves out the cost of the errors themselves.";
+  }
+  $("ppl").addEventListener("input", money); $("pay").addEventListener("input", money); money();
+  var used = false;
+  ["ppl", "pay"].forEach(function (id) { $(id).addEventListener("change", function () { if (!used) { used = true; ev("report_money_edit", { band: band.name }); } }); });
+
+  // 5. Phases
+  var ph = [];
+  if (prio.length) {
+    ph.push(["Next 2 weeks", "Phase 1: start the fixes that cost nothing", "<ul>" + prio.map(function (q) { return "<li>" + esc(HC_DIAG[q].now) + "</li>"; }).join("") + "</ul>"]);
+    var top = HC_DIAG[prio[0]];
+    ph.push(["Months 1 to 3", "Phase 2: fix one process properly", "<p>Take your first priority (" + esc(top.title.toLowerCase()) + ") and fix it as one bounded piece of work. " + esc(top.system) + " Use the count or log from phase 1 as the before figure, and measure again after.</p>"]);
+    if (score >= 11 || red >= 2) {
+      ph.push(["Months 3 to 9", "Phase 3: one source of truth", "<p>With " + (red >= 2 ? areaWord + " areas leaking" : "a score of " + score) + ", separate fixes start to fight each other, because each one copies data between tools. The lasting fix is one system that joins sales, stock, purchasing and accounts.</p><p>Start with the data, not the software: a clean product list, customer list and opening balances. Then move one process at a time, and keep the old way running until the new numbers agree.</p>"]);
+    } else {
+      ph.push(["Month 3", "Phase 3: decide whether you need one system at all", "<p>You probably do if one of these is true: a second entity or country, stock in more than one place, more than one sales channel, or admin headcount growing faster than sales. If none is true, the phase 2 fix may be enough for now.</p>"]);
+    }
+  } else {
+    ph.push(["Next review", "No plan needed today", "<p>Look again when you add a site, an entity or a sales channel, or when headcount doubles. Those are the moments a working setup starts to strain.</p>"]);
+  }
+  ph.forEach(function (p) {
+    $("phases").insertAdjacentHTML("beforeend", '<div class="phase"><div class="when">' + p[0] + "</div><div><h3>" + p[1] + "</h3>" + p[2] + "</div></div>");
+  });
+
+  // Number the sections that are showing
+  var nth = 0; Array.prototype.forEach.call(document.querySelectorAll("section.part"), function (sec) { if (!sec.classList.contains("hidden")) sec.querySelector(".n").textContent = ++nth; });
+
+  // 8. Sharing
+  var link = location.origin + location.pathname + "?a=" + ans.join("");
+  function done(t) { $("done").textContent = t; setTimeout(function () { $("done").textContent = ""; }, 4000); }
+  $("btnPrint").onclick = function () { ev("report_print", { band: band.name }); window.print(); };
+  $("btnCopy").onclick = function () {
+    ev("report_share", { method: "copy" });
+    var ok = function () { done("Link copied. Paste it into an email or WhatsApp."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(ok, function () { prompt("Copy this link:", link); });
+    else prompt("Copy this link:", link);
+  };
+  $("btnMail").onclick = function () {
+    ev("report_share", { method: "email" });
+    var co = $("co").value.trim();
+    location.href = "mailto:?subject=" + encodeURIComponent((co ? co + ": " : "") + "our systems diagnostic") +
+      "&body=" + encodeURIComponent("Ten questions on how our operation runs, and what they say about where we lose time and money. Have a look at sections 3 and 7 before we discuss:\n\n" + link + "\n");
+  };
+
+  // Tracking: where the reader came from (the result screen, or a forwarded link)
+  var via = /\/health-check\/(\?|$|index)/.test(document.referrer) ? "result" : "forward";
+  ev("report_view", { valid: "yes", band: band.name, score: score, via: via });
+  document.addEventListener("DOMContentLoaded", function () { if (window.gantryResult) window.gantryResult(label); });
+  [["callLink", "call"], ["videoLink", "video"]].forEach(function (x) { $(x[0]).addEventListener("click", function () { ev("report_next", { choice: x[1], band: band.name }); }); });
+})();
+</script>
+</body>
+</html>
