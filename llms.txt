@@ -29,6 +29,7 @@ Updated 19 November 2026. Every page below is free to use and to cite.
 - [DSO Calculator](https://tools.gantry.work/dso-calculator.html): DSO = receivables ÷ credit sales × days in the period; days beyond terms and cash tied up.
 - [Invoice Due Date Calculator](https://tools.gantry.work/invoice-due-date-calculator.html): due dates on net 7 to net 90 and net 30 EOM, days overdue, late interest and early payment discounts such as 2/10 net 30 (the annualised cost of skipping the discount).
 - [Get-Paid Kit](https://tools.gantry.work/get-paid-kit.html): payment reminder wording for day 1, 7 and 14, a statement cover note, a call script and a stop-supply rule. Free PDF.
+- [Statutory Demand for an Unpaid Invoice in Singapore](https://tools.gantry.work/statutory-demand-unpaid-invoice-singapore.html): IRDA section 125 (more than S$15,000 due, served at the registered office, 3 weeks), Small Claims up to S$20,000 or S$30,000 with consent, a dated collection ladder.
 
 ## Documents (free PDF generators)
 - [Invoice Generator](https://tools.gantry.work/invoice-generator.html): PDF invoices and Singapore GST tax invoices with logo, numbering and payment details.
@@ -44,6 +45,7 @@ Updated 19 November 2026. Every page below is free to use and to cite.
 - [Gross Profit Calculator](https://tools.gantry.work/gross-profit-calculator.html): gross and net margin, with a cost of goods sold helper from stock counts.
 - [Price Increase Calculator](https://tools.gantry.work/price-increase-calculator.html): the % change between two prices and the price that keeps your margin when costs rise.
 - [Restaurant Margin Checklist](https://tools.gantry.work/restaurant-margin-checklist.html): a weekly 15-minute check of delivery app fees, food cost and wastage for Singapore F&B.
+- [Shopee and Lazada Payout Reconciliation](https://tools.gantry.work/marketplace-payout-reconciliation-singapore.html): rebuild each payout from gross sales less vouchers, commission, fees, shipping and refunds; book sales at gross; GST on fees needs a valid tax invoice (IRAS).
 
 ## Stock, purchasing and imports
 - [Three-Way Match Guide and Checker](https://tools.gantry.work/three-way-match-guide.html): purchase order, goods received note and supplier invoice; worked example (100 ordered, 96 received, 100 invoiced) and a live checker.
@@ -53,6 +55,7 @@ Updated 19 November 2026. Every page below is free to use and to cite.
 - [Stock Take Variance Calculator](https://tools.gantry.work/stock-take-variance-calculator.html): record accuracy, lines within tolerance and variance value.
 - [Year-End Stock Take Checklist](https://tools.gantry.work/year-end-stock-take-checklist.html): count plan, freeze and cut-off note and a count sheet. Free PDF.
 - [Inventory Software Cost Calculator](https://tools.gantry.work/inventory-software-cost-calculator.html): 12-month cost of Zoho Inventory, inFlow, Cin7 Core, Unleashed and Odoo from users, locations and orders.
+- [Obsolete Stock Write-Off](https://tools.gantry.work/obsolete-stock-write-off-singapore.html): lower of cost and net realisable value (IAS 2, SFRS(I) 1-2), age bands 90/180/365 days, worked write-down.
 
 ## Construction and job costs
 - [Progress Claim Calculator (Singapore)](https://tools.gantry.work/progress-claim-calculator.html): work done to date + variations + materials on site, less retention and previous claims certified, plus GST; cumulative.
@@ -78,6 +81,9 @@ Updated 19 November 2026. Every page below is free to use and to cite.
 - [Month-End Close Scorecard](https://tools.gantry.work/month-end-close-scorecard.html): 10 questions for finance heads on where a long close waits (supplier invoices, stock vs the ledger, bank lines, intercompany, consolidation in Excel) and the close order: cut-off, bank, suppliers and accruals, stock and payroll, intercompany, margin and reports.
 - [What a System Project Really Consists Of](https://tools.gantry.work/system-project-parts-checklist.html): the nine parts of an ERP or system project (software, implementation, industry changes, data migration, links, training, your own people's time, support after go-live, a reserve for the unexpected) and a check for which parts a proposal leaves out.
 - [Data Migration Readiness Test](https://tools.gantry.work/data-migration-readiness-test.html): 12 questions before an ERP data migration; master data first, software second; count and clean, owners and sign-off, test load into a copy, opening balances tied to the trial balance, then the real load.
+- [ERP Cost in Singapore by Company Size](https://tools.gantry.work/erp-cost-singapore.html): year one S$8k to S$16k (5 to 10 staff), S$15k to S$40k (10 to 30), S$40k to S$110k (30 to 100); EDGE ERP up to 50% for SMEs, max S$30,000, cost cap S$60,000.
+- [ERP Implementation Timeline for an SME](https://tools.gantry.work/erp-implementation-timeline-sme.html): 6 to 10 weeks focused, 4 to 6 months full; EDGE outcome 1 week (pre-approved vendor) or 10 weeks; a dated 2027 plan.
+- [Is an ERP Worth It for a Small Company?](https://tools.gantry.work/is-erp-worth-it-small-company.html): six signs and a payback test with a worked example.
 
 ## WhatsApp Business and automation
 - [WhatsApp Business API Cost Calculator](https://tools.gantry.work/whatsapp-api-cost-calculator.html): the monthly bill at Meta's Singapore rates, the October 2026 change to replies and provider plans on top.
