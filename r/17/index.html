@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No. 17: Break-even point: units to sell each month | Gantry</title>
+<meta name="description" content="So you know the sales that cover the month before any profit starts. The steps in text and the free Break-Even Calculator.">
+<meta property="og:title" content="No. 17: Break-even point: units to sell each month">
+<meta property="og:description" content="So you know the sales that cover the month before any profit starts. The steps in text and the free Break-Even Calculator.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://tools.gantry.work/og-index.jpg">
+<meta property="og:url" content="https://tools.gantry.work/r/17/">
+<meta property="og:site_name" content="The Gantry">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/shared.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://tools.gantry.work/r/17/">
+<meta name="robots" content="noindex,follow">
+<meta name="author" content="Sayed Rashid">
+<style>
+  /* resources hub /r/ (build_r.py, 11 Dec 2026). Light look, same tokens and tabs as the tools home page. */
+  .card.rhub { max-width: 820px; padding-top: 28px; }
+  .rhub h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem); line-height: 1.04; letter-spacing: -0.035em; margin-bottom: 16px; max-width: 17ch; }
+  .rhub .lead { font-size: clamp(1.1rem, 1.02rem + .35vw, 1.28rem); color: var(--ink-2); margin-bottom: 18px; max-width: 44ch; }
+  .rhub .trust { margin: 0 0 28px; }
+  .r-q { display: none; align-items: center; gap: 10px; margin: 0 0 8px; padding: 0 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; transition: border-color .15s, box-shadow .15s; }
+  .js .r-q { display: flex; }
+  .r-q:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31,63,191,.18); }
+  .r-q svg { width: 20px; height: 20px; flex: none; color: var(--ink-3); }
+  .r-q input[type=search] { border: 0; box-shadow: none; padding: 14px 0; background: transparent; font-size: 16px; }
+  .r-q input[type=search]:focus { box-shadow: none; }
+  .r-tip { display: none; font-size: 14px; color: var(--ink-3); margin: 0 0 22px; }
+  .js .r-tip { display: block; }
+  .r-tip b { color: var(--ink-2); }
+  .rhub .ht-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .r-count { font-size: 14px; color: var(--ink-3); margin: 14px 0 12px; }
+  ol.r-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  @media (min-width: 760px) { ol.r-list { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .re { background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 18px 18px 14px; box-shadow: 0 1px 2px rgba(20,27,61,.04); scroll-margin-top: 16px; min-width: 0; }
+  .re[hidden] { display: none; }
+  .re.hit { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31,63,191,.16); }
+  .re-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 10px; }
+  .re-n, a.re-n:visited { display: inline-flex; align-items: baseline; gap: 3px; padding: 6px 10px 5px; border-radius: 10px; background: var(--blue-wash); color: var(--blue); font: 800 18px/1 var(--font); letter-spacing: -0.02em; text-decoration: none; }
+  .re-n span { font-size: 11px; letter-spacing: .06em; font-weight: 800; text-transform: uppercase; }
+  a.re-n:hover { background: var(--blue); color: #fff; }
+  .re-k { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; color: var(--ink-3); }
+  .re-tab { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--ink-2); padding: 3px 9px; border: 1px solid var(--rule); border-radius: 999px; white-space: nowrap; }
+  .re-t { font-size: 19px; line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 6px; }
+  .re-t a, .re-t a:visited { color: var(--ink); text-decoration: none; }
+  .re-t a:hover { color: var(--blue); }
+  .re-why { font: 400 16px/1.5 var(--serif); color: var(--ink-2); margin: 0 0 12px; }
+  details.re-steps { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 0 14px; }
+  details.re-steps > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; font: 700 15px/1.3 var(--font); color: var(--ink); }
+  details.re-steps > summary::-webkit-details-marker { display: none; }
+  details.re-steps > summary::after { content: "+"; flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-wash); color: var(--blue); font-size: 19px; font-weight: 700; line-height: 1; transition: transform .25s var(--ease); }
+  details.re-steps[open] > summary::after { transform: rotate(45deg); }
+  details.re-steps > summary:hover { color: var(--blue); }
+  details.re-steps[open] { padding-bottom: 12px; }
+  ol.re-ol { list-style: none; counter-reset: st; margin: 2px 0 0; padding: 0; display: grid; gap: 10px; }
+  ol.re-ol li { counter-increment: st; position: relative; padding-left: 36px; font: 400 16px/1.5 var(--serif); color: var(--ink); }
+  ol.re-ol li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 25px; height: 25px; border-radius: 50%; background: var(--blue); color: #fff; font: 800 13px/25px var(--font); text-align: center; }
+  .re code, .r-entry code { font: 600 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--blue-wash); color: var(--ink); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+  .re-ex { margin: 12px 0 0; padding: 11px 13px; background: var(--canary); border-radius: 10px; font: 400 15px/1.5 var(--serif); color: #3a3420; }
+  .re-ex b { font-family: var(--font); color: var(--ink); }
+  .re-note { margin: 10px 0 0; font: 400 15px/1.5 var(--serif); color: var(--ink-2); }
+  .re-src { margin: 8px 0 0; font-size: 13px; color: var(--ink-3); line-height: 1.45; }
+  a.re-tool, a.re-tool:visited { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 52px; padding: 11px 14px; border-radius: 12px; background: var(--blue); color: #fff; text-decoration: none; box-shadow: var(--shadow-btn); transition: background .2s, transform .2s var(--ease); }
+  a.re-tool:hover { background: var(--blue-d); color: #fff; transform: translateY(-1px); }
+  .re-tool-k { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; opacity: .78; }
+  .re-tool-n { flex: 1 1 160px; font: 700 16px/1.3 var(--font); }
+  a.re-tool svg { width: 20px; height: 20px; flex: none; transition: transform .2s var(--ease); }
+  a.re-tool:hover svg { transform: translateX(3px); }
+  .re-kit { margin: 12px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  .re-kit b { color: var(--ink); }
+  .re-aff { margin: 12px 0 0; padding: 11px 13px; border: 1px dashed var(--line); border-radius: 12px; }
+  .re-aff p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  .re-aff-k { display: inline-block; margin-bottom: 6px; padding: 3px 8px; border-radius: 999px; background: var(--canary); color: #3a3420; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; }
+  .re-aff a { font-weight: 700; white-space: nowrap; }
+  p.re-aff-d { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+  .re-share { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-3); }
+  .re-share span { overflow-wrap: anywhere; }
+  .re-copy { display: none; flex: none; min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font: 600 13.5px/1 var(--font); cursor: pointer; }
+  .js .re-copy { display: inline-block; }
+  .re-copy:hover { border-color: var(--blue); color: var(--blue); }
+  .re-copy.done { border-color: var(--green); color: var(--green); }
+  .r-empty { margin: 4px 0 0; padding: 20px 18px; background: #fff; border: 1px solid var(--rule); border-radius: 16px; font: 400 16px/1.55 var(--serif); color: var(--ink-2); }
+  .r-empty[hidden] { display: none; }
+  .r-empty b { font-family: var(--font); color: var(--ink); }
+  .r-empty ul { margin: 10px 0 0 20px; }
+  .r-empty li { margin-bottom: 4px; }
+  .r-after { max-width: 820px; }
+  .r-after .gt-book { margin-top: 48px; }
+  details.fold { margin-top: 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 0; background: none; }
+  details.fold:first-of-type { margin-top: 36px; border-top: 1px solid var(--rule); }
+  details.fold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font: 700 17px/1.35 var(--font); color: var(--ink); }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-wash); color: var(--blue); font-size: 20px; font-weight: 700; line-height: 1; transition: transform .25s var(--ease); }
+  details.fold[open] > summary::after { transform: rotate(45deg); }
+  details.fold .sub { font-size: 16.5px; margin-bottom: 14px; }
+  /* one entry on its own page (/r/<n>/) */
+  .card.r-entry { max-width: 680px; padding-top: 22px; }
+  .r-back { display: inline-block; margin-bottom: 18px; font-size: 14.5px; font-weight: 600; text-decoration: none; }
+  .r-big { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 14px; }
+  .r-big .re-n { font-size: 26px; padding: 8px 13px 7px; }
+  .r-entry h1 { margin-bottom: 12px; }
+  .r-entry .lead { margin-bottom: 22px; }
+  .r-entry h2.r-h { font-size: 19px; margin: 0 0 12px; }
+  .r-entry ol.re-ol li { font-size: 17px; }
+  .r-entry a.re-tool { margin-top: 24px; min-height: 58px; }
+  .r-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; font-size: 14.5px; font-weight: 600; }
+  .r-nav a { text-decoration: none; }
+  @media (max-width: 620px) {
+    .card.rhub { padding-top: 14px; }
+    .rhub .trust { margin-bottom: 22px; }
+    .re { padding: 16px 15px 12px; }
+    .re-t { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { a.re-tool, a.re-tool svg, details.re-steps > summary::after { transition: none; } a.re-tool:hover { transform: none; } }
+  @media print { .r-q, .r-tip, .ht-top, .ht-rail, .ht-hint, .re-copy, .gt-top, .gt-book, .gt-foot { display: none !important; } .re { break-inside: avoid; } }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EW5Y0JHSF9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});try{if(localStorage.getItem('gantry_optout')==='1')gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});}catch(e){}gtag('js',new Date());gtag('config','G-EW5Y0JHSF9');</script>
+<script src="/config.js"></script><script src="/track.js" defer></script><script src="/gantry-ui.js" defer></script>
+<meta name="gantry-checked" content="2026-12-11">
+<meta name="gantry-tool-category" content="hub">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+<header class="gt-top" id="gt-top">
+  <a class="gt-mark" href="/index.html" aria-label="The Gantry, all free tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" d="M3 21V4h18v17M3 9h18M8 9v5M16 9v5"/></svg>The Gantry</a>
+  <a class="gt-hbtn" href="/review-call.html?utm_source=tools&amp;utm_medium=r-17&amp;utm_campaign=tool_header" data-gtcta="tool_header">Book 20 min</a>
+</header>
+<main class="card r-entry" id="hub" data-n="17">
+  <a class="r-back" href="/r/">&larr; All video entries</a>
+  <div class="r-big"><span class="re-n"><span>No.</span>17</span><span class="re-k">Pin · TikTok</span><span class="re-tab">Margins are thin</span></div>
+  <h1>Break-even point: units to sell each month</h1>
+  <p class="lead">So you know the sales that cover the month before any profit starts.</p>
+  <div class="trust" id="gantry-trust"><img src="/sayed-320.jpg" alt="" width="28" height="28" loading="lazy"><div class="trust-t"><b>Sayed Rashid</b>, ex-auditor. First posted 4 December 2026.</div></div>
+  <h2 class="r-h">The steps</h2>
+  <ol class="re-ol"><li>Contribution per unit = selling price minus variable cost per unit.</li><li>Break-even units = fixed costs a month / contribution per unit.</li><li>Break-even sales = break-even units x price.</li></ol><p class="re-ex"><b>Worked example.</b> From the page: S$12,000 fixed costs, a S$50 price and a S$30 cost leave S$20 a unit: 600 units, or S$30,000 a month.</p>
+  <a class="re-tool" href="/break-even-calculator.html" data-r-tool="break-even-calculator"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Break-Even Calculator</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <p class="re-kit"><b>Kit:</b> The Margin Leak Check, offered on the tool page. Free, sent by email if you want it.</p>
+  <div class="re-share"><span>tools.gantry.work/r/17</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/17">Copy link</button></div>
+  <nav class="r-nav" aria-label="More entries"><a href="/r/16/">&larr; No. 16</a><a href="/r/18/">No. 18 &rarr;</a></nav>
+</main>
+<div class="gt-after r-after">
+  <section class="gt-book" id="gt-book" aria-labelledby="gtBookH">
+    <h2 id="gtBookH">Want a second pair of eyes on this?</h2>
+    <p class="gt-b-l">Bring the job from the video to a free 20-minute call. You leave with three fixes, ranked by payoff.</p>
+    <a class="gt-b-btn" href="/review-call.html?utm_source=tools&amp;utm_medium=r-17&amp;utm_campaign=tool_card" data-gtcta="tool_card">Book the free 20 minutes <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="gt-b-fine">Real examples, not slides.</p>
+    <div class="gt-b-who"><img src="/sayed-320.jpg" alt="Sayed Rashid" width="40" height="40" loading="lazy"><span><b>Sayed Rashid</b> · Ex-auditor · 38 systems live</span></div>
+  </section>
+</div>
+<footer class="gt-foot"><span>The Gantry · Singapore</span><nav aria-label="More from The Gantry"><a href="/index.html">All free tools</a><a href="/r/">From the videos</a><a href="https://www.gantry.work">Newsletter</a><a href="/about-sayed.html">About Sayed</a><a href="/privacy.html">Privacy</a></nav></footer>
+<script>document.querySelectorAll('[data-gtcta]').forEach(function (a) { a.addEventListener('click', function () { try { gtag('event', 'review_cta_click', { cta: a.getAttribute('data-gtcta'), tool_name: 'r-17', page: 'tool' }); } catch (e) {} }); });</script>
+<script>
+(function () {
+  var ev = function (k, p) { try { p = p || {}; p.tool_name = 'r'; p.tool_category = 'hub'; p.entry = '17'; p.place = 'entry'; gtag('event', k, p); } catch (e) {} };
+  document.addEventListener('click', function (e) {
+    var t = e.target, a; if (!t.closest) return;
+    if ((a = t.closest('a[data-r-tool]'))) ev('r_tool_click', { tool: a.getAttribute('data-r-tool') });
+    else if ((a = t.closest('a[data-r-kit]'))) ev('r_kit_click', { kit: a.getAttribute('data-r-kit') });
+    else if ((a = t.closest('a[data-r-aff]'))) ev('r_aff_click', { partner: a.getAttribute('data-r-aff') });
+    else if ((a = t.closest('.re-copy'))) {
+      var url = a.getAttribute('data-url');
+      try { navigator.clipboard.writeText(url).then(function () { a.textContent = 'Copied'; a.classList.add('done'); }, function () { window.prompt('Copy this link', url); }); } catch (x) { window.prompt('Copy this link', url); }
+      ev('r_copy');
+    }
+  });
+  ev('r_entry_view');
+})();
+</script>
+</body>
+</html>

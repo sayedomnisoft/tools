@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Steps, Free Tools and Kits in One List | Gantry</title>
+<meta name="description" content="Every Gantry short video and pin, numbered: the steps in text, the free tool that does the sum, and the kit. Search or filter by problem. No sign-up.">
+<meta property="og:title" content="From the videos: the steps, the free tool and the kit">
+<meta property="og:description" content="Every Gantry short video and pin, numbered: the steps in text, the free tool that does the sum, and the kit. Search or filter by problem. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tools.gantry.work/og-index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://tools.gantry.work/r/">
+<meta property="og:site_name" content="The Gantry">
+<meta property="og:locale" content="en_SG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.gantry.work/og-index.jpg">
+<link rel="stylesheet" href="/shared.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://tools.gantry.work/r/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Sayed Rashid">
+<style>
+  /* resources hub /r/ (build_r.py, 11 Dec 2026). Light look, same tokens and tabs as the tools home page. */
+  .card.rhub { max-width: 820px; padding-top: 28px; }
+  .rhub h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem); line-height: 1.04; letter-spacing: -0.035em; margin-bottom: 16px; max-width: 17ch; }
+  .rhub .lead { font-size: clamp(1.1rem, 1.02rem + .35vw, 1.28rem); color: var(--ink-2); margin-bottom: 18px; max-width: 44ch; }
+  .rhub .trust { margin: 0 0 28px; }
+  .r-q { display: none; align-items: center; gap: 10px; margin: 0 0 8px; padding: 0 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; transition: border-color .15s, box-shadow .15s; }
+  .js .r-q { display: flex; }
+  .r-q:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31,63,191,.18); }
+  .r-q svg { width: 20px; height: 20px; flex: none; color: var(--ink-3); }
+  .r-q input[type=search] { border: 0; box-shadow: none; padding: 14px 0; background: transparent; font-size: 16px; }
+  .r-q input[type=search]:focus { box-shadow: none; }
+  .r-tip { display: none; font-size: 14px; color: var(--ink-3); margin: 0 0 22px; }
+  .js .r-tip { display: block; }
+  .r-tip b { color: var(--ink-2); }
+  .rhub .ht-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .r-count { font-size: 14px; color: var(--ink-3); margin: 14px 0 12px; }
+  ol.r-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  @media (min-width: 760px) { ol.r-list { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .re { background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 18px 18px 14px; box-shadow: 0 1px 2px rgba(20,27,61,.04); scroll-margin-top: 16px; min-width: 0; }
+  .re[hidden] { display: none; }
+  .re.hit { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31,63,191,.16); }
+  .re-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 10px; }
+  .re-n, a.re-n:visited { display: inline-flex; align-items: baseline; gap: 3px; padding: 6px 10px 5px; border-radius: 10px; background: var(--blue-wash); color: var(--blue); font: 800 18px/1 var(--font); letter-spacing: -0.02em; text-decoration: none; }
+  .re-n span { font-size: 11px; letter-spacing: .06em; font-weight: 800; text-transform: uppercase; }
+  a.re-n:hover { background: var(--blue); color: #fff; }
+  .re-k { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; color: var(--ink-3); }
+  .re-tab { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--ink-2); padding: 3px 9px; border: 1px solid var(--rule); border-radius: 999px; white-space: nowrap; }
+  .re-t { font-size: 19px; line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 6px; }
+  .re-t a, .re-t a:visited { color: var(--ink); text-decoration: none; }
+  .re-t a:hover { color: var(--blue); }
+  .re-why { font: 400 16px/1.5 var(--serif); color: var(--ink-2); margin: 0 0 12px; }
+  details.re-steps { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 0 14px; }
+  details.re-steps > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; font: 700 15px/1.3 var(--font); color: var(--ink); }
+  details.re-steps > summary::-webkit-details-marker { display: none; }
+  details.re-steps > summary::after { content: "+"; flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-wash); color: var(--blue); font-size: 19px; font-weight: 700; line-height: 1; transition: transform .25s var(--ease); }
+  details.re-steps[open] > summary::after { transform: rotate(45deg); }
+  details.re-steps > summary:hover { color: var(--blue); }
+  details.re-steps[open] { padding-bottom: 12px; }
+  ol.re-ol { list-style: none; counter-reset: st; margin: 2px 0 0; padding: 0; display: grid; gap: 10px; }
+  ol.re-ol li { counter-increment: st; position: relative; padding-left: 36px; font: 400 16px/1.5 var(--serif); color: var(--ink); }
+  ol.re-ol li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 25px; height: 25px; border-radius: 50%; background: var(--blue); color: #fff; font: 800 13px/25px var(--font); text-align: center; }
+  .re code, .r-entry code { font: 600 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--blue-wash); color: var(--ink); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+  .re-ex { margin: 12px 0 0; padding: 11px 13px; background: var(--canary); border-radius: 10px; font: 400 15px/1.5 var(--serif); color: #3a3420; }
+  .re-ex b { font-family: var(--font); color: var(--ink); }
+  .re-note { margin: 10px 0 0; font: 400 15px/1.5 var(--serif); color: var(--ink-2); }
+  .re-src { margin: 8px 0 0; font-size: 13px; color: var(--ink-3); line-height: 1.45; }
+  a.re-tool, a.re-tool:visited { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 52px; padding: 11px 14px; border-radius: 12px; background: var(--blue); color: #fff; text-decoration: none; box-shadow: var(--shadow-btn); transition: background .2s, transform .2s var(--ease); }
+  a.re-tool:hover { background: var(--blue-d); color: #fff; transform: translateY(-1px); }
+  .re-tool-k { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; opacity: .78; }
+  .re-tool-n { flex: 1 1 160px; font: 700 16px/1.3 var(--font); }
+  a.re-tool svg { width: 20px; height: 20px; flex: none; transition: transform .2s var(--ease); }
+  a.re-tool:hover svg { transform: translateX(3px); }
+  .re-kit { margin: 12px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  .re-kit b { color: var(--ink); }
+  .re-aff { margin: 12px 0 0; padding: 11px 13px; border: 1px dashed var(--line); border-radius: 12px; }
+  .re-aff p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  .re-aff-k { display: inline-block; margin-bottom: 6px; padding: 3px 8px; border-radius: 999px; background: var(--canary); color: #3a3420; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; }
+  .re-aff a { font-weight: 700; white-space: nowrap; }
+  p.re-aff-d { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+  .re-share { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-3); }
+  .re-share span { overflow-wrap: anywhere; }
+  .re-copy { display: none; flex: none; min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font: 600 13.5px/1 var(--font); cursor: pointer; }
+  .js .re-copy { display: inline-block; }
+  .re-copy:hover { border-color: var(--blue); color: var(--blue); }
+  .re-copy.done { border-color: var(--green); color: var(--green); }
+  .r-empty { margin: 4px 0 0; padding: 20px 18px; background: #fff; border: 1px solid var(--rule); border-radius: 16px; font: 400 16px/1.55 var(--serif); color: var(--ink-2); }
+  .r-empty[hidden] { display: none; }
+  .r-empty b { font-family: var(--font); color: var(--ink); }
+  .r-empty ul { margin: 10px 0 0 20px; }
+  .r-empty li { margin-bottom: 4px; }
+  .r-after { max-width: 820px; }
+  .r-after .gt-book { margin-top: 48px; }
+  details.fold { margin-top: 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 0; background: none; }
+  details.fold:first-of-type { margin-top: 36px; border-top: 1px solid var(--rule); }
+  details.fold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font: 700 17px/1.35 var(--font); color: var(--ink); }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-wash); color: var(--blue); font-size: 20px; font-weight: 700; line-height: 1; transition: transform .25s var(--ease); }
+  details.fold[open] > summary::after { transform: rotate(45deg); }
+  details.fold .sub { font-size: 16.5px; margin-bottom: 14px; }
+  /* one entry on its own page (/r/<n>/) */
+  .card.r-entry { max-width: 680px; padding-top: 22px; }
+  .r-back { display: inline-block; margin-bottom: 18px; font-size: 14.5px; font-weight: 600; text-decoration: none; }
+  .r-big { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 14px; }
+  .r-big .re-n { font-size: 26px; padding: 8px 13px 7px; }
+  .r-entry h1 { margin-bottom: 12px; }
+  .r-entry .lead { margin-bottom: 22px; }
+  .r-entry h2.r-h { font-size: 19px; margin: 0 0 12px; }
+  .r-entry ol.re-ol li { font-size: 17px; }
+  .r-entry a.re-tool { margin-top: 24px; min-height: 58px; }
+  .r-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; font-size: 14.5px; font-weight: 600; }
+  .r-nav a { text-decoration: none; }
+  @media (max-width: 620px) {
+    .card.rhub { padding-top: 14px; }
+    .rhub .trust { margin-bottom: 22px; }
+    .re { padding: 16px 15px 12px; }
+    .re-t { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { a.re-tool, a.re-tool svg, details.re-steps > summary::after { transition: none; } a.re-tool:hover { transform: none; } }
+  @media print { .r-q, .r-tip, .ht-top, .ht-rail, .ht-hint, .re-copy, .gt-top, .gt-book, .gt-foot { display: none !important; } .re { break-inside: avoid; } }
+
+  /* ---- pick-what-to-fix tabs (hubtabs.py) ---- */
+  .ht-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+  .ht-ask { font-size: 18px; font-weight: 800; line-height: 1.25; margin: 0; }
+  .ht-sel, .ht-rail, .ht-hint, .ht-all { display: none; }
+  .js .ht-sel { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+  .js .ht-rail { display: block; position: relative; margin-bottom: 8px; }
+  .ht-sel span { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+  .ht-sel select { -webkit-appearance: none; appearance: none; width: auto; max-width: 100%; margin: 0; padding: 9px 36px 9px 12px; border-radius: 10px;
+    border: 1.5px solid var(--blue); color: var(--ink); font: 600 14px/1.2 inherit; font-family: inherit; cursor: pointer;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231f3fbf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 13px center / 12px 8px; }
+  .ht-sel select:hover { border-color: var(--blue); }
+  .ht-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .ht-chip { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 8px 10px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink); text-align: center;
+    font: 700 13.5px/1.25 inherit; font-family: inherit; cursor: pointer; transition: opacity .15s, border-color .15s, background .15s; }
+  .ht-chip i { flex: 0 0 auto; font-style: normal; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 6px; border-radius: 999px;
+    background: var(--blue-wash); color: var(--blue); }
+  .ht-chip:hover { border-color: var(--blue); background: var(--blue-wash); opacity: 1; }
+  .ht-chip:focus-visible, .ht-arr:focus-visible, .ht-sel select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .ht-chip.on { background: var(--blue); color: #fff; border-color: transparent; opacity: 1;
+    box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 6px 16px -8px rgba(20,27,61,.45); }
+  .ht-chip.on i { background: rgba(255,255,255,.2); color: #fff; }
+  .ht-chip.dim { opacity: .64; }
+  .ht-arr { display: none; }
+  .ht-why { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; margin: 0 0 4px; }
+  .ht-why:empty { display: none; }
+  .ht .ht-panel { margin-top: 14px; padding: 16px 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+  .ht .ht-panel .ht-h { font-size: 19px; font-weight: 800; line-height: 1.25; margin: 0 0 2px; }
+  .ht-pain { font-size: 14px; color: var(--ink-2); line-height: 1.5; margin: 0 0 10px; }
+  a.ht-pick { display: block; text-decoration: none; color: var(--ink); padding: 16px 18px; border-radius: 14px; border: 1px solid var(--blue);
+    background: #fff; transition: transform .12s ease; }
+  a.ht-pick:hover { transform: translateY(-2px); }
+  .ht-pick span { display: block; }
+  .ht-pk-k { font-size: 11px; letter-spacing: 1.4px; font-weight: 700; color: var(--blue); margin-bottom: 5px; }
+  .ht-pk-n { font-size: 19px; font-weight: 800; line-height: 1.2; margin-bottom: 4px; }
+  .ht-pk-d { font-size: 14px; color: var(--ink); line-height: 1.45; margin-bottom: 12px; }
+  .ht-pick .ht-pk-b { display: inline-block; padding: 11px 18px; border-radius: 10px; font-size: 15px; font-weight: 700; color: #fff;
+    background: var(--blue); }
+  .ht-also { font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-3); font-weight: 700; margin: 14px 0 7px; }
+  ul.ht-more { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 7px; }
+  ul.ht-more li { margin: 0; }
+  ul.ht-more a, ul.ht-more a:visited { display: block; height: 100%; padding: 9px 12px; border-radius: 10px; text-decoration: none; color: var(--ink);
+    background: #fff; border: 1px solid var(--rule); }
+  ul.ht-more a:hover { border-color: var(--blue); background: var(--blue-wash); }
+  ul.ht-more b { display: block; font-size: 14px; font-weight: 700; line-height: 1.3; }
+  ul.ht-more span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; color: var(--ink-2); line-height: 1.4; margin-top: 2px; }
+  .js .ht-panel { display: none; }
+  .js .ht-panel.on, .js .ht.showall .ht-panel { display: block; }
+  .js .ht-all { display: block; margin: 16px auto 0; padding: 10px 16px; background: transparent; color: var(--ink-2); border: 1px solid var(--line);
+    border-radius: 999px; font: 600 13px/1 inherit; font-family: inherit; cursor: pointer; }
+  .ht-all:hover { color: var(--blue); border-color: var(--blue); }
+  @media (max-width: 620px) {
+    .ht-top { flex-direction: column; align-items: stretch; gap: 8px; }
+    .js .ht-sel { display: block; }
+    .ht-sel span { display: none; }
+    /* 16px stops iPhone Safari zooming the page when the list opens */
+    .ht-sel select { width: 100%; font-size: 16px; padding: 12px 40px 12px 14px; border-radius: 12px; }
+    /* one row that scrolls sideways; the faded edge and the arrows say there is more */
+    .ht-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding: 2px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .ht-chips::-webkit-scrollbar { display: none; }
+    /* about three topics show at once, so the cut-off fourth one says "there is more" */
+    .ht-chip { flex: 0 0 104px; width: 104px; min-height: 52px; padding: 7px 8px; font-size: 13px; line-height: 1.2; }
+    .ht-chip i { display: none; }
+    .ht-rail.more-r .ht-chips { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 52px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 52px), transparent); }
+    .ht-rail.more-l .ht-chips { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 52px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 52px), transparent); }
+    .ht-rail.more-l.more-r .ht-chips { -webkit-mask-image: linear-gradient(to right, transparent, #000 52px, #000 calc(100% - 52px), transparent); mask-image: linear-gradient(to right, transparent, #000 52px, #000 calc(100% - 52px), transparent); }
+    .ht-arr { position: absolute; top: 50%; margin-top: -20px; width: 34px; height: 34px; padding: 0; border: none; border-radius: 50%; z-index: 2; cursor: pointer;
+      background: var(--blue); color: #fff; font: 800 21px/34px inherit; font-family: inherit; text-align: center;
+      box-shadow: 0 1px 2px rgba(20,27,61,.05), 0 14px 32px -20px rgba(20,27,61,.30); }
+    .ht-rail.more-r .ht-next { display: block; right: -5px; }
+    .ht-rail.more-l .ht-prev { display: block; left: -5px; }
+    .js .ht-hint { display: block; font-size: 12.5px; font-weight: 600; color: var(--blue); text-align: right; margin: -2px 0 8px; }
+    .js .ht.swiped .ht-hint, .js .ht.fits .ht-hint { display: none; }
+    .ht .ht-panel { padding: 14px 12px 16px; }
+    ul.ht-more { grid-template-columns: 1fr; }
+  }
+
+  /* light look (17 Nov 2026): calmer type, white cards, blue for the one thing to press */
+  .ht-ask { font-size: 20px; letter-spacing: -0.02em; }
+  .ht-chip { border-width: 1px; box-shadow: 0 1px 2px rgba(20,27,61,.04); font-size: 14px; }
+  .ht-why { font-size: 14px; color: var(--ink-3); }
+  .ht .ht-panel { margin-top: 18px; padding: 22px 20px 22px; border: 1px solid var(--rule); box-shadow: var(--shadow); }
+  .ht .ht-panel .ht-h { font-size: 22px; letter-spacing: -0.02em; }
+  .ht-pain { font: 400 16.5px/1.55 var(--serif); color: var(--ink-2); margin: 4px 0 16px; }
+  a.ht-pick { border: 1px solid var(--rule); background: var(--paper); padding: 18px 18px 16px; }
+  a.ht-pick:hover { border-color: var(--blue); }
+  .ht-pk-k { font-size: 12px; letter-spacing: .12em; font-weight: 800; }
+  .ht-pk-n { font-size: 20px; letter-spacing: -0.02em; }
+  .ht-pk-d { font: 400 16px/1.5 var(--serif); color: var(--ink-2); }
+  .ht-pick .ht-pk-b { min-height: 46px; padding: 13px 20px; border-radius: 12px; font-size: 16px; box-shadow: var(--shadow-btn); }
+  a.ht-pick:hover .ht-pk-b { background: var(--blue-d); }
+  .ht-also { font-size: 12.5px; letter-spacing: .12em; font-weight: 800; margin: 20px 0 10px; }
+  ul.ht-more { gap: 8px; }
+  ul.ht-more a, ul.ht-more a:visited { padding: 12px 14px; border-radius: 12px; }
+  ul.ht-more b { font-size: 15px; }
+  ul.ht-more span { font: 400 14px/1.45 var(--serif); }
+  @media (max-width: 620px) { .ht-arr { box-shadow: 0 4px 12px -4px rgba(20,27,61,.45); } .ht .ht-panel { padding: 18px 14px; } }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EW5Y0JHSF9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});try{if(localStorage.getItem('gantry_optout')==='1')gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});}catch(e){}gtag('js',new Date());gtag('config','G-EW5Y0JHSF9');</script>
+<script src="/config.js"></script><script src="/track.js" defer></script><script src="/gantry-ui.js" defer></script>
+<meta name="gantry-checked" content="2026-12-11">
+<meta name="gantry-tool-category" content="hub">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+<header class="gt-top" id="gt-top">
+  <a class="gt-mark" href="/index.html" aria-label="The Gantry, all free tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" d="M3 21V4h18v17M3 9h18M8 9v5M16 9v5"/></svg>The Gantry</a>
+  <a class="gt-hbtn" href="/review-call.html?utm_source=tools&amp;utm_medium=r&amp;utm_campaign=tool_header" data-gtcta="tool_header">Book 20 min</a>
+</header>
+<div class="card rhub" id="hub">
+  <h1>From the videos: the steps, the tool, the kit</h1>
+  <p class="lead">Every Gantry short video and pin has a number. Find yours for the steps in text, the free tool that does the sum, and the kit if there is one. No sign-up.</p>
+  <div class="trust" id="gantry-trust"><img src="/sayed-320.jpg" alt="" width="28" height="28" loading="lazy"><div class="trust-t"><b>Built by Sayed Rashid</b>, ex-auditor, 38 systems live. Each entry links to a free tool on this site.</div></div>
+
+  <label class="r-q" for="rQ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="rQ" placeholder="Search: GST, stock, or a number" autocomplete="off" enterkeyhint="search" aria-label="Search the entries"></label>
+  <p class="r-tip">Got a number from a caption? Type it, for example <b>12</b>, or go to <b>tools.gantry.work/r/12</b>.</p>
+<div class="ht" id="ht">
+  <div class="ht-top">
+    <p class="ht-ask" id="htAsk">Or pick what you want to fix</p>
+    <div class="ht-sel"><span>Or pick from a list:</span><select id="htSel" aria-label="Choose what you want to fix"><option value="all">All videos (20)</option><option value="start">Not sure yet (2)</option><option value="cash">Customers pay late (3)</option><option value="stock">Stock does not match (3)</option><option value="jobs">Jobs run over budget (3)</option><option value="margin">Margins are thin (3)</option><option value="docs">Paperwork by hand (3)</option><option value="grants">Grants and InvoiceNow (0)</option><option value="whatsapp">WhatsApp is a mess (3)</option></select></div>
+  </div>
+  <div class="ht-rail" id="htRail">
+    <button type="button" class="ht-arr ht-prev" id="htPrev" aria-label="Show earlier topics">&lsaquo;</button>
+    <div class="ht-chips" id="htChips" role="tablist" aria-labelledby="htAsk"><button type="button" class="ht-chip" role="tab" id="ht-t-all" data-tab="all" aria-selected="false" aria-controls="rList"><span>All videos</span><i>20</i></button><button type="button" class="ht-chip" role="tab" id="ht-t-start" data-tab="start" aria-selected="false" aria-controls="rList"><span>Not sure yet</span><i>2</i></button><button type="button" class="ht-chip" role="tab" id="ht-t-cash" data-tab="cash" aria-selected="false" aria-controls="rList"><span>Customers pay late</span><i>3</i></button><button type="button" class="ht-chip" role="tab" id="ht-t-stock" data-tab="stock" aria-selected="false" aria-controls="rList"><span>Stock does not match</span><i>3</i></button><button type="button" class="ht-chip" role="tab" id="ht-t-jobs" data-tab="jobs" aria-selected="false" aria-controls="rList"><span>Jobs run over budget</span><i>3</i></button><button type="button" class="ht-chip" role="tab" id="ht-t-margin" data-tab="margin" aria-selected="false" aria-controls="rList"><span>Margins are thin</span><i>3</i></button><button type="button" class="ht-chip" role="tab" id="ht-t-docs" data-tab="docs" aria-selected="false" aria-controls="rList"><span>Paperwork by hand</span><i>3</i></button><button type="button" class="ht-chip dim" role="tab" id="ht-t-grants" data-tab="grants" aria-selected="false" aria-controls="rList"><span>Grants and InvoiceNow</span><i>0</i></button><button type="button" class="ht-chip" role="tab" id="ht-t-whatsapp" data-tab="whatsapp" aria-selected="false" aria-controls="rList"><span>WhatsApp is a mess</span><i>3</i></button></div>
+    <button type="button" class="ht-arr ht-next" id="htNext" aria-label="Show more topics">&rsaquo;</button>
+  </div>
+  <p class="ht-hint" id="htHint" aria-hidden="true">Swipe sideways for all 8 topics &rarr;</p>
+</div>
+  <p class="r-count" id="rCount" aria-live="polite">20 entries, newest last.</p>
+  <ol class="r-list" id="rList" role="tabpanel" aria-labelledby="htAsk">
+  <li class="re" id="r1" data-n="1" data-tab="docs">
+    <div class="re-top"><a class="re-n" href="/r/1/" aria-label="Entry 1, its own page"><span>No.</span>1</a><span class="re-k">Short · TikTok</span><span class="re-tab">Paperwork by hand</span></div>
+    <h2 class="re-t"><a href="/r/1/">Payslip format in Singapore: the 12 items MOM requires</a></h2>
+    <p class="re-why">So every payslip carries all 12 items MOM lists, not one salary number.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Both full names, the payment date and the salary period.</li><li>Basic pay, allowances, other payments and deductions.</li><li>Overtime hours, overtime pay and the net salary paid.</li></ol><p class="re-note">Issue the payslip with the pay, or within three working days.</p><p class="re-src">Source: Ministry of Manpower (MOM), itemised payslips, read 20 Nov 2026.</p></details>
+    <a class="re-tool" href="/payslip-generator-singapore.html" data-r-tool="payslip-generator-singapore"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Payslip Generator (Singapore)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> 1 January 2027 on One Page, offered on the tool page. Free, sent by email if you want it.</p>
+    <div class="re-share"><span>tools.gantry.work/r/1</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/1">Copy link</button></div>
+  </li>
+  <li class="re" id="r2" data-n="2" data-tab="margin">
+    <div class="re-top"><a class="re-n" href="/r/2/" aria-label="Entry 2, its own page"><span>No.</span>2</a><span class="re-k">Short · TikTok</span><span class="re-tab">Margins are thin</span></div>
+    <h2 class="re-t"><a href="/r/2/">How to calculate GST and service charge in Singapore</a></h2>
+    <p class="re-why">So your menu prices and bills put GST on the right base, in the right order.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Add the 10% service charge first: S$100 becomes S$110.</li><li>Then add 9% GST on the S$110: that is S$9.90.</li><li>The total is S$119.90. Shortcut: price x 1.199.</li></ol><p class="re-note">GST is charged on the service charge too.</p><p class="re-src">Source: IRAS hotel and F&amp;B example (9% GST, 10% service charge).</p></details>
+    <a class="re-tool" href="/gst-calculator.html" data-r-tool="gst-calculator"><span class="re-tool-k">Free tool</span><span class="re-tool-n">GST Calculator</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> The Margin Leak Check, offered on the tool page. Free, sent by email if you want it.</p>
+    <div class="re-share"><span>tools.gantry.work/r/2</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/2">Copy link</button></div>
+  </li>
+  <li class="re" id="r3" data-n="3" data-tab="jobs">
+    <div class="re-top"><a class="re-n" href="/r/3/" aria-label="Entry 3, its own page"><span>No.</span>3</a><span class="re-k">Short · TikTok</span><span class="re-tab">Jobs run over budget</span></div>
+    <h2 class="re-t"><a href="/r/3/">Overtime pay in Singapore: the MOM formula with an example</a></h2>
+    <p class="re-why">So overtime on the payslip is worked out, not guessed.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Hourly basic rate: 12 x monthly basic pay, divided by (52 x 44).</li><li>Overtime is at least 1.5 x that hourly rate.</li><li>It covers workmen earning up to S$4,500 basic, and other employees up to S$2,600.</li></ol><p class="re-ex"><b>Worked example.</b> S$2,000 basic is S$10.49 an hour, so overtime is S$15.73 an hour.</p><p class="re-src">Source: Ministry of Manpower (MOM), hours of work, overtime and rest days, read 20 Nov 2026.</p></details>
+    <a class="re-tool" href="/overtime-calculator-singapore.html" data-r-tool="overtime-calculator-singapore"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Overtime Calculator (Singapore)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> 1 January 2027 on One Page, offered on the tool page. Free, sent by email if you want it.</p>
+    <div class="re-share"><span>tools.gantry.work/r/3</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/3">Copy link</button></div>
+  </li>
+  <li class="re" id="r4" data-n="4" data-tab="whatsapp">
+    <div class="re-top"><a class="re-n" href="/r/4/" aria-label="Entry 4, its own page"><span>No.</span>4</a><span class="re-k">TikTok · Short</span><span class="re-tab">WhatsApp is a mess</span></div>
+    <h2 class="re-t"><a href="/r/4/">WhatsApp Business API templates: the 24-hour rule</a></h2>
+    <p class="re-why">So your order-ready and payment reminder messages are approved before the day you need them.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Each time a customer messages you, a 24-hour window opens. Inside it you can reply with any message.</li><li>Outside the window, only an approved message template can be sent.</li><li>Templates are marketing, utility or authentication. Meta&#x27;s review can take up to 24 hours, so write them early.</li></ol><p class="re-src">Source: Meta for Developers, message templates and pricing, read 18 Nov 2026.</p></details>
+    <a class="re-tool" href="/wati-free-trial-plan.html" data-r-tool="wati-free-trial-plan"><span class="re-tool-k">Free tool</span><span class="re-tool-n">WATI Free Trial: 7-Day Test Plan</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> The WATI 7-Day Trial Kit, offered on the tool page. Free, sent by email if you want it.</p><div class="re-aff"><span class="re-aff-k">Affiliate</span><p>WATI&#x27;s 7-day free trial runs on your own number. <a href="https://tools.gantry.work/go/?u=https%3A%2F%2Faffiliates.wati.io%2Fgantry-trial%3Fsid1%3Dtools-r-4" target="_blank" rel="sponsored noopener" data-r-aff="wati">See the 7-day trial on WATI&#x27;s site</a></p><p class="re-aff-d">Affiliate link: The Gantry may earn a commission if you sign up, at no extra cost to you.</p></div>
+    <div class="re-share"><span>tools.gantry.work/r/4</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/4">Copy link</button></div>
+  </li>
+  <li class="re" id="r5" data-n="5" data-tab="whatsapp">
+    <div class="re-top"><a class="re-n" href="/r/5/" aria-label="Entry 5, its own page"><span>No.</span>5</a><span class="re-k">TikTok · Short</span><span class="re-tab">WhatsApp is a mess</span></div>
+    <h2 class="re-t"><a href="/r/5/">WATI pricing in Singapore: the S$119 plan fee and what comes on top</a></h2>
+    <p class="re-why">So you budget for the whole bill, plan fee plus messages, before the first promotion goes out.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Growth is S$119 a month, billed annually, for three users.</li><li>Pro is S$329 a month for five users. Extra users are S$35 each.</li><li>Template messages are charged on top, per message.</li></ol><p class="re-src">Source: wati.io/pricing and Meta, read 20 Nov 2026. Prices change: the calculator shows the date it was last checked.</p></details>
+    <a class="re-tool" href="/wati-pricing-singapore.html" data-r-tool="wati-pricing-singapore"><span class="re-tool-k">Free tool</span><span class="re-tool-n">WATI Pricing Calculator (Singapore)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> The WATI 7-Day Trial Kit, offered on the tool page. Free, sent by email if you want it.</p><div class="re-aff"><span class="re-aff-k">Affiliate</span><p>WATI&#x27;s 7-day free trial runs on your own number. <a href="https://tools.gantry.work/go/?u=https%3A%2F%2Faffiliates.wati.io%2Fgantry-trial%3Fsid1%3Dtools-r-5" target="_blank" rel="sponsored noopener" data-r-aff="wati">See the 7-day trial on WATI&#x27;s site</a></p><p class="re-aff-d">Affiliate link: The Gantry may earn a commission if you sign up, at no extra cost to you.</p></div>
+    <div class="re-share"><span>tools.gantry.work/r/5</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/5">Copy link</button></div>
+  </li>
+  <li class="re" id="r6" data-n="6" data-tab="start">
+    <div class="re-top"><a class="re-n" href="/r/6/" aria-label="Entry 6, its own page"><span>No.</span>6</a><span class="re-k">Pin</span><span class="re-tab">Not sure yet</span></div>
+    <h2 class="re-t"><a href="/r/6/">Cost of manual work: what 5 hours a week of retyping costs a year</a></h2>
+    <p class="re-why">So you know what the retyping costs before you pay for anything to stop it.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Count who retypes orders and invoices, and the hours each spends on it a week.</li><li>Multiply by their cost per hour, then by 52 weeks.</li><li>Put your own hours and rates in the calculator to see your number.</li></ol><p class="re-ex"><b>Worked example.</b> Illustrative: 2 staff x 5 hours a week x S$20 an hour x 52 weeks = S$10,400 a year.</p></details>
+    <a class="re-tool" href="/cost-of-manual-work.html" data-r-tool="cost-of-manual-work"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Cost of Manual Work Calculator</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> The First Automation Kit for Make, offered on the tool page. Free, sent by email if you want it.</p><div class="re-aff"><span class="re-aff-k">Affiliate</span><p>Make&#x27;s free plan is enough to try one scenario. <a href="https://tools.gantry.work/go/?u=https%3A%2F%2Fwww.make.com%2Fen%2Fregister%3Fpc%3Dgntrywk" target="_blank" rel="sponsored noopener" data-r-aff="make">Start free on Make</a></p><p class="re-aff-d">Affiliate link: The Gantry may earn a commission if you sign up, at no extra cost to you.</p></div>
+    <div class="re-share"><span>tools.gantry.work/r/6</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/6">Copy link</button></div>
+  </li>
+  <li class="re" id="r7" data-n="7" data-tab="start">
+    <div class="re-top"><a class="re-n" href="/r/7/" aria-label="Entry 7, its own page"><span>No.</span>7</a><span class="re-k">Short</span><span class="re-tab">Not sure yet</span></div>
+    <h2 class="re-t"><a href="/r/7/">Why system projects stall: 3 boring parts nobody owns</a></h2>
+    <p class="re-why">So a project that has been almost done for a year gets a restart order, not another status meeting.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>The data: name one owner inside the business for cleaning and loading it.</li><li>The opening balances: name one owner for them.</li><li>The links to other systems: name one owner. Someone on your side, not the vendor.</li></ol></details>
+    <a class="re-tool" href="/system-project-rescue-checklist.html" data-r-tool="system-project-rescue-checklist"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Stalled System Project Rescue Checklist</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> The Stalled Project Rescue Checklist, offered on the tool page. Free, sent by email if you want it.</p>
+    <div class="re-share"><span>tools.gantry.work/r/7</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/7">Copy link</button></div>
+  </li>
+  <li class="re" id="r8" data-n="8" data-tab="cash">
+    <div class="re-top"><a class="re-n" href="/r/8/" aria-label="Entry 8, its own page"><span>No.</span>8</a><span class="re-k">Pin</span><span class="re-tab">Customers pay late</span></div>
+    <h2 class="re-t"><a href="/r/8/">Net 30 vs net 30 EOM: when the invoice is actually due</a></h2>
+    <p class="re-why">So you chase on the right day, and know which terms you are really giving.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Net 30: due 30 calendar days after the invoice date. Dated 3 October, due 2 November.</li><li>Net 30 EOM: due 30 days after the end of the month the invoice is dated in. Dated 3 March, due 30 April.</li><li>EOM gives the customer longer. Charge late interest only if your agreed terms allow it.</li></ol></details>
+    <a class="re-tool" href="/invoice-due-date-calculator.html" data-r-tool="invoice-due-date-calculator"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Invoice Due Date Calculator</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> <a href="/get-paid-kit.html" data-r-kit="paid">The Get-Paid Kit</a>. Free to read.</p>
+    <div class="re-share"><span>tools.gantry.work/r/8</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/8">Copy link</button></div>
+  </li>
+  <li class="re" id="r9" data-n="9" data-tab="jobs">
+    <div class="re-top"><a class="re-n" href="/r/9/" aria-label="Entry 9, its own page"><span>No.</span>9</a><span class="re-k">Pin</span><span class="re-tab">Jobs run over budget</span></div>
+    <h2 class="re-t"><a href="/r/9/">Job costing: budget vs actual on a job</a></h2>
+    <p class="re-why">So you see an overrun while the job is still running, not after it has finished.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Start from the job budget.</li><li>Take off materials, labour and subcontractors spent so far.</li><li>Compare what is left with the work still to do, while the job is open.</li></ol><p class="re-ex"><b>Worked example.</b> Illustrative: a S$20,000 job with S$9,000 of materials and S$4,500 of labour spent has S$6,500 of budget left.</p></details>
+    <a class="re-tool" href="/job-costing-calculator.html" data-r-tool="job-costing-calculator"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Job Costing Calculator</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> The Job Money Tracker, offered on the tool page. Free, sent by email if you want it.</p>
+    <div class="re-share"><span>tools.gantry.work/r/9</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/9">Copy link</button></div>
+  </li>
+  <li class="re" id="r10" data-n="10" data-tab="whatsapp">
+    <div class="re-top"><a class="re-n" href="/r/10/" aria-label="Entry 10, its own page"><span>No.</span>10</a><span class="re-k">TikTok · Short</span><span class="re-tab">WhatsApp is a mess</span></div>
+    <h2 class="re-t"><a href="/r/10/">Make.com credits gone in a week? The 15-minute schedule trap</a></h2>
+    <p class="re-why">So your credits go on real work, not on checks that find nothing.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>On the free plan, the fastest schedule is every 15 minutes.</li><li>Each check uses a credit, even when nothing is new.</li><li>Four checks an hour, all month, is 2,880 credits. Use a webhook instead: it runs only when data arrives.</li></ol><p class="re-src">Source: Make Academy and Help Centre, read 20 Nov 2026.</p></details>
+    <a class="re-tool" href="/make-credit-calculator.html" data-r-tool="make-credit-calculator"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Make Credit Calculator</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> The First Automation Kit for Make, offered on the tool page. Free, sent by email if you want it.</p><div class="re-aff"><span class="re-aff-k">Affiliate</span><p>Make&#x27;s free plan is enough to try one scenario. <a href="https://tools.gantry.work/go/?u=https%3A%2F%2Fwww.make.com%2Fen%2Fregister%3Fpc%3Dgntrywk" target="_blank" rel="sponsored noopener" data-r-aff="make">Start free on Make</a></p><p class="re-aff-d">Affiliate link: The Gantry may earn a commission if you sign up, at no extra cost to you.</p></div>
+    <div class="re-share"><span>tools.gantry.work/r/10</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/10">Copy link</button></div>
+  </li>
+  <li class="re" id="r11" data-n="11" data-tab="docs">
+    <div class="re-top"><a class="re-n" href="/r/11/" aria-label="Entry 11, its own page"><span>No.</span>11</a><span class="re-k">TikTok · Pin</span><span class="re-tab">Paperwork by hand</span></div>
+    <h2 class="re-t"><a href="/r/11/">Three-way match: check a supplier invoice before you pay</a></h2>
+    <p class="re-why">So you stop paying for goods that never came off the lorry.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Put the purchase order, the delivery order (or goods received note) and the invoice side by side.</li><li>Check them line by line: quantity ordered, quantity received, quantity billed.</li><li>Pay only for what arrived, and ask for a credit note for the rest.</li></ol><p class="re-ex"><b>Worked example.</b> From the guide: 100 rolls ordered at S$12, 96 delivered, 100 invoiced. Pay S$1,152 and ask for a S$48 credit note.</p></details>
+    <a class="re-tool" href="/three-way-match-guide.html" data-r-tool="three-way-match-guide"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Three Way Match: Worked Example and Live Checker</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> The Three-Way Match Check, offered on the tool page. Free, sent by email if you want it.</p>
+    <div class="re-share"><span>tools.gantry.work/r/11</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/11">Copy link</button></div>
+  </li>
+  <li class="re" id="r12" data-n="12" data-tab="docs">
+    <div class="re-top"><a class="re-n" href="/r/12/" aria-label="Entry 12, its own page"><span>No.</span>12</a><span class="re-k">Short · TikTok</span><span class="re-tab">Paperwork by hand</span></div>
+    <h2 class="re-t"><a href="/r/12/">Invoice numbers in Excel: one formula, no duplicates</a></h2>
+    <p class="re-why">So no two invoices share a number and every payment matches one invoice.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Keep one row per invoice, with the number in column A.</li><li>In cell A2, type <code>=&quot;INV-&quot;&amp;TEXT(ROW()-1,&quot;0000&quot;)</code></li><li>Fill it down, then paste the numbers as values so sorting never changes them.</li></ol><p class="re-src">Source: Microsoft Support, TEXT and ROW functions.</p></details>
+    <a class="re-tool" href="/invoice-generator.html" data-r-tool="invoice-generator"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Invoice Generator</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> <a href="/get-paid-kit.html" data-r-kit="paid">The Get-Paid Kit</a>. Free to read.</p>
+    <div class="re-share"><span>tools.gantry.work/r/12</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/12">Copy link</button></div>
+  </li>
+  <li class="re" id="r13" data-n="13" data-tab="stock">
+    <div class="re-top"><a class="re-n" href="/r/13/" aria-label="Entry 13, its own page"><span>No.</span>13</a><span class="re-k">Pin</span><span class="re-tab">Stock does not match</span></div>
+    <h2 class="re-t"><a href="/r/13/">Inventory record accuracy: aim for 95% within a 2% tolerance</a></h2>
+    <p class="re-why">So you know whether the stock number can be trusted before you buy or price from it.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Count each line and set the counted quantity next to the system quantity.</li><li>Accuracy = lines that match (within tolerance) / lines counted x 100.</li><li>Variance value = (counted minus system) x unit cost. Look at the biggest first.</li></ol><p class="re-note">Most operations aim for 95% or better within a 2% tolerance. Below 85%, the stock figure cannot be trusted for buying or costing.</p></details>
+    <a class="re-tool" href="/stock-take-variance-calculator.html" data-r-tool="stock-take-variance-calculator"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Stock Take Variance Calculator</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> <a href="/year-end-stock-take-checklist.html" data-r-kit="count">The Year-End Stock Take Kit</a>. Free to read.</p>
+    <div class="re-share"><span>tools.gantry.work/r/13</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/13">Copy link</button></div>
+  </li>
+  <li class="re" id="r14" data-n="14" data-tab="stock">
+    <div class="re-top"><a class="re-n" href="/r/14/" aria-label="Entry 14, its own page"><span>No.</span>14</a><span class="re-k">Short · TikTok</span><span class="re-tab">Stock does not match</span></div>
+    <h2 class="re-t"><a href="/r/14/">Reorder point formula: when to reorder stock</a></h2>
+    <p class="re-why">So you reorder from a number, not from memory.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Daily sales x the supplier lead time in days.</li><li>Add safety stock for slow deliveries and busy days.</li><li>When stock falls to that number, place the order.</li></ol><p class="re-ex"><b>Worked example.</b> 10 a day x 7 days, plus 20 safety stock: reorder at 90.</p></details>
+    <a class="re-tool" href="/reorder-point-calculator.html" data-r-tool="reorder-point-calculator"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Reorder Point and Safety Stock Calculator</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> <a href="/year-end-stock-take-checklist.html" data-r-kit="count">The Year-End Stock Take Kit</a>. Free to read.</p>
+    <div class="re-share"><span>tools.gantry.work/r/14</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/14">Copy link</button></div>
+  </li>
+  <li class="re" id="r15" data-n="15" data-tab="stock">
+    <div class="re-top"><a class="re-n" href="/r/15/" aria-label="Entry 15, its own page"><span>No.</span>15</a><span class="re-k">Pin</span><span class="re-tab">Stock does not match</span></div>
+    <h2 class="re-t"><a href="/r/15/">Year-end stock provision: 480 units, 13.7 months of cover</a></h2>
+    <p class="re-why">So slow stock is in the year-end numbers before anyone asks about it.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Months of cover = units on hand / units sold a month.</li><li>Put each item in a band. A common policy: 25% at 6 to 12 months, 50% at 12 to 24 months, 100% beyond that.</li><li>Provision = the item&#x27;s stock value x its band&#x27;s percentage.</li></ol><p class="re-ex"><b>Worked example.</b> From the page: 480 units at S$12.50 (S$6,000), selling 35 a month, is 13.7 months of cover. The 50% band gives a S$3,000 provision.</p></details>
+    <a class="re-tool" href="/slow-moving-stock-calculator.html" data-r-tool="slow-moving-stock-calculator"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Slow-Moving and Dead Stock Calculator</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> <a href="/year-end-stock-take-checklist.html" data-r-kit="count">The Year-End Stock Take Kit</a>. Free to read.</p>
+    <div class="re-share"><span>tools.gantry.work/r/15</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/15">Copy link</button></div>
+  </li>
+  <li class="re" id="r16" data-n="16" data-tab="cash">
+    <div class="re-top"><a class="re-n" href="/r/16/" aria-label="Entry 16, its own page"><span>No.</span>16</a><span class="re-k">Pin</span><span class="re-tab">Customers pay late</span></div>
+    <h2 class="re-t"><a href="/r/16/">DSO: how much cash late payers tie up</a></h2>
+    <p class="re-why">So late payment becomes one cash number you can act on.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>DSO = what customers owe / credit sales for the period x days in the period.</li><li>Compare DSO with your payment terms: the gap is how late customers pay on average.</li><li>Days late x average credit sales a day = the cash tied up.</li></ol><p class="re-ex"><b>Worked example.</b> From the page: S$120,000 owed on S$240,000 of credit sales in a quarter is a DSO of 45 days. On 30-day terms that is 15 days late, about S$40,000 tied up.</p></details>
+    <a class="re-tool" href="/dso-calculator.html" data-r-tool="dso-calculator"><span class="re-tool-k">Free tool</span><span class="re-tool-n">DSO Calculator</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> <a href="/get-paid-kit.html" data-r-kit="paid">The Get-Paid Kit</a>. Free to read.</p>
+    <div class="re-share"><span>tools.gantry.work/r/16</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/16">Copy link</button></div>
+  </li>
+  <li class="re" id="r17" data-n="17" data-tab="margin">
+    <div class="re-top"><a class="re-n" href="/r/17/" aria-label="Entry 17, its own page"><span>No.</span>17</a><span class="re-k">Pin · TikTok</span><span class="re-tab">Margins are thin</span></div>
+    <h2 class="re-t"><a href="/r/17/">Break-even point: units to sell each month</a></h2>
+    <p class="re-why">So you know the sales that cover the month before any profit starts.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Contribution per unit = selling price minus variable cost per unit.</li><li>Break-even units = fixed costs a month / contribution per unit.</li><li>Break-even sales = break-even units x price.</li></ol><p class="re-ex"><b>Worked example.</b> From the page: S$12,000 fixed costs, a S$50 price and a S$30 cost leave S$20 a unit: 600 units, or S$30,000 a month.</p></details>
+    <a class="re-tool" href="/break-even-calculator.html" data-r-tool="break-even-calculator"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Break-Even Calculator</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> The Margin Leak Check, offered on the tool page. Free, sent by email if you want it.</p>
+    <div class="re-share"><span>tools.gantry.work/r/17</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/17">Copy link</button></div>
+  </li>
+  <li class="re" id="r18" data-n="18" data-tab="jobs">
+    <div class="re-top"><a class="re-n" href="/r/18/" aria-label="Entry 18, its own page"><span>No.</span>18</a><span class="re-k">Pin</span><span class="re-tab">Jobs run over budget</span></div>
+    <h2 class="re-t"><a href="/r/18/">Progress claim: 40% of a S$186,000 contract, worked out</a></h2>
+    <p class="re-why">So each claim picks up everything owed to date, and nothing is billed twice.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Work done to date = % complete x contract sum. Claim cumulatively.</li><li>Take off retention, then everything certified before.</li><li>Add 9% GST to what is left.</li></ol><p class="re-ex"><b>Worked example.</b> From the page: 40% of S$186,000 is S$74,400. Less 5% retention (S$3,720) is S$70,680. Less S$17,670 certified before is S$53,010, or S$57,780.90 with GST.</p></details>
+    <a class="re-tool" href="/progress-claim-calculator.html" data-r-tool="progress-claim-calculator"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Progress Claim Calculator (Singapore)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> The Job Money Tracker, offered on the tool page. Free, sent by email if you want it.</p>
+    <div class="re-share"><span>tools.gantry.work/r/18</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/18">Copy link</button></div>
+  </li>
+  <li class="re" id="r19" data-n="19" data-tab="cash">
+    <div class="re-top"><a class="re-n" href="/r/19/" aria-label="Entry 19, its own page"><span>No.</span>19</a><span class="re-k">Pin</span><span class="re-tab">Customers pay late</span></div>
+    <h2 class="re-t"><a href="/r/19/">13-week cash flow: the 20-minute Monday routine</a></h2>
+    <p class="re-why">So a cash gap shows up weeks ahead, while there is still time to act.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Write last Friday&#x27;s real bank balance under that week.</li><li>Tick what came in and went out, move anything late, and add what you learnt: a new order, a bill, a promised date.</li><li>Find the lowest closing balance. If it is below your floor, pick one move and make the call today.</li></ol><p class="re-note">One person owns the sheet.</p></details>
+    <a class="re-tool" href="/13-week-cash-flow-calendar.html" data-r-tool="13-week-cash-flow-calendar"><span class="re-tool-k">Free tool</span><span class="re-tool-n">13-Week Cash Flow Forecast With Singapore Dates</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> The 13-Week Cash Calendar, on the same page. Free to read.</p>
+    <div class="re-share"><span>tools.gantry.work/r/19</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/19">Copy link</button></div>
+  </li>
+  <li class="re" id="r20" data-n="20" data-tab="margin">
+    <div class="re-top"><a class="re-n" href="/r/20/" aria-label="Entry 20, its own page"><span>No.</span>20</a><span class="re-k">Pin</span><span class="re-tab">Margins are thin</span></div>
+    <h2 class="re-t"><a href="/r/20/">Margin vs markup: why a 50% markup is only a 33% margin</a></h2>
+    <p class="re-why">So a 50% markup is never read as a 50% margin when you set prices.</p>
+    <details class="re-steps"><summary>The steps in text</summary><ol class="re-ol"><li>Markup is profit as a % of cost. Margin is profit as a % of the selling price.</li><li>A 50% markup on cost is a 33.3% margin on the price.</li><li>For a target margin, price = cost / (1 minus the margin).</li></ol><p class="re-ex"><b>Worked example.</b> Cost S$10 with a 50% markup: price S$15, profit S$5, margin S$5 / S$15 = 33.3%.</p></details>
+    <a class="re-tool" href="/markup-calculator.html" data-r-tool="markup-calculator"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Markup Calculator</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="re-kit"><b>Kit:</b> The Margin Leak Check, offered on the tool page. Free, sent by email if you want it.</p>
+    <div class="re-share"><span>tools.gantry.work/r/20</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/20">Copy link</button></div>
+  </li>
+  </ol>
+  <div class="r-empty" id="rEmpty" hidden><b>Nothing here yet.</b> No video in this list matches. Try fewer words, or one of these free tools:<ul><li><a href="/edge-grant-calculator.html">EDGE Grant Calculator</a></li><li><a href="/invoicenow-deadline.html">InvoiceNow Deadline Finder</a></li><li><a href="/invoicenow-explained.html">How InvoiceNow Works: One Invoice, Five Stops</a></li><li><a href="/index.html">All free tools, by problem</a></li></ul></div>
+</div>
+
+<div class="gt-after r-after">
+  <section class="gt-book" id="gt-book" aria-labelledby="gtBookH">
+    <h2 id="gtBookH">Want a second pair of eyes on this?</h2>
+    <p class="gt-b-l">Bring the job from the video to a free 20-minute call. You leave with three fixes, ranked by payoff.</p>
+    <a class="gt-b-btn" href="/review-call.html?utm_source=tools&amp;utm_medium=r&amp;utm_campaign=tool_card" data-gtcta="tool_card">Book the free 20 minutes <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="gt-b-fine">Real examples, not slides.</p>
+    <div class="gt-b-who"><img src="/sayed-320.jpg" alt="Sayed Rashid" width="40" height="40" loading="lazy"><span><b>Sayed Rashid</b> · Ex-auditor · 38 systems live</span></div>
+  </section>
+<details class="fold"><summary>How the numbers work</summary>
+    <p class="sub">Each Gantry short video and pin gets the next number, and keeps it. The caption ends with the number: tools.gantry.work/r/12 opens entry 12 on its own page, with the steps, the tool and the kit. You can also type the number in the search box above.</p>
+  </details>
+  <details class="fold"><summary>Is anything gated?</summary>
+    <p class="sub">No. This list, the steps and every tool are free to use with no sign-up. Some kits are sent by email if you ask for one. You never need to.</p>
+  </details>
+  <details class="fold"><summary>What "affiliate" means here</summary>
+    <p class="sub">A few entries are about Make or WATI and carry a link to their site, marked affiliate. The Gantry may earn a commission if you sign up, at no extra cost to you. The steps and the free tools are the same either way.</p>
+  </details>
+</div>
+<footer class="gt-foot"><span>The Gantry · Singapore</span><nav aria-label="More from The Gantry"><a href="/index.html">All free tools</a><a href="/r/">From the videos</a><a href="https://www.gantry.work">Newsletter</a><a href="/about-sayed.html">About Sayed</a><a href="/privacy.html">Privacy</a></nav></footer>
+<script>document.querySelectorAll('[data-gtcta]').forEach(function (a) { a.addEventListener('click', function () { try { gtag('event', 'review_cta_click', { cta: a.getAttribute('data-gtcta'), tool_name: 'r', page: 'tool' }); } catch (e) {} }); });</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://tools.gantry.work/r/#hub", "url": "https://tools.gantry.work/r/", "name": "From the videos: the steps, the free tool and the kit", "description": "Every Gantry short video and pin, numbered: the steps in text, the free tool that does the sum, and the kit. Search or filter by problem. No sign-up.", "inLanguage": "en-SG", "isPartOf": {"@id": "https://tools.gantry.work/#website"}, "author": {"@id": "https://tools.gantry.work/#sayed"}, "publisher": {"@id": "https://tools.gantry.work/#gantry"}, "dateModified": "2026-12-11", "mainEntity": {"@type": "ItemList", "numberOfItems": 20, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Payslip format in Singapore: the 12 items MOM requires", "url": "https://tools.gantry.work/r/#r1"}, {"@type": "ListItem", "position": 2, "name": "How to calculate GST and service charge in Singapore", "url": "https://tools.gantry.work/r/#r2"}, {"@type": "ListItem", "position": 3, "name": "Overtime pay in Singapore: the MOM formula with an example", "url": "https://tools.gantry.work/r/#r3"}, {"@type": "ListItem", "position": 4, "name": "WhatsApp Business API templates: the 24-hour rule", "url": "https://tools.gantry.work/r/#r4"}, {"@type": "ListItem", "position": 5, "name": "WATI pricing in Singapore: the S$119 plan fee and what comes on top", "url": "https://tools.gantry.work/r/#r5"}, {"@type": "ListItem", "position": 6, "name": "Cost of manual work: what 5 hours a week of retyping costs a year", "url": "https://tools.gantry.work/r/#r6"}, {"@type": "ListItem", "position": 7, "name": "Why system projects stall: 3 boring parts nobody owns", "url": "https://tools.gantry.work/r/#r7"}, {"@type": "ListItem", "position": 8, "name": "Net 30 vs net 30 EOM: when the invoice is actually due", "url": "https://tools.gantry.work/r/#r8"}, {"@type": "ListItem", "position": 9, "name": "Job costing: budget vs actual on a job", "url": "https://tools.gantry.work/r/#r9"}, {"@type": "ListItem", "position": 10, "name": "Make.com credits gone in a week? The 15-minute schedule trap", "url": "https://tools.gantry.work/r/#r10"}, {"@type": "ListItem", "position": 11, "name": "Three-way match: check a supplier invoice before you pay", "url": "https://tools.gantry.work/r/#r11"}, {"@type": "ListItem", "position": 12, "name": "Invoice numbers in Excel: one formula, no duplicates", "url": "https://tools.gantry.work/r/#r12"}, {"@type": "ListItem", "position": 13, "name": "Inventory record accuracy: aim for 95% within a 2% tolerance", "url": "https://tools.gantry.work/r/#r13"}, {"@type": "ListItem", "position": 14, "name": "Reorder point formula: when to reorder stock", "url": "https://tools.gantry.work/r/#r14"}, {"@type": "ListItem", "position": 15, "name": "Year-end stock provision: 480 units, 13.7 months of cover", "url": "https://tools.gantry.work/r/#r15"}, {"@type": "ListItem", "position": 16, "name": "DSO: how much cash late payers tie up", "url": "https://tools.gantry.work/r/#r16"}, {"@type": "ListItem", "position": 17, "name": "Break-even point: units to sell each month", "url": "https://tools.gantry.work/r/#r17"}, {"@type": "ListItem", "position": 18, "name": "Progress claim: 40% of a S$186,000 contract, worked out", "url": "https://tools.gantry.work/r/#r18"}, {"@type": "ListItem", "position": 19, "name": "13-week cash flow: the 20-minute Monday routine", "url": "https://tools.gantry.work/r/#r19"}, {"@type": "ListItem", "position": 20, "name": "Margin vs markup: why a 50% markup is only a 33% margin", "url": "https://tools.gantry.work/r/#r20"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free tools", "item": "https://tools.gantry.work/"}, {"@type": "ListItem", "position": 2, "name": "From the videos", "item": "https://tools.gantry.work/r/"}]}]}</script>
+<script>
+(function () {
+  'use strict';
+  var CFG = {"tabs": ["start", "cash", "stock", "jobs", "margin", "docs", "grants", "whatsapp"], "names": {"start": "Not sure yet", "cash": "Customers pay late", "stock": "Stock does not match", "jobs": "Jobs run over budget", "margin": "Margins are thin", "docs": "Paperwork by hand", "grants": "Grants and InvoiceNow", "whatsapp": "WhatsApp is a mess"}};
+  var $ = function (id) { return document.getElementById(id); };
+  var ev = function (n, p) { try { p = p || {}; p.tool_name = 'r'; p.tool_category = 'hub'; gtag('event', n, p); } catch (e) {} };
+  var ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var list = $('rList'), q = $('rQ'), sel = $('htSel'), box = $('htChips'), rail = $('htRail'), wrap = $('ht'), count = $('rCount'), empty = $('rEmpty');
+  var cards = Array.prototype.map.call(list.querySelectorAll('.re'), function (el) {
+    var st = el.querySelector('.re-steps');
+    return { el: el, n: el.getAttribute('data-n'), tab: el.getAttribute('data-tab'), text: el.textContent.toLowerCase().replace(/\s+/g, ' '), steps: st, stext: st ? st.textContent.toLowerCase() : '' };
+  });
+  var chips = {};
+  Array.prototype.forEach.call(box.querySelectorAll('.ht-chip'), function (c) { chips[c.getAttribute('data-tab')] = c; });
+  var tab = 'all', lastShown = cards.length, timer = null;
+  var NUM = /^(?:#|no\.?\s*|r\/|tools\.gantry\.work\/r\/)?(\d{1,4})\/?$/i;
+
+  function apply(how) {
+    var raw = q.value.trim(), m = NUM.exec(raw), words = raw.toLowerCase().split(/\s+/).filter(Boolean), shown = 0, hit = null;
+    cards.forEach(function (c) {
+      var ok = m ? c.n === String(parseInt(m[1], 10)) : (tab === 'all' || c.tab === tab) && words.every(function (w) { return c.text.indexOf(w) >= 0; });
+      c.el.hidden = !ok;
+      if (ok) { shown++; if (m) hit = c; }
+      // a word that only appears in the steps opens them; opened by search, closed again when the search is cleared
+      var inSteps = ok && !m && words.length && c.steps && words.some(function (w) { return c.stext.indexOf(w) >= 0; });
+      if (inSteps && !c.steps.open) { c.steps.open = true; c.steps.setAttribute('data-auto', '1'); }
+      else if (!inSteps && c.steps && c.steps.getAttribute('data-auto')) { c.steps.open = false; c.steps.removeAttribute('data-auto'); }
+    });
+    if (hit && hit.steps) hit.steps.open = true;
+    lastShown = shown;
+    count.textContent = m ? (hit ? 'Entry ' + hit.n + ':' : 'No entry ' + parseInt(m[1], 10) + ' yet.') :
+      (shown === cards.length ? cards.length + ' entries, newest last.' : 'Showing ' + shown + ' of ' + cards.length + (tab !== 'all' ? ' in ' + CFG.names[tab] : '') + '.');
+    empty.hidden = shown > 0;
+    if (how === 'type') {
+      clearTimeout(timer);
+      // only the number of results is sent, never the words typed
+      timer = setTimeout(function () { if (raw) ev('r_search', { results: lastShown, kind: m ? 'number' : 'words' }); }, 1200);
+    }
+  }
+  function select(t, how) {
+    tab = t;
+    Object.keys(chips).forEach(function (k) {
+      var on = k === t; chips[k].classList.toggle('on', on); chips[k].setAttribute('aria-selected', on ? 'true' : 'false'); chips[k].tabIndex = on ? 0 : -1;
+    });
+    sel.value = t;
+    if (how !== 'auto') {
+      if (NUM.test(q.value.trim())) q.value = '';
+      ev('r_tab', { tab: t, how: how });
+    }
+    reveal(t, how !== 'auto');
+    apply(how);
+  }
+
+  // the row of tabs on a phone scrolls sideways, as on the home page
+  var auto = 0, swiped = ls.get('gantry_hub_swiped') === '1';
+  if (swiped) wrap.classList.add('swiped');
+  function edges() {
+    var max = box.scrollWidth - box.clientWidth;
+    rail.classList.toggle('more-l', max > 6 && box.scrollLeft > 6);
+    rail.classList.toggle('more-r', max > 6 && box.scrollLeft < max - 6);
+    wrap.classList.toggle('fits', max <= 6);
+  }
+  function go(x, smooth) { auto++; setTimeout(function () { auto--; }, 700); try { box.scrollTo({ left: x, behavior: smooth ? 'smooth' : 'auto' }); } catch (e) { box.scrollLeft = x; } }
+  function reveal(t, smooth) {
+    var c = chips[t]; if (!c || box.scrollWidth - box.clientWidth <= 6) return;
+    var left = c.getBoundingClientRect().left - box.getBoundingClientRect().left + box.scrollLeft;
+    go(Math.max(0, Math.round(left - (box.clientWidth - c.offsetWidth) / 2)), smooth);
+  }
+  function didSwipe() { if (swiped) return; swiped = true; wrap.classList.add('swiped'); ls.set('gantry_hub_swiped', '1'); }
+  box.addEventListener('scroll', function () { edges(); if (!auto && box.scrollLeft > 20) didSwipe(); }, { passive: true });
+  window.addEventListener('resize', edges);
+  $('htNext').addEventListener('click', function () { didSwipe(); go(box.scrollLeft + Math.round(box.clientWidth * 0.7), true); });
+  $('htPrev').addEventListener('click', function () { didSwipe(); go(box.scrollLeft - Math.round(box.clientWidth * 0.7), true); });
+  Object.keys(chips).forEach(function (t) { chips[t].addEventListener('click', function () { select(t, 'click'); }); });
+  sel.addEventListener('change', function () { if (sel.value in chips) select(sel.value, 'list'); });
+  box.addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+    var all = Array.prototype.slice.call(box.querySelectorAll('.ht-chip')), i = all.indexOf(document.activeElement); if (i < 0) return;
+    e.preventDefault(); var n = all[(i + d + all.length) % all.length]; n.focus(); select(n.getAttribute('data-tab'), 'key');
+  });
+  q.addEventListener('input', function () { apply('type'); });
+  q.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    var v = cards.filter(function (c) { return !c.el.hidden; });
+    if (v.length === 1) { e.preventDefault(); v[0].el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  });
+
+  // clicks: tool, kit, affiliate (track.js also records affiliate_click), steps, copy
+  list.addEventListener('click', function (e) {
+    var t = e.target, card = t.closest && t.closest('.re'); if (!card) return;
+    var n = card.getAttribute('data-n'), a;
+    if ((a = t.closest('a[data-r-tool]'))) ev('r_tool_click', { entry: n, tool: a.getAttribute('data-r-tool'), place: 'hub' });
+    else if ((a = t.closest('a[data-r-kit]'))) ev('r_kit_click', { entry: n, kit: a.getAttribute('data-r-kit'), place: 'hub' });
+    else if ((a = t.closest('a[data-r-aff]'))) ev('r_aff_click', { entry: n, partner: a.getAttribute('data-r-aff'), place: 'hub' });
+    else if ((a = t.closest('.re-n, .re-t a'))) ev('r_entry_click', { entry: n });
+    else if ((a = t.closest('.re-copy'))) {
+      var url = a.getAttribute('data-url'), done = function () { a.textContent = 'Copied'; a.classList.add('done'); setTimeout(function () { a.textContent = 'Copy link'; a.classList.remove('done'); }, 1600); };
+      try { navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link', url); }); } catch (x) { window.prompt('Copy this link', url); }
+      ev('r_copy', { entry: n });
+    }
+  });
+  cards.forEach(function (c) { if (c.steps) c.steps.addEventListener('toggle', function () { if (c.steps.open && !c.steps.getAttribute('data-auto')) ev('r_steps_open', { entry: c.n }); }); });
+  window.addEventListener('beforeprint', function () { cards.forEach(function (c) { if (c.steps) c.steps.open = true; }); });
+
+  // start: ?q=12 or #r12 opens that entry; ?fix=stock opens a topic
+  var Q; try { Q = new URLSearchParams(location.search); } catch (e) { Q = { get: function () { return null; } }; }
+  var h = (location.hash || '').replace('#', ''), hm = /^r?(\d{1,4})$/.exec(h), fix = (Q.get('fix') || (h in chips ? h : '') || '').toLowerCase();
+  if (Q.get('q')) q.value = Q.get('q').slice(0, 60);
+  select(fix in chips ? fix : 'all', 'auto');
+  edges();
+  if (hm) {
+    var c = cards.filter(function (x) { return x.n === String(parseInt(hm[1], 10)); })[0];
+    if (c) { if (c.steps) c.steps.open = true; c.el.classList.add('hit'); setTimeout(function () { c.el.scrollIntoView({ block: 'start' }); }, 60); ev('r_entry_hash', { entry: c.n }); }
+  }
+})();
+</script>
+</body>
+</html>
