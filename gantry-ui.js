@@ -94,7 +94,7 @@
     'job-costing-calculator': 'claim:jobs', 'progress-claim-calculator': 'claim:jobs', 'quotation-generator': 'claim:jobs',
     'profit-margin-calculator': 'margin:margin', 'markup-calculator': 'margin:margin', 'gross-profit-calculator': 'margin:margin',
     'break-even-calculator': 'margin:margin', 'price-increase-calculator': 'margin:margin', 'gst-calculator': 'margin:margin', 'restaurant-margin-checklist': 'margin:margin',
-    'purchase-order-generator': 'match:docs', 'delivery-order-generator': 'match:docs', 'three-way-match-guide': 'match:docs',
+    'purchase-order-generator': 'match:docs', 'delivery-order-generator': 'match:docs', 'goods-received-note-generator': 'match:docs', 'three-way-match-guide': 'match:docs',
     'payslip-generator-singapore': 'payroll:hr', 'annual-leave-calculator-singapore': 'payroll:hr', 'sick-leave-calculator-singapore': 'payroll:hr',
     'overtime-calculator-singapore': 'payroll:hr', 'notice-period-calculator-singapore': 'payroll:hr', 'timesheet-calculator': 'payroll:hr',
     'singapore-public-holidays-2027': 'payroll:hr',

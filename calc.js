@@ -192,7 +192,7 @@ const CALCS = {
     }
   },
   duedate: {
-    html: `<div class="g4">${f('idate', 'Invoice date', '', '', 'date')}${sel('terms', 'Payment terms', [['0', 'Due on receipt'], ['7', 'Net 7'], ['14', 'Net 14'], ['15', 'Net 15'], ['30', 'Net 30'], ['45', 'Net 45'], ['60', 'Net 60'], ['90', 'Net 90'], ['eom30', 'Net 30 EOM (end of month)'], ['custom', 'Custom number of days']], '30')}${f('cdays', 'Custom days', '', 'only for custom')}${f('asat', 'Check against date', '', '', 'date')}</div>
+    html: `<div class="g4">${f('idate', 'Invoice date', '', '', 'date')}${sel('terms', 'Payment terms', [['0', 'Due on receipt'], ['7', 'Net 7'], ['14', 'Net 14'], ['15', 'Net 15'], ['30', 'Net 30'], ['45', 'Net 45'], ['60', 'Net 60'], ['90', 'Net 90'], ['eom30', '30 days EOM (end of month)'], ['eom45', '45 days EOM'], ['eom60', '60 days EOM'], ['eomf', 'End of the following month'], ['custom', 'Custom number of days']], '30')}${f('cdays', 'Custom days', '', 'only for custom')}${f('asat', 'Check against date', '', '', 'date')}</div>
       <div class="g4" style="margin-top:10px">${f('amt', 'Invoice amount (optional)', '', 'e.g. 4800')}${f('rate', 'Late interest % a year (optional)', '', 'only if your terms allow it')}${f('cur', 'Currency', 'S$')}</div>
       <div class="g4" style="margin-top:10px">${f('dpct', 'Early payment discount % (optional)', '', 'e.g. 2 for 2/10 net 30')}${f('ddays', 'Discount if paid within (days)', '', 'e.g. 10')}</div>
       <div class="tiles">${tile('t1', 'Due date')}${tile('t2', 'Status')}${tile('t3', 'Days overdue')}${tile('t4', 'Late interest so far')}</div>`,
@@ -201,12 +201,15 @@ const CALCS = {
       const id = $('idate').value ? new Date($('idate').value + 'T00:00:00') : null, as = $('asat').value ? new Date($('asat').value + 'T00:00:00') : new Date();
       if (!id || isNaN(id)) return { msg: 'Enter the invoice date.' };
       const t = $('terms').value; let due = new Date(id);
-      if (t === 'eom30') { due = new Date(id.getFullYear(), id.getMonth() + 1, 0); due.setDate(due.getDate() + 30); }
+      const em = /^eom(\d+)$/.exec(t);
+      if (em) { due = new Date(id.getFullYear(), id.getMonth() + 1, 0); due.setDate(due.getDate() + parseInt(em[1], 10)); }
+      else if (t === 'eomf') { due = new Date(id.getFullYear(), id.getMonth() + 2, 0); }
       else { const d = t === 'custom' ? num($('cdays').value) : num(t); if (!(d >= 0)) return { msg: 'Enter the custom number of days.' }; due.setDate(due.getDate() + d); }
       as.setHours(0, 0, 0, 0); const diff = Math.round((as - due) / 86400000), A = num($('amt').value), R = num($('rate').value);
       const interest = diff > 0 && A > 0 && R > 0 ? A * R / 100 * diff / 365 : 0;
       $('t1').textContent = fdate(due); $('t2').textContent = diff > 0 ? 'Overdue' : diff === 0 ? 'Due today' : `Due in ${-diff} days`; $('t3').textContent = diff > 0 ? int(diff) : '0'; $('t4').textContent = interest ? money(interest) : '—';
       let out = `<b style="color:var(--ink)">An invoice dated ${fdate(id)} on ${$('terms').selectedOptions[0].text} terms is due on ${fdate(due)}.</b> `;
+      const wd = due.getDay(); if (wd === 0 || wd === 6) out += `That is a ${wd === 6 ? 'Saturday' : 'Sunday'}; the date does not move unless your terms say so, so ask for payment by the Friday if you need the cash in the bank. `;
       out += diff > 0 ? `On ${fdate(as)} it is ${diff} days overdue${interest ? `, and ${R}% a year adds about ${money(interest)} of late interest` : ''}. ${diff <= 14 ? 'Time for a friendly reminder.' : diff <= 44 ? 'Time for a firm reminder and a phone call.' : 'Time for a final notice.'} The ${link('invoice-chaser.html', 'free reminder writer')} drafts it for you. ` : `Send a short courtesy reminder about three days before. `;
       const DP = num($('dpct').value), DD = num($('ddays').value), NT = Math.round((due - id) / 86400000);
       if (DP > 0 && DP < 100 && DD >= 0 && NT > DD) { const dl = new Date(id); dl.setDate(dl.getDate() + DD); const apr = DP / (100 - DP) * 365 / (NT - DD) * 100; out += `<br><br><b>Early payment discount ${DP}/${DD} net ${NT}:</b> paying by ${fdate(dl)} takes ${DP}% off${A > 0 ? `, so ${money(A * (1 - DP / 100))} instead of ${money(A)} (a saving of ${money(A * DP / 100)})` : ''}. Skipping the discount is like borrowing for ${NT - DD} days at about ${pct(apr)} a year (${DP} ÷ ${100 - DP} × 365 ÷ ${NT - DD}), so take it unless your cash costs more than that. `; }

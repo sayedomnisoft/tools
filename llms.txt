@@ -36,6 +36,7 @@ Updated 19 November 2026. Every page below is free to use and to cite.
 - [Quotation Generator](https://tools.gantry.work/quotation-generator.html): quotes with GST and a validity date that turn into an invoice in one click.
 - [Receipt Generator](https://tools.gantry.work/receipt-generator.html): payment receipts for cash, PayNow, bank transfer or card.
 - [Delivery Order Generator](https://tools.gantry.work/delivery-order-generator.html): delivery orders with a receiver signature block and no prices.
+- [Goods Received Note (GRN) Generator](https://tools.gantry.work/goods-received-note-generator.html): the buyer's record of what arrived, with ordered, delivered, accepted and rejected quantities, as PDF or CSV.
 - [Purchase Order Generator](https://tools.gantry.work/purchase-order-generator.html): numbered purchase orders with supplier, delivery date and terms.
 
 ## Margins, pricing and profit

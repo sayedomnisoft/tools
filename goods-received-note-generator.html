@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goods Received Note (GRN) Generator: Free Format, PDF and CSV</title>
+<meta name="description" content="A goods received note (GRN) records what actually arrived: ordered, delivered, accepted and rejected, signed on receipt. Free GRN format, PDF or CSV, no signup.">
+<meta property="og:title" content="Goods Received Note (GRN) Generator: Free Format, PDF and CSV">
+<meta property="og:description" content="Make a goods received note with ordered, delivered, accepted and rejected quantities. Print, PDF or CSV. Free, nothing uploaded.">
+<meta property="og:image" content="https://tools.gantry.work/og/goods-received-note-generator.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.gantry.work/og/goods-received-note-generator.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="docmaker.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://tools.gantry.work/goods-received-note-generator.html">
+<meta property="og:url" content="https://tools.gantry.work/goods-received-note-generator.html">
+<meta property="og:site_name" content="The Gantry">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Sayed Rashid">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Goods Received Note (GRN) Generator", "url": "https://tools.gantry.work/goods-received-note-generator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "The Gantry", "url": "https://www.gantry.work"}, "datePublished": "2026-12-14", "dateModified": "2026-12-14", "image": "https://tools.gantry.work/og/goods-received-note-generator.jpg", "isAccessibleForFree": true, "inLanguage": "en-SG", "author": {"@type": "Person", "@id": "https://tools.gantry.work/#sayed", "name": "Sayed Rashid", "url": "https://www.gantry.work/about", "description": "Former auditor who sets up business systems for small companies and writes The Gantry.", "sameAs": ["https://www.gantry.work", "https://github.com/sayedomnisoft", "https://www.youtube.com/@gantrywork"]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the full form of GRN?", "acceptedAnswer": {"@type": "Answer", "text": "GRN stands for goods received note, also called a goods receipt note or receiving report. It is the buyer's own record of what arrived from a supplier, counted and signed on receipt."}}, {"@type": "Question", "name": "What is the difference between a goods received note and a delivery order?", "acceptedAnswer": {"@type": "Answer", "text": "The supplier writes the delivery order and sends it with the goods: it says what they shipped. You write the goods received note: it says what your own person counted and accepted. When the two disagree, the GRN is what you pay against."}}, {"@type": "Question", "name": "Who prepares and signs the GRN?", "acceptedAnswer": {"@type": "Answer", "text": "The person who receives and counts the goods, usually the storekeeper or receiving clerk, with a second person checking quality or condition where it matters. Both sign, with the date and time."}}, {"@type": "Question", "name": "What if only part of the order arrives?", "acceptedAnswer": {"@type": "Answer", "text": "Record what was delivered and accepted on this GRN, mark the line short, and raise a new GRN when the balance arrives. The PO stays open until every line is received or cancelled."}}, {"@type": "Question", "name": "How long should I keep goods received notes in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "IRAS asks companies to keep source documents and records of their transactions for at least 5 years from the relevant Year of Assessment, and a GRN is one of those source documents. A scan or photo is acceptable."}}, {"@type": "Question", "name": "Is this GRN generator free, and where is my data stored?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, free with no signup. Everything you type stays in this browser (local storage). The PDF is made by your browser's print window and the CSV is built on your device. Nothing is uploaded."}}, {"@type": "Question", "name": "Can I make a GRN from my purchase order?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If you made the PO in the free purchase order generator on the same browser, pick it under \"Start from a purchase order\", or click \"Turn into goods received note\" on the PO page. The supplier, PO number, items and ordered quantities carry over; you enter what was delivered and accepted."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free tools", "item": "https://tools.gantry.work/"}, {"@type": "ListItem", "position": 2, "name": "Goods Received Note Generator", "item": "https://tools.gantry.work/goods-received-note-generator.html"}]}]}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EW5Y0JHSF9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});try{if(localStorage.getItem('gantry_optout')==='1')gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});}catch(e){}gtag('js',new Date());gtag('config','G-EW5Y0JHSF9');</script>
+<script src="/config.js"></script><script src="/track.js" defer></script><script src="/gantry-ui.js" defer></script>
+<meta name="gantry-checked" content="2026-12-14">
+<meta name="gantry-tool-category" content="finance_docs">
+<style>
+.grn-po label{font-size:14px;font-weight:700;margin-bottom:6px;display:block}.grn-po label small{font-weight:400;color:var(--ink-2);font-size:12px;margin-left:4px}
+.grn-tip{font-size:13px;color:var(--ink-2);margin:-4px 0 10px;line-height:1.45}
+.gi{border:1px solid var(--rule);border-radius:12px;padding:10px;margin-bottom:10px;background:#fcfcfa}
+.gi-top{display:grid;grid-template-columns:minmax(0,1fr) 74px 34px;gap:6px}
+.gi-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.gi-q label{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);font-weight:700;display:flex;flex-direction:column;gap:4px}
+.gi .gi-n{margin-top:0}
+.gi .x{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;cursor:pointer;font-size:16px}
+.gst{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:#eef0f5;color:var(--ink-2)}
+.gst-ok{background:var(--green-wash);color:var(--green)}.gst-short,.gst-bad{background:var(--red-wash);color:var(--red)}.gst-over{background:#fbf1b0;color:#6b5a00}
+.grn-sum{font-size:14.5px;line-height:1.55;border-radius:12px;padding:12px 14px;margin:0 0 12px;border:1px solid var(--rule);background:#fff}
+.grn-sum:empty{display:none}.grn-sum.k{background:var(--green-wash);border-color:#9fcfb3}.grn-sum.x{background:var(--red-wash);border-color:#efb7c3}.grn-sum.w{background:var(--blue-wash);border-color:#c9d3f5}
+.grn-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px}
+.grn-paper{min-width:560px}
+.grn-t td,.grn-t th{font-size:11.5px}.grn-paper table.grn-t th{letter-spacing:0;text-transform:none;font-size:11px;padding:7px 6px}.grn-t td{padding:7px 6px}.grn-t td:nth-child(2){min-width:140px}.grn-t th:last-child{width:26%}
+.answer table.gf{min-width:0}.grn-t .u{color:#666b85;font-size:10.5px}
+.pst{font-size:10.5px}.pst-short,.pst-bad{color:#b3261e}.pst-over{color:#7a6400}
+.grn-psum{background:#f4f5fa;border-radius:6px;padding:8px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.grn-sign div{font-size:11px}.grn-sign small{color:#777;font-size:9.5px}
+.gflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 6px;position:relative}
+.gflow .doc{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px;box-shadow:0 12px 32px -22px rgba(20,27,61,.45);animation:gfIn .6s ease both;position:relative}
+.gflow .doc:nth-child(2){animation-delay:.35s}.gflow .doc:nth-child(3){animation-delay:.7s}.gflow .doc:nth-child(4){animation-delay:1.05s}
+.gflow .k{font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.gflow .h{font-size:15px;font-weight:800;color:var(--ink);margin:3px 0 6px}
+.gflow .n{font-size:26px;font-weight:800;color:var(--ink);line-height:1}.gflow .n small{font-size:12px;font-weight:600;color:var(--ink-2)}
+.gflow .w{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.4}
+.gflow .grn{border:2px solid var(--blue)}.gflow .grn .n{color:var(--blue)}
+.gflow .bad .n{color:var(--red)}
+.gpay{max-width:none !important;margin:10px 0 4px;background:#fbf1b0;border:1px solid #e3d36b;border-radius:10px;padding:10px 13px;font-size:14.5px;line-height:1.5;animation:gfIn .6s ease 1.4s both}
+@keyframes gfIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gflow .doc,.gpay{animation:none}}
+@media (max-width:640px){.gflow{grid-template-columns:1fr 1fr}}
+.gtw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.gf{width:100%;border-collapse:collapse;font-size:14px;min-width:520px;margin:6px 0 14px}
+table.gf th{text-align:left;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-3);padding:0 10px 8px 0;border-bottom:1px solid var(--rule)}
+table.gf td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.gf td:first-child{font-weight:700;color:var(--ink)}
+@media (max-width:520px){.gi-top{grid-template-columns:minmax(0,1fr) 60px 32px}.gi input{padding:8px 7px!important}}
+@media (max-width:900px){.dm{grid-template-columns:minmax(0,1fr)}}
+@media print{.grn-paper{min-width:0}}
+</style>
+</head>
+<body>
+<div class="card dmcard">
+  <div class="brand"><a href="index.html">← THE GANTRY · TOOLS</a></div>
+  <h1>Goods Received Note (GRN) Generator</h1>
+  <p class="sub"><b>A goods received note (GRN) is the buyer's own record of what actually arrived:</b> the supplier, your PO number, and the quantity ordered, delivered, accepted and rejected, signed by the person who checked the goods. Fill it in below or load a purchase order, then print it, save it as a PDF or download a CSV for Excel. Free, no signup, nothing leaves your browser.</p>
+  <!-- guidelink --><p style="margin:-10px 0 18px;font-size:14px;color:var(--ink-2)">Paying suppliers? <a style="color:var(--blue)" href="three-way-match-guide.html">See how the GRN decides what you pay: the three-way match, worked →</a></p>
+
+  <div id="app"><noscript>This tool needs JavaScript switched on.</noscript></div>
+
+  <section class="answer"><h2>Where the GRN sits, from order to payment</h2>
+<div class="gflow" role="img" aria-label="Purchase order 20 boxes, delivery order 20 boxes, goods received note 18 accepted and 2 rejected, invoice 20 boxes. Pay for 18.">
+  <div class="doc"><div class="k">You order</div><div class="h">Purchase order</div><div class="n">20 <small>boxes</small></div><div class="w">PO-0042, S$24.50 a box</div></div>
+  <div class="doc"><div class="k">Supplier says</div><div class="h">Delivery order</div><div class="n">20 <small>boxes</small></div><div class="w">DO-7781, signed by the driver</div></div>
+  <div class="doc grn"><div class="k">You count</div><div class="h">Goods received note</div><div class="n">18 <small>accepted</small></div><div class="w">2 water-damaged, rejected and returned</div></div>
+  <div class="doc bad"><div class="k">Supplier bills</div><div class="h">Invoice</div><div class="n">20 <small>boxes</small></div><div class="w">S$490.00, copied from the DO</div></div>
+</div>
+<p class="gpay"><b>Pay for 18, not 20:</b> S$441.00 instead of S$490.00, and ask for a credit note for the S$49.00. Without the GRN, the invoice matches the PO and the DO, and the S$49.00 goes out unnoticed.</p>
+<h3 style="font-size:15px;margin:16px 0 4px">What goes on a goods received note</h3>
+<div class="gtw"><table class="gf"><thead><tr><th>Field</th><th>What to write</th><th>Why it matters</th></tr></thead><tbody>
+      <tr><td>GRN number</td><td>A running number: GRN-0001, GRN-0002</td><td>The invoice and the stock entry can point to one record</td></tr>
+      <tr><td>Date and time received</td><td>When the goods were counted, not when the paperwork was done</td><td>Settles which month, and which year, the goods belong to</td></tr>
+      <tr><td>Supplier and their DO number</td><td>Copied from the delivery order</td><td>Ties your count to what the supplier says it sent</td></tr>
+      <tr><td>Your PO number</td><td>From your purchase order</td><td>Lets the invoice be matched to what you ordered</td></tr>
+      <tr><td>Item, unit and quantity ordered</td><td>From the PO</td><td>The baseline for short or over</td></tr>
+      <tr><td>Quantity delivered</td><td>What your person counted, not what the DO says</td><td>The DO is the supplier's claim; this is your count</td></tr>
+      <tr><td>Quantity accepted and rejected</td><td>Accepted after checking condition; rejected with a reason</td><td>You pay for accepted goods only</td></tr>
+      <tr><td>Remarks</td><td>Damage, batch or expiry, what is to follow</td><td>Evidence for the credit note or the return</td></tr>
+      <tr><td>Received by, checked by, stamp</td><td>Names, signatures, date and time</td><td>Someone owns the count</td></tr>
+</tbody></table></div>
+<p class="when">Example figures are illustrative. Built 14 December 2026.</p></section>
+
+  <div class="auto">
+    <h2>Receiving on paper, paying invoices from memory?</h2>
+    <p>When GRNs sit in a folder, supplier invoices get paid before anyone compares them with what arrived. The three-way match guide shows the check with real numbers and a live checker. Past a few dozen deliveries a week, this is the job a purchasing system does for you.</p>
+    <a class="cta" id="guideBtn" href="three-way-match-guide.html">See the three-way match, worked</a>
+    <p class="disc">Bigger than one delivery? <a id="reviewLink" href="https://tools.gantry.work/review.html?utm_source=tools&amp;utm_medium=goods-received-note-generator" target="_blank" rel="noopener">Book a free 20-minute systems review</a>.</p>
+  </div>
+
+  <div class="guide">
+<h2>How to receive goods in six steps</h2>
+<ol><li>Check the delivery is yours: your name, your PO number on the supplier's delivery order.</li>
+<li>Count before you read the DO, or cover its quantities. A count copied from the DO checks nothing.</li>
+<li>Check condition: damage, expiry dates, batch numbers, the right model or size.</li>
+<li>Enter delivered, accepted and rejected for each line, with a reason for every rejection.</li>
+<li>Sign the driver's DO with the real count and note any shortage or damage on it before the driver leaves.</li>
+<li>File the GRN with the PO. When the invoice arrives, pay it against the GRN, not the DO.</li></ol>
+<h2>GRN, delivery order and invoice: who writes what</h2>
+<div class="gtw"><table class="gf"><thead><tr><th>Document</th><th>Written by</th><th>Says</th><th>You use it to</th></tr></thead><tbody>
+<tr><td>Purchase order</td><td>You, the buyer</td><td>What you agreed to buy, at what price</td><td>Check the invoice price and quantity ordered</td></tr>
+<tr><td>Delivery order</td><td>The supplier</td><td>What they say they sent</td><td>Prove what the driver handed over</td></tr>
+<tr><td>Goods received note</td><td>You, on receipt</td><td>What arrived and what you accepted</td><td>Decide how much of the invoice to pay</td></tr>
+<tr><td>Supplier invoice</td><td>The supplier</td><td>What they want to be paid</td><td>Pay, after it agrees with the PO and the GRN</td></tr>
+</tbody></table></div>
+<p>In a very small firm the GRN can be the supplier's delivery order, marked up with the counted quantity, signed and dated by your own person. What matters is that the number on it was counted by your side. The full check, with a live calculator, is in the <a href="three-way-match-guide.html">three-way match guide</a>.</p>
+<h2>Short deliveries, over-deliveries and rejected goods</h2>
+<p><b>Short:</b> accept what came, mark the line short, keep the PO open for the balance and raise a second GRN when it arrives. <b>Over:</b> accept only what you ordered unless someone with authority agrees to keep the extra, and note it on the GRN. <b>Rejected:</b> keep the goods apart, photograph the damage, write the reason on the GRN and the driver's DO, and ask the supplier for a credit note or a replacement in writing the same day.</p>
+<h2>How long to keep goods received notes</h2>
+<p>IRAS asks companies to keep source documents and the records of their transactions for at least 5 years from the relevant Year of Assessment (<a href="https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements" target="_blank" rel="noopener">IRAS record keeping requirements</a>, page last updated 22 January 2026, read 14 December 2026). A GRN supports both your purchases and your stock, so keep it with the PO and the invoice. Scans and photos are acceptable.</p>
+<p>The longer read on what a GRN is for, and where it usually goes wrong, is on The Gantry: <a href="https://www.gantry.work/p/goods-received-note-grn?utm_source=tools&amp;utm_medium=goods-received-note-generator">goods received note (GRN)</a>.</p>
+<h2>Questions</h2>
+<p><b>What is the full form of GRN?</b> GRN stands for goods received note, also called a goods receipt note or receiving report. It is the buyer&#x27;s own record of what arrived from a supplier, counted and signed on receipt.</p>
+<p><b>What is the difference between a goods received note and a delivery order?</b> The supplier writes the delivery order and sends it with the goods: it says what they shipped. You write the goods received note: it says what your own person counted and accepted. When the two disagree, the GRN is what you pay against.</p>
+<p><b>Who prepares and signs the GRN?</b> The person who receives and counts the goods, usually the storekeeper or receiving clerk, with a second person checking quality or condition where it matters. Both sign, with the date and time.</p>
+<p><b>What if only part of the order arrives?</b> Record what was delivered and accepted on this GRN, mark the line short, and raise a new GRN when the balance arrives. The PO stays open until every line is received or cancelled.</p>
+<p><b>How long should I keep goods received notes in Singapore?</b> IRAS asks companies to keep source documents and records of their transactions for at least 5 years from the relevant Year of Assessment, and a GRN is one of those source documents. A scan or photo is acceptable.</p>
+<p><b>Is this GRN generator free, and where is my data stored?</b> Yes, free with no signup. Everything you type stays in this browser (local storage). The PDF is made by your browser&#x27;s print window and the CSV is built on your device. Nothing is uploaded.</p>
+<p><b>Can I make a GRN from my purchase order?</b> Yes. If you made the PO in the free purchase order generator on the same browser, pick it under &quot;Start from a purchase order&quot;, or click &quot;Turn into goods received note&quot; on the PO page. The supplier, PO number, items and ordered quantities carry over; you enter what was delivered and accepted.</p>
+<h2>The other free document makers</h2>
+<p><a href="purchase-order-generator.html">Purchase order generator</a>, <a href="delivery-order-generator.html">Delivery order generator</a>, <a href="invoice-generator.html">Invoice generator</a>, <a href="quotation-generator.html">Quotation generator</a>, <a href="receipt-generator.html">Receipt generator</a>. Your business details and logo carry across all of them.</p>
+  </div>
+
+  <div class="byline noprint">
+    <img src="/sayed-320.jpg" alt="Sayed Rashid" width="48" height="48" loading="lazy">
+    <div class="who"><div class="nm">Sayed Rashid</div><div class="rl">I build these free tools from the jobs I see business owners do by hand every week. Tell me which one to build next.</div></div>
+    <a class="li" href="https://www.linkedin.com/in/sayedomni" target="_blank" rel="noopener" onclick="try{gtag('event','linkedin_click',{page:location.pathname})}catch(e){}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg> Connect on LinkedIn</a>
+  </div>
+  <p class="noprint" style="font-size:12px;color:var(--ink-3);text-align:center;margin-top:14px;line-height:1.5">Privacy: your entries stay in your browser and are never uploaded. I count anonymous visits and button clicks (Google Analytics) to see which tools help.</p>
+  <div class="footer" id="baseFooter"><a href="index.html">All free tools</a> · <a href="https://www.gantry.work">The Gantry</a></div>
+</div>
+
+<script src="grn.js"></script>
+<script src="/guide-dates.js" defer></script>
+</body>
+</html>

@@ -84,6 +84,7 @@ Quotes, invoices and delivery orders are still typed one by one.
 | [Quotation Generator](https://tools.gantry.work/quotation-generator.html) | Quotes with GST, validity and terms; one click turns an accepted quote into an invoice or delivery order. |
 | [Receipt Generator](https://tools.gantry.work/receipt-generator.html) | Payment receipts with a PAID stamp for cash, PayNow, bank transfer or card. |
 | [Delivery Order Generator](https://tools.gantry.work/delivery-order-generator.html) | Delivery orders with a receiver signature block and no prices. |
+| [Goods Received Note (GRN) Generator](https://tools.gantry.work/goods-received-note-generator.html) | Your own count of what arrived: ordered, delivered, accepted and rejected, as PDF or CSV. Loads a PO. |
 | [Purchase Order Generator](https://tools.gantry.work/purchase-order-generator.html) | Numbered purchase orders with supplier, delivery date and terms, as PDF. |
 | [Three Way Match: Worked Example and Live Checker](https://tools.gantry.work/three-way-match-guide.html) | Order, goods received and invoice side by side. Type your own three numbers and see whether the invoice should be paid. |
 | [Statement of Account Generator](https://tools.gantry.work/statement-of-account-generator.html) | A statement for every customer with open invoices, aging and total due, as PDF. |

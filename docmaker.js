@@ -1,9 +1,9 @@
 (function () {
 'use strict';
 const T = window.DOC_TYPE;
-const PAGES = { invoice: 'invoice-generator.html', quotation: 'quotation-generator.html', receipt: 'receipt-generator.html', po: 'purchase-order-generator.html', do: 'delivery-order-generator.html' };
-const NAMES = { invoice: 'Invoice', quotation: 'Quotation', receipt: 'Receipt', po: 'Purchase order', do: 'Delivery order' };
-const CONV = { quotation: ['invoice', 'do'], invoice: ['receipt', 'do'], do: ['invoice'], po: [], receipt: [] };
+const PAGES = { invoice: 'invoice-generator.html', quotation: 'quotation-generator.html', receipt: 'receipt-generator.html', po: 'purchase-order-generator.html', do: 'delivery-order-generator.html', grn: 'goods-received-note-generator.html' };
+const NAMES = { invoice: 'Invoice', quotation: 'Quotation', receipt: 'Receipt', po: 'Purchase order', do: 'Delivery order', grn: 'Goods received note' };
+const CONV = { quotation: ['invoice', 'do'], invoice: ['receipt', 'do'], do: ['invoice'], po: ['grn'], receipt: [] };
 const CFGS = {
   invoice: { name: 'Invoice', prefix: 'INV-', party: 'Bill to', prices: true, pay: true,
     extra: [{ k: 'due', label: 'Due date', type: 'date', def: d => addDays(d.date, 30) }, { k: 'poref', label: 'Your PO no.', type: 'text', ph: 'optional' }],
