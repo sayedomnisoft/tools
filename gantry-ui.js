@@ -57,7 +57,7 @@
     var checked = niceDate((meta && meta.content) || cfg.checked || '');
     var d = document.createElement('div'); d.id = 'gantry-trust'; d.className = 'trust';
     d.innerHTML = '<img src="/sayed-320.jpg" alt="" width="28" height="28" loading="lazy">' +
-      '<div class="trust-t"><b>Built by Sayed Rashid</b>, ex-auditor, 38 systems live.' +
+      '<div class="trust-t"><b>Built by <a href="/about-sayed.html" style="color:inherit">Sayed Rashid</a></b>, ex-auditor, 38 systems live.' +
       (checked ? ' <span class="tr-chk">Figures checked ' + esc(checked) + '.</span>' : '') + '</div>';
     var after = h1.nextElementSibling && h1.nextElementSibling.classList.contains('sub') ? h1.nextElementSibling : h1;
     after.parentNode.insertBefore(d, after.nextSibling);
