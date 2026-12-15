@@ -40,6 +40,11 @@ A: No. It runs from the employment start date. Many employers run leave on the c
 ## Free AR Aging Report Generator
 URL: https://tools.gantry.work/ar-aging-report.html
 Summary: Free accounts receivable aging report. Upload or paste your open invoices and get aging buckets by customer, overdue totals, DSO and customer statements.
+Answer: To make an accounts receivable ageing report, list each unpaid invoice with its customer, due date and balance. Days overdue is the report date minus the due date. Put each balance in one column: current, 1 to 30, 31 to 60, 61 to 90 or over 90 days. Then total by customer and chase the oldest column first. Worked example, report date 31 December 2026: Invoice Days overdue Balance Column Alpha Cafe, INV-1052, due 15 Jan 2027 0 S$4,200 Current Alpha Cafe, INV-1018, due 10 Dec 2026 21 S$3,000 1 to 30 Bright Fittings, INV-0987, due 20 Nov 2026 41 S$6,500 31 to 60 Bright Fittings, INV-0940, due 15 Oct 2026 77 S$2,800 61 to 90 Cedar Trading, INV-0872, due 1 Sep 2026 121 S$1,500 Over 90 Total owed is S$18,000. S$13,800 (77%) is overdue and S$4,300 (24%) is more than 60 days late, so Bright Fittings and Cedar Trading get the first calls. Example figures. Last checked 15 December 2026.
+Q: How do I make an ageing report from a list of unpaid invoices?
+A: List the customer, invoice number, due date and unpaid balance. Subtract the due date from the report date to get days overdue, put each balance in a column (current, 1 to 30, 31 to 60, 61 to 90, over 90 days), then total by customer. The tool on this page does it from a CSV file or rows pasted from Excel.
+Q: How often should I run an ageing report?
+A: Weekly if you sell on credit every day, and always at month-end. A weekly look catches an invoice in its first week overdue, when a friendly reminder may be all it needs.
 Q: What is an AR aging report?
 A: A report of what each customer owes, split into columns by how long the invoices have been unpaid, usually current, 1 to 30, 31 to 60, 61 to 90 and over 90 days past due.
 Q: Should I age invoices by due date or invoice date?
@@ -114,14 +119,18 @@ A: An Excel template works for a few deliveries a week, but numbers, quantities 
 
 ## Free DSO Calculator: Days Sales Outstanding
 URL: https://tools.gantry.work/dso-calculator.html
-Summary: Free DSO calculator: receivables and credit sales in; days sales outstanding, days beyond your terms and the cash tied up out. With formula and examples.
-Answer: DSO = accounts receivable ÷ credit sales for the period × days in the period. If customers owe S$120,000 at the end of a quarter with S$240,000 of credit sales, DSO is 120,000 ÷ 240,000 × 90 = 45 days. On 30-day terms, customers are paying 15 days late on average, which ties up about S$40,000. Checked 28 October 2026. Figures in S$; change the currency box for any other.
+Summary: DSO = receivables divided by credit sales, times the days in the period. S$120,000 owed on S$240,000 of quarterly sales is 45 days. See days beyond terms and cash tied up.
+Answer: DSO = accounts receivable ÷ credit sales for the period × days in the period. If customers owe S$120,000 at the end of a quarter with S$240,000 of credit sales, DSO is 120,000 ÷ 240,000 × 90 = 45 days. On 30-day terms, customers are paying 15 days late on average, which ties up about S$40,000. Checked 7 December 2026. Figures in S$; change the currency box for any other.
 Q: How do you calculate days sales outstanding?
 A: Divide accounts receivable by credit sales for the period and multiply by the number of days in the period. S$120,000 owed on S$240,000 of quarterly sales is 45 days.
 Q: Should I include cash sales?
 A: No. Use credit sales only, because cash sales never become receivables. Including them makes DSO look better than it is.
 Q: Should receivables include GST?
 A: Receivables usually include GST while sales figures often exclude it, which overstates DSO by about the GST rate. Use both figures with GST or both without.
+Q: What period should I use in a days sales outstanding calculator?
+A: Use the same period for both numbers: receivables at the end of the period and credit sales for that period. For a quarter, multiply by 90 (or the actual days); for a year, by 365. Mixing a month of sales with a year of days overstates DSO twelve times.
+Q: What is a good DSO for a small business?
+A: Compare DSO with your own payment terms rather than with another industry. On 30-day terms, a DSO of about 30 to 40 days means customers pay roughly on time; 45 or more means they pay on average 15 days late or longer, and that cash is tied up in receivables.
 
 ## EDGE Grant Calculator for ERP Projects (Singapore)
 URL: https://tools.gantry.work/edge-grant-calculator.html
@@ -149,6 +158,8 @@ A: No. It names no vendor. It tells you what to fix first, whichever system you 
 ## Payment Reminder Email Templates and a Stop-Supply Rule (Get-Paid Kit)
 URL: https://tools.gantry.work/get-paid-kit.html
 Summary: Payment reminder wording for day 1, 7 and 14, a statement cover note, a call script, a stop-supply rule and the days-to-get-paid sum. Free PDF.
+Q: When should I stop supplying a customer who has not paid?
+A: Hold new orders once an undisputed invoice is more than 21 days overdue, if your written credit terms allow it and you warned the customer first. The 21 days is a working rule, not a legal one. For orders you have already confirmed, read the contract before you stop, because refusing to deliver can put you in breach.
 Q: When should I send the first payment reminder?
 A: On day 1 after the due date. The first reminder is friendly and assumes an oversight: it names the invoice number, the amount and the due date, attaches a copy, and asks for the payment reference if the invoice has already been paid.
 Q: How many payment reminders should I send before I stop supplying?
@@ -176,7 +187,7 @@ A: It depends on the trade. Compare your own margin month by month and against y
 ## Free GST Calculator Singapore: Add or Remove 9% GST, Service Charge
 URL: https://tools.gantry.work/gst-calculator.html
 Summary: Free GST calculator: add GST to a price or remove it from a GST-inclusive amount, at Singapore's 9% or any rate. Several amounts at once. No signup.
-Answer: To add Singapore GST, multiply the price before GST by 1.09: S$1,000 becomes S$1,090, including S$90 of GST. To remove GST from a GST-inclusive amount, divide it by 1.09, or take 9/109 of it: S$1,000 including GST contains S$82.57 of GST. The standard rate has been 9% since 1 January 2024 ( IRAS ). Checked 28 October 2026. Figures in S$; change the currency box for any other.
+Answer: To add Singapore GST, multiply the price before GST by 1.09: S$1,000 becomes S$1,090, including S$90 of GST. To remove GST from a GST-inclusive amount, divide it by 1.09, or take 9/109 of it: S$1,000 including GST contains S$82.57 of GST. The standard rate has been 9% since 1 January 2024 ( IRAS ). Checked 7 December 2026. Figures in S$; change the currency box for any other.
 Q: Is GST charged on the service charge?
 A: Yes. In Singapore the service charge is part of the price, so GST is worked out on the bill including it: S$100 plus S$10 service charge plus S$9.90 GST is S$119.90.
 Q: How do I calculate 9% GST?
@@ -198,7 +209,7 @@ A: Not necessarily. Many leaks can be fixed with better spreadsheets and simple 
 
 ## Free Business Tools and Calculators for Singapore SMEs
 URL: https://tools.gantry.work/
-Summary: 59 free tools and guides for Singapore SMEs. Pick what you want to fix: late payments, stock, job costs, margins, paperwork, grants and InvoiceNow, or WhatsApp. One tool to start with, about a minute each.
+Summary: Free calculators, document generators and guides for Singapore SMEs: late payments, stock, job costs, margins, payroll, GST, grants, InvoiceNow and WhatsApp.
 Q: Are these business tools really free?
 A: Yes. Every tool is free to use, as often as you like, with no sign-up. If you want a second pair of eyes on your numbers, you can book a free 20-minute review.
 Q: Is my data safe?
@@ -223,10 +234,23 @@ A: The licences usually are, but an inventory app sits beside your accounting so
 Q: Does the calculator include setup costs?
 A: It includes published onboarding fees where a vendor lists them as required, and you can add your own setup budget. Implementation by a partner is extra.
 
-## Invoice Due Date Calculator (Net 30, EOM)
+## Overdue Invoice Reminder Writer (Free)
+URL: https://tools.gantry.work/invoice-chaser.html
+Summary: Upload your aged receivables from Xero or QuickBooks and get a ready-to-send payment reminder for every late customer in seconds. Free, no signup, your file never leaves your browser.
+Answer: A polite overdue invoice reminder names the invoice number, the amount, the due date and how to pay, then asks one question. Stay friendly for the first two weeks, ask for a payment date after that, and say what happens next only in the final reminder. Before sending, check for payments received and open disputes. How this tool sets the tone, by the customer's oldest overdue invoice: Days overdue Example subject line What the message does 1 to 14: friendly Friendly reminder: INV-1018 from Example Trading Assumes an oversight and offers to fix a problem with the invoice 15 to 44: firm Overdue: S$6,500.00 outstanding with Example Trading Asks for a payment date by the end of the week 45 or more: final Final reminder: S$2,800.00 overdue with Example Trading Asks for payment within 7 days and says new orders may go on hold Example figures. Last checked 15 December 2026 against the messages the tool writes.
+Q: How do I write a polite overdue invoice reminder?
+A: Name the invoice number, the amount, the due date and how to pay, then ask one question. Assume an oversight in the first message: say that the customer can ignore it if payment is on the way, and offer to fix anything wrong with the invoice.
+Q: When should I send payment reminders?
+A: A workable rhythm is day 1, day 7 and day 14 after the due date, then a phone call. These are business choices, not legal deadlines, so change them to suit your terms.
+Q: Can it draft reminders from an aged receivables list?
+A: Yes. Upload a CSV from Xero, QuickBooks or any system with columns for the customer, the amount due and either the due date or the days overdue. It groups the invoices by customer and drafts one message each.
+Q: Does the tool send the reminders?
+A: No. It drafts them in your browser. You check each one, then copy it, open it in your email app or download all of them as a CSV for a mail merge.
+
+## Invoice Due Date Calculator: Net 30, 30 Days EOM and Days Overdue
 URL: https://tools.gantry.work/invoice-due-date-calculator.html
-Summary: Free invoice due date calculator: invoice date and terms (net 7 to net 90, net 30 EOM) in; due date, days overdue and late interest out. No signup.
-Answer: Net 30 means payment is due 30 calendar days after the invoice date, so an invoice dated 3 October is due on 2 November. Net 30 EOM means 30 days after the end of the month the invoice is dated in: an invoice dated 3 March is due on 30 April. Charge late interest only if your agreed terms allow it. Checked 28 October 2026. Figures in S$; change the currency box for any other.
+Summary: Due date = invoice date plus the days in your terms: net 30 on 10 Dec is due 9 Jan. On 30 days EOM, go to month end first, then add 30. Examples and calculator.
+Answer: Net 30 and 30 days EOM on one timeline An invoice dated 10 December 2026. Net 30 adds 30 days to the invoice date and lands on 9 January 2027. 30 days EOM first moves to the month end, 31 December, then adds 30 days and lands on 30 January 2027. A 2/10 discount runs until 20 December 2026. 10 Dec 20 Dec 31 Dec 9 Jan 30 Jan Invoice dated 10 Dec 2026 2/10: 2% off until 20 Dec Net 30: + 30 days due 9 Jan 2027 EOM: jump to 31 Dec then + 30 days 30 Jan The same invoice, dated 10 December 2026: net 30 lands on 9 January 2027, while 30 days EOM first runs to 31 December and then adds 30, landing on 30 January 2027. EOM terms give the customer up to a month longer, so agree them deliberately. Month-end traps Dated 31 January 2027 on net 30: due 2 March 2027, because February 2027 has 28 days. Dated 1 January 2027: net 30 is due 31 January, but 30 days EOM is due 2 March. Dated 30 October 2026 on net 30: due 29 November 2026 (October has 31 days). Checked 14 December 2026 by calculation. Figures in S$; change the currency box for any other.
 Q: What does net 30 mean?
 A: Payment is due within 30 calendar days of the invoice date. An invoice dated 1 June on net 30 terms is due on 1 July.
 Q: What does net 30 EOM mean?
@@ -239,6 +263,18 @@ Q: Net 30 or due on receipt: what is the difference?
 A: Due on receipt means payment is expected as soon as the customer gets the invoice. Net 30 gives them 30 calendar days. Due on receipt suits one-off customers; net 30 is common for trade accounts.
 Q: How do you calculate late payment interest?
 A: Invoice amount x annual rate x days late / 365. S$4,800 at 8% a year paid 30 days late is S$31.56, and only if your agreed terms allow interest.
+Q: Invoice dated 30 October on net 30: what is the due date?
+A: Add 30 calendar days to the invoice date. An invoice dated 30 October on net 30 is due on 29 November.
+Q: Net 30 EOM: if the invoice is dated 10 December 2026, what is the due date?
+A: Go to the end of the invoice month, 31 December 2026, then add 30 days. The due date is 30 January 2027. Plain net 30 on the same invoice would be due on 9 January 2027.
+Q: When is an invoice overdue if it is dated 1 January and the payment term is 30 days?
+A: It is due on 31 January and overdue from 1 February if it is still unpaid. That is the day to send your first reminder.
+Q: Does 30 days from the date of invoice count the invoice date itself?
+A: Usually not. The common convention, which this calculator uses, starts counting the day after the invoice date, so the due date is the invoice date plus 30 days. If your contract defines the count differently, the contract wins.
+Q: What is the due date for 60 days EOM?
+A: Go to the last day of the invoice month, then add 60 days. An invoice dated 10 December 2026 on 60 days EOM is due on 1 March 2027, because February 2027 has only 28 days.
+Q: Does a due date move if it falls on a weekend or public holiday?
+A: Not unless your terms say so. Net 30 on an invoice dated 10 December 2026 is due on Saturday 9 January 2027. If you want the money in your account by then, print the date on the invoice and ask for payment by the working day before.
 
 ## Free Invoice Generator (PDF, GST Tax Invoice)
 URL: https://tools.gantry.work/invoice-generator.html
@@ -258,9 +294,9 @@ A: Excel templates work, but totals, GST and invoice numbers have to be kept rig
 Q: Can a freelancer who is not GST-registered use this invoice template?
 A: Yes. Leave GST off. A business that is not GST-registered must not charge GST, call its invoice a tax invoice or show a GST registration number.
 
-## GST InvoiceNow Implementation Date Calculator (IRAS, 2026)
+## IRAS GST InvoiceNow Deadline: Implementation Date Calculator (2026 to 2031)
 URL: https://tools.gantry.work/invoicenow-deadline.html
-Summary: Find your mandatory GST InvoiceNow implementation date in under a minute. A free web version of the IRAS calculator, with no Excel and no download. Covers every phase from 2025 to 2031.
+Summary: Find your mandatory GST InvoiceNow implementation date (your IRAS deadline) in under a minute. Existing GST-registered businesses start between 1 Apr 2028 and 1 Apr 2031, by annual supplies. A free web version of the IRAS calculator, no Excel.
 Q: Is InvoiceNow mandatory in Singapore?
 A: For GST-registered businesses yes, but on a phased timetable rather than all at once. Every GST-registered business must eventually transmit invoice data to IRAS through the InvoiceNow network, starting with voluntary registrants on 1 Nov 2025 and finishing with the largest existing businesses on 1 Apr 2031. If you are not GST-registered it is optional.
 Q: How is my GST InvoiceNow implementation date decided?
@@ -294,9 +330,9 @@ A: The four digits are the scheme that identifies the business. 0195 is the Sing
 Q: Is there an e-invoice template for Singapore?
 A: Not in the sense of a document layout. An e-invoice under InvoiceNow is structured data sent between accounting systems over the Peppol network. A PDF made from a template and emailed is still an ordinary invoice, not an e-invoice.
 
-## Free InvoiceNow Solutions in Singapore: The Official List
+## Free InvoiceNow Solutions in Singapore: Official List of 13 FOC Packages
 URL: https://tools.gantry.work/invoicenow-free.html
-Summary: Is InvoiceNow free? Yes, for most businesses. The 13 free-of-charge packages on IRAS's official list, what each one covers, and the expiry dates three of them carry that nobody mentions.
+Summary: Is InvoiceNow free? Yes, for most GST-registered businesses. The 13 free-of-charge (FOC) InvoiceNow packages on IRAS's official list, what each one covers, and the three that end on 31 March 2027.
 Q: Is InvoiceNow free in Singapore?
 A: For most GST-registered businesses, yes. Thirteen accredited providers offer a complete free-of-charge InvoiceNow package with no conditions attached, and the network carries no per-invoice fee. What is not free is the work around it: cleaning customer records, mapping invoice data and testing transmission.
 Q: How long are the free InvoiceNow packages available?
@@ -304,9 +340,9 @@ A: Free-of-charge packages are available up to 31 March 2031, but the current pu
 Q: Can non-GST-registered businesses use InvoiceNow for free?
 A: The GST InvoiceNow Requirement does not apply to businesses that are not GST-registered, so it is not compulsory. They can still join the network voluntarily, and larger customers increasingly ask suppliers to be able to receive Peppol invoices.
 
-## InvoiceNow Grant Singapore: Queen Bee, S$5,000 and S$1,000
+## IMDA InvoiceNow Grant: Queen Bee S$25,000, S$5,000 and S$1,000
 URL: https://tools.gantry.work/invoicenow-grants.html
-Summary: IMDA's InvoiceNow grants are fixed payouts: S$1,000 (supplies up to S$4m), S$5,000 (own-ERP integration) and the S$25,000 Queen Bee Grant. Who qualifies.
+Summary: IMDA's fixed InvoiceNow grants: S$1,000 (supplies up to S$4m), S$5,000 (own ERP) and the S$25,000 Queen Bee Grant. Which fits your software, how to claim.
 Q: How much is the InvoiceNow grant?
 A: There are three amounts. The GST InvoiceNow Transition Grant pays S$1,000 to businesses with total annual supplies of S$4 million or less, and S$5,000 to larger businesses that integrate their own ERP. The InvoiceNow Queen Bee Grant pays S$25,000. All three are fixed payouts, not a percentage of your costs.
 Q: What is the InvoiceNow Queen Bee Grant?
@@ -329,20 +365,24 @@ Q: Where is the official list of InvoiceNow-Ready solution providers?
 A: IMDA publishes it as a PDF, the List of accredited InvoiceNow-Ready Solution Providers, and IRAS links to it from its GST InvoiceNow Requirement page. A second PDF lists the accredited Access Point Providers, which is the one that matters if you connect your own ERP. Both change, so check the date at the top.
 Q: How do I apply, and is the grant taxable?
 A: For the S$1,000 and S$5,000 grants there is no application: you submit IMDA's claim form with proof of cost, proof of payment and, for S$5,000, proof the integration is complete. The Queen Bee Grant starts with an Expression of Interest. Payouts arrive by PayNow Corporate about two months after a complete claim, and all three grants are taxable as revenue.
+Q: I use Xero or QuickBooks Online. Can I get the InvoiceNow grant?
+A: Usually not. Both are on IMDA's accredited list, so if you already subscribe you only switch GST InvoiceNow on, and an existing subscription does not qualify for the S$1,000 grant. It applies only to a new paid InvoiceNow-Ready subscription (12 months paid) taken up after a 3-month gap with no InvoiceNow-Ready solution.
+Q: My software is not InvoiceNow-ready. Which grant can I claim?
+A: If your annual supplies are S$4 million or less, connecting your own system through an IMDA-accredited Access Point, or moving to a new paid listed solution, can qualify for S$1,000. Above S$4 million, integrating your own ERP through an Access Point qualifies for S$5,000, plus the S$25,000 Queen Bee Grant if you also meet its conditions.
 
-## InvoiceNow IRSP List: Solution Providers vs Access Points
+## InvoiceNow IRSP List: Check Your Software, Solution Providers vs Access Points
 URL: https://tools.gantry.work/invoicenow-providers.html
-Summary: The IMDA InvoiceNow IRSP list has 209 accredited InvoiceNow-Ready Solution Providers and 47 Access Point Providers. They do different jobs. Check whether your software (Xero, QuickBooks, AutoCount, Zoho, NetSuite, Odoo) is listed before you pay for either.
+Summary: Is your software on the InvoiceNow IRSP list? IMDA lists 82 solution providers plus 222 resellers (10 Nov 2026) and 51 Access Point Providers. Which list you need, and how to check.
 Q: What is an InvoiceNow-Ready Solution Provider?
-A: Accounting or ERP software accredited by IMDA to generate and send compliant e-invoices. There are 209 on the list as of 17 September 2026. If your books already live in one of these, it is usually your route to compliance.
+A: Accounting or ERP software accredited by IMDA to generate and send compliant e-invoices. There are 82 on the list updated as of 10 November 2026, plus 222 listed resellers. If your books already live in one of these, it is usually your route to compliance.
 Q: What is an InvoiceNow Access Point Provider?
-A: A provider that carries documents across the Peppol network: the delivery layer. There are 47 accredited Access Point Providers. Businesses running custom or in-house systems connect through one of these.
+A: A provider that carries documents across the Peppol network: the delivery layer. There are 51 accredited Access Point Providers on the list updated as of 4 November 2026. Businesses running custom or in-house systems connect through one of these.
 Q: Do I need both a solution provider and an access point?
 A: Usually not. Most accredited accounting packages bundle both, so the access point is invisible to you. You only need to choose an Access Point Provider separately if your invoicing system is custom or is not on the accredited solution provider list.
 
 ## Is My Accounting Software InvoiceNow-Ready? (Singapore)
 URL: https://tools.gantry.work/invoicenow-software.html
-Summary: Check whether Xero, QuickBooks, Odoo, SAP, NetSuite, Sage, Dynamics, ABSS, AutoCount or Zoho is on IMDA's accredited InvoiceNow list, and what to do if it isn't. Checked against the official list.
+Summary: Xero, QuickBooks Online, AutoCount, SAP and Sage are on IMDA's accredited InvoiceNow list (10 Nov 2026); Zoho Books and NetSuite are not. Check yours in seconds.
 Q: How do I know if my accounting software is InvoiceNow-ready?
 A: Check it against IMDA's list of accredited InvoiceNow-Ready Solution Providers. This tool does the match for you; if there is no match, check the official list before deciding.
 Q: What if my software is not on the list?
@@ -352,7 +392,7 @@ A: IRAS is phasing it in for GST-registered businesses, starting with new volunt
 Q: Is Xero InvoiceNow-ready in Singapore?
 A: Yes. Xero (Singapore) Pte Ltd appears on IMDA's accredited InvoiceNow-Ready Solution Provider list in its own right, and e-invoicing is built into the product. Around seventy accounting firms are separately listed as Xero partners.
 Q: Is QuickBooks InvoiceNow-ready in Singapore?
-A: Not yet, but it is close. QuickBooks does not appear on IMDA's accredited InvoiceNow-Ready Solution Provider list as of 17 September 2026. However Intuit has built a native InvoiceNow experience for Singapore with Fonoa, which it describes as pending full accreditation with IMDA, and says direct IRAS reporting is not yet available. Treat it as coming rather than absent.
+A: Yes, QuickBooks Online is now IMDA accredited. Intuit Inc. is listed for Intuit QuickBooks Online on IMDA's accredited InvoiceNow-Ready Solution Provider list updated as of 10 November 2026; it was not on the 17 September 2026 list. The listing names QuickBooks Online only, so if you run another QuickBooks edition, ask Intuit in writing whether it is covered. Switch GST InvoiceNow on in QuickBooks Online before your mandate date.
 Q: Is Zoho Books InvoiceNow-ready in Singapore?
 A: No. Zoho does not appear on IMDA's accredited list. Zoho Books supports Peppol in some markets, but sending invoice data to IRAS in Singapore needs an accredited route, so you need an accredited Access Point Provider in front of it, or one of the free packages alongside it. Ask Zoho support whether a Singapore accredited route exists yet, because the list is updated regularly.
 Q: Is AutoCount InvoiceNow-ready in Singapore?
@@ -450,10 +490,10 @@ A: Many small businesses can reach five working days once transactions are poste
 Q: Is the calculator free?
 A: Yes, with no signup. It gives three calculations, then offers a free 20-minute review if you want to go further.
 
-## Notice Period Calculator Singapore: Last Day, MOM Rules, Salary in Lieu
+## Notice Period Calculator Singapore: Last Day of 1 Week or 1 Month Notice, MOM Rules, Salary in Lieu
 URL: https://tools.gantry.work/notice-period-calculator-singapore.html
-Summary: Free notice period calculator for Singapore: enter the date notice is given and get the last day, counted the way MOM counts it. Employment Act minimums, leave offset and salary in lieu. No signup.
-Answer: In Singapore a notice period starts on the day notice is given and includes rest days and public holidays. One month's notice given on 15 July 2025 ends on 14 August 2025; given on 30 January 2025 it ends on 28 February 2025, because February is shorter ( MOM ). If the contract says nothing, the Employment Act minimum is 1 day for less than 26 weeks of service, 1 week up to 2 years, 2 weeks up to 5 years and 4 weeks after that. Checked 19 November 2026 against MOM's guidance (page updated 22 April 2026). This is arithmetic, not legal advice.
+Summary: Free notice period calculator for Singapore: enter the date you resign or are told, pick 1 week, 1 month or your own notice, and get the last day counted the way MOM counts it. Includes leave offset and salary in lieu. No signup.
+Answer: Your last day is the day before the same date one period later, because the day you give notice counts as day 1 and rest days and public holidays are counted too. Resign on 7 April 2027 with 1 month of notice and the last day is 6 May 2027; give 1 week of notice on a Monday and it ends the following Sunday. You can use annual leave to leave earlier, and the 2027 public holidays do not extend the count. The final payslip then shows any salary in lieu. In Singapore a notice period starts on the day notice is given and includes rest days and public holidays. One month's notice given on 15 July 2025 ends on 14 August 2025; given on 30 January 2025 it ends on 28 February 2025, because February is shorter ( MOM ). If the contract says nothing, the Employment Act minimum is 1 day for less than 26 weeks of service, 1 week up to 2 years, 2 weeks up to 5 years and 4 weeks after that. Checked 19 November 2026 against MOM's guidance (page updated 22 April 2026). This is arithmetic, not legal advice.
 Q: Does the notice period include weekends and public holidays?
 A: Yes. MOM counts the notice period in calendar days, including rest days, non-working days and public holidays.
 Q: Is the day I resign counted?
@@ -488,10 +528,10 @@ A: Within 14 days after the last day of the salary period in which the overtime 
 Q: Are allowances included in the overtime rate?
 A: No. Overtime is worked out from the basic rate of pay, which leaves out allowances, overtime, bonuses and the AWS.
 
-## Payslip Generator Singapore: MOM Format, Free
+## Payslip Generator Singapore: Free MOM Payslip Template with All 12 Items, PDF and Excel
 URL: https://tools.gantry.work/payslip-generator-singapore.html
-Summary: Free Singapore payslip generator with the 12 items MOM requires: basic pay, allowances, overtime, CPF and net pay. Print, save as PDF or download for Excel.
-Answer: A Singapore payslip must show 12 items ( MOM ): the full names of the employer and the employee, the date of payment, the basic salary, the start and end of the salary period, allowances, other additional payments, deductions, overtime hours, overtime pay, the overtime period if it differs, and the net salary paid. Give it with the pay, or within three working days. A PDF, a printout or a handwritten slip are all accepted. Checked 20 November 2026 against MOM's itemised payslips page (updated 14 March 2024) and the CPF Board's contribution rates. This is a document maker, not payroll or legal advice.
+Summary: Free Singapore payslip template that follows MOM's 12 required items: basic pay, allowances, overtime, CPF and net pay. Fill it in, then print, save as PDF or download for Excel. No signup.
+Answer: MOM does not require one fixed template: any downloadable payslip works if it carries the 12 required items, and this generator fills them all in and exports a PDF or Excel file. Add overtime pay from MOM's formula, and keep the final payslip for anyone who resigns. A Singapore payslip must show 12 items ( MOM ): the full names of the employer and the employee, the date of payment, the basic salary, the start and end of the salary period, allowances, other additional payments, deductions, overtime hours, overtime pay, the overtime period if it differs, and the net salary paid. Give it with the pay, or within three working days. A PDF, a printout or a handwritten slip are all accepted. Checked 20 November 2026 against MOM's itemised payslips page (updated 14 March 2024) and the CPF Board's contribution rates. This is a document maker, not payroll or legal advice.
 Q: What must a payslip include in Singapore?
 A: MOM lists 12 items: full name of employer, full name of employee, date of payment, basic salary, start and end date of the salary period, allowances, other additional payments, deductions, overtime hours worked, overtime pay, the overtime payment period if different, and net salary paid.
 Q: Who must get an itemised payslip?
@@ -532,10 +572,10 @@ A: Margin = markup ÷ (1 + markup). A 50% markup is a 33.3% margin, and a 100% m
 Q: Can I calculate margins for my whole price list?
 A: Yes. Paste the list from Excel or Google Sheets, or upload a CSV, set your target margin and rounding, and download the repriced list. Everything runs in your browser.
 
-## Progress Claim Calculator Singapore: Retention, GST
+## Progress Claim Calculator and Format (Singapore SOP Act)
 URL: https://tools.gantry.work/progress-claim-calculator.html
-Summary: Free progress claim calculator for Singapore contractors: work done to date, variations, retention, previous claims and 9% GST, cumulative, with an example.
-Answer: Progress claim = (work done to date + approved variations + materials on site) − retention − previous claims certified, then add GST. Claim cumulatively: show the total value of work done to date and deduct what has already been certified, net of its retention. Example: 40% of a S$186,000 contract is S$74,400; less 5% retention S$3,720 = S$70,680; less S$17,670 certified before = S$53,010 , or S$57,780.90 with 9% GST. Checked 28 October 2026. Figures in S$; change the currency box for any other.
+Summary: Progress claim format for Singapore contractors under the SOP Act: work done to date, variations, retention, previous claims and 9% GST, calculated free with a worked example.
+Answer: Progress claim = (work done to date + approved variations + materials on site) − retention − previous claims certified, then add GST. Claim cumulatively: show the total value of work done to date and deduct what has already been certified, net of its retention. Example: 40% of a S$186,000 contract is S$74,400; less 5% retention S$3,720 = S$70,680; less S$17,670 certified before = S$53,010 , or S$57,780.90 with 9% GST. Raise the certified amount as a tax invoice with the free invoice generator , and if the payment response or payment is late, keep the follow-up polite and dated with the invoice reminder writer . Checked 28 October 2026. Figures in S$; change the currency box for any other.
 Q: How do you calculate a progress claim?
 A: Multiply the contract sum by the percentage of work done to date, add approved variations and any materials on site, deduct retention at the contract rate, deduct previous claims certified net of retention, then add GST if you are registered.
 Q: Is retention calculated on each claim or cumulatively?
@@ -547,9 +587,9 @@ A: Usually half at completion and half after the defects liability period, but t
 Q: What is retention sum in construction?
 A: Retention is the part of each progress claim that the main contractor or employer holds back as security for defects, usually 5% or 10% of the value of work done and often capped at a percentage of the contract sum. On a S$186,000 contract at 5%, S$9,300 is held by completion; half is commonly released at completion and the rest after the defects liability period, as the contract sets out.
 
-## Free Purchase Order Generator (PDF)
+## Free Purchase Order Generator (PDF): PO Template with Delivery Date, Terms and GST
 URL: https://tools.gantry.work/purchase-order-generator.html
-Summary: Free purchase order generator. Add your logo, supplier, items, delivery date and terms, and download a professional PO as PDF. PO numbering, GST, no signup.
+Summary: Free purchase order generator: PO number, supplier, items, delivery date and address, payment terms and GST. Download a professional PO template as PDF in a minute. No signup.
 Q: Is the purchase order generator free?
 A: Yes. There is no signup and no limit on how often you use it. Your details and recent POs are saved only in your own browser.
 Q: What is a PO number?
@@ -559,9 +599,9 @@ A: If the supplier is GST-registered, their prices will be subject to GST. Choos
 Q: What is the difference between a purchase order and an invoice?
 A: The buyer issues the purchase order to place the order. The seller issues the invoice to ask for payment, ideally quoting the PO number.
 
-## Free Quotation Generator: Singapore Quotation Format, Quote PDF
+## Free Quotation Generator: Singapore Quotation Format with GST, Quote PDF
 URL: https://tools.gantry.work/quotation-generator.html
-Summary: Free quotation generator. Add your logo, items, GST and a validity date, download a professional quotation PDF, then turn it into an invoice in one click.
+Summary: Free quotation generator in the Singapore quotation format: your UEN, itemised prices, GST, validity date and payment terms. Download a quote PDF, then turn it into an invoice. No signup.
 Q: What should a renovation quotation in Singapore include?
 A: The scope per area with quantities and units, materials and brands where it matters, the payment schedule (deposit, progress, handover), the validity date, warranty and a clear list of exclusions. Add GST only if you are GST-registered.
 Q: Is the quotation generator free?
@@ -577,9 +617,9 @@ A: Download the PDF and attach it, or use "Copy as text" to paste a short summar
 Q: Is a quote the same as a quotation?
 A: Yes. "Quote" and "quotation" mean the same document: a fixed price for a stated scope, valid until a date. An estimate is different: it is a best guess that can change.
 
-## Free Receipt Generator: Receipt Template Singapore, PDF
+## Free Receipt Generator: Receipt Template Singapore, Payment Receipt PDF
 URL: https://tools.gantry.work/receipt-generator.html
-Summary: Free receipt generator for businesses. Record who paid, how and how much, add your logo and GST, and download a PDF payment receipt in seconds. No signup.
+Summary: Free receipt generator with a Singapore receipt template: date, receipt number, payer, amount, payment method, GST and a PAID stamp. Download a payment receipt PDF in seconds. No signup.
 Q: Is this receipt generator free?
 A: Yes. There is no signup and no limit on how often you use it. Everything is saved only in your own browser.
 Q: Can I make a receipt for a cash payment?
@@ -686,12 +726,17 @@ A: Both. The cash was spent when the stock was bought; the profit hit comes when
 ## Free Statement of Account Generator
 URL: https://tools.gantry.work/statement-of-account-generator.html
 Summary: Free statement of account generator. Upload or paste your open invoices and print a statement for every customer, with aging, total due and payment details.
+Answer: A statement of account shows your business name, address and UEN, the customer's name, the statement date, every open invoice with its number, due date and balance, any unused credit notes, an ageing summary, the total due and how to pay. It is a summary to check and pay from. It does not replace the tax invoices behind it. Worked example: statement for Bright Fittings at 31 December 2026 Document Days overdue Amount Invoice INV-0940, due 15 Oct 2026 77 S$2,800 Invoice INV-0987, due 20 Nov 2026 41 S$6,500 Invoice INV-1060, due 15 Jan 2027 Not yet due S$1,000 Credit note CN-031, not yet used minus S$300 Total due S$10,000 S$9,300 of the invoices are past due. The oldest, INV-0940, goes first in your covering email. Example figures. Last checked 15 December 2026.
+Q: What should a statement of account include in Singapore?
+A: Your business name, address and UEN, the customer's name, the statement date, each open invoice with its number, due date and balance, any unused credit notes, an ageing summary, the total due, and your bank or PayNow details.
+Q: Is a statement of account a tax invoice?
+A: No. A statement summarises invoices already issued. A GST-registered business must still give its GST-registered customers a tax invoice within 30 days from the time of supply.
 Q: What is the difference between an invoice and a statement of account?
 A: An invoice requests payment for a particular sale. A statement of account summarises all the open invoices and credits on a customer's account at a date, with the total owed.
 Q: Can I make statements for all my customers at once?
 A: Yes. "Print all statements" puts every customer's statement on its own page, so you can save one PDF or print the lot.
 Q: Does it work with Xero and QuickBooks?
-A: Yes. Export the aged receivables or open invoices report to CSV or Excel and drop it in, or paste the rows. Any spreadsheet with a customer, amount due and date column works too.
+A: Yes. Export the aged receivables or open invoices report to CSV and drop it in, or paste the rows from Excel. Any spreadsheet with a customer, amount due and date column works too.
 Q: Is my customer data safe?
 A: The file is read inside your browser and never uploaded or stored. Only your own business details are remembered for next time.
 Q: Is there a statement of account template in Excel?
@@ -739,6 +784,8 @@ A: Name one owner inside the business who can decide, then give the data, the ba
 ## Three Way Match Example: PO, GRN, Invoice and a Live Checker
 URL: https://tools.gantry.work/three-way-match-guide.html
 Summary: Three-way matching with a worked example (100 ordered, 96 received, 100 invoiced), a live checker, a mismatch table and five steps for a small company.
+Q: How can a small business do three-way matching without an ERP?
+A: Use one spreadsheet row for each purchase order line, with the quantity ordered, received and billed and the price ordered and billed. Pay when the quantity billed is no more than received and the price billed is no more than ordered. Hold the rest, with a named person and a date.
 Q: What is a three-way match, with an example?
 A: It is a check that a supplier invoice agrees with the purchase order and the goods received note before it is paid. Example: 100 rolls ordered at S$12.00, 96 received, 100 invoiced. The invoice says S$1,200.00, the match says pay S$1,152.00 for the 96 that arrived and ask for a S$48.00 credit note.
 Q: What is the difference between two-way and three-way matching?
@@ -840,7 +887,7 @@ Summary: Free WhatsApp Business API cost calculator. Enter your chats, order upd
 Q: How much does a WhatsApp Business API message cost in Singapore?
 A: About S$0.0937 (US$0.0732) for a marketing message and S$0.0205 (US$0.016) for a utility or authentication message, per delivered message, for customers with Singapore numbers in 2026.
 Q: Are replies to customers charged on the WhatsApp Business API?
-A: Meta's developer documentation says that from 1 October 2026 replies inside the 24-hour customer service window are charged at the utility rate, while Meta's main pricing page still described them as free on 2 October 2026. The calculator lets you include or exclude that charge; check your first October invoice.
+A: Yes, above a free allowance. Meta's pricing documentation (checked 2 December 2026) says that from 1 October 2026 the first 1,000 service messages each month on each business phone number are free, and service replies from the 1,001st are charged at the utility rate (about S$0.0205 each in Singapore). The calculator takes the free 1,000 off for you.
 Q: Do I pay both Meta and a provider like WATI?
 A: Yes. The provider charges a monthly plan for the shared inbox, broadcasts and automation, and Meta's message charges are passed on per message, sometimes with the provider's own markup.
 Q: Which WhatsApp messages are free?
@@ -863,3 +910,147 @@ Q: When should I fix the date for a December 2026 stock count?
 A: Now. Christmas Day (25 December 2026) and New Year's Day (1 January 2027) both fall on a Friday, according to the Ministry of Manpower public holidays page read on 11 November 2026. Tell sales, purchasing and the warehouse two weeks before the count, and send the freeze note two working days before.
 Q: Is there a free stock take template in Excel?
 A: The count sheet on this page prints as a template: item, location, a blank count box and no system quantity. If you keep the count in Excel, use the same columns plus the system quantity on a separate hidden sheet, and paste both into the stock take variance calculator to get accuracy and the variance in dollars.
+
+## Free Business Templates for Singapore SMEs (Excel, Word)
+URL: https://tools.gantry.work/templates.html
+Summary: Free Excel and Word templates for Singapore small businesses: 13-week cash flow forecast, stock take count sheet, 2027 leave tracker, purchase order, goods received note. No signup.
+Answer: Free spreadsheet and Word templates for Singapore small businesses: a 13-week cash flow forecast, a stock take count sheet with variance, a 2027 leave tracker, purchase orders, goods received notes, approvals and onboarding. No signup, no macros. They open in Excel, Google Sheets, Numbers and LibreOffice.
+
+## Singapore 2027 SME Deadlines and Public Holidays (Open Data)
+URL: https://tools.gantry.work/data/
+Summary: Free CSV and JSON of Singapore 2027 public holidays and SME filing deadlines (CPF, GST, IR8A, ECI, AGM, ACRA, Form C-S), each row sourced to MOM, IRAS, CPF or ACRA.
+Answer: Singapore has 11 public holidays in 2027, with Monday 8 February off for staff whose rest day is Sunday. A private company with a 31 December year end files GST by 31 January, 30 April, 31 July and 31 October, pays CPF by the 14th of each month, files IR8A by 1 March, ECI by 31 March, holds its AGM by 30 June, files the annual return by 31 July and Form C-S by 30 November. 33 rows, each linked to its MOM, IRAS, CPF Board or ACRA page. Public holidays, CPF, GST and ACRA rules re-checked on 4 December 2026; IR8A, ECI and Form C-S on 20 November 2026.
+
+## WhatsApp Business API Cost FAQ (Singapore, 2026)
+URL: https://tools.gantry.work/whatsapp-api-cost-faq.html
+Summary: Short answers on WhatsApp Business API costs in Singapore: the 1,000 free service messages a month, per-message rates, free entry point windows and provider fees, each from Meta's pricing page.
+Q: Is the WhatsApp Business API free?
+A: The API itself has no licence fee, but Meta charges per delivered template message and most businesses also pay a provider such as WATI for the inbox. Since 1 October 2026 each business number gets 1,000 free service messages a month. The WhatsApp Business app on a phone stays free.
+Q: Are replies to customers charged?
+A: Above an allowance, yes. Meta gives each business phone number 1,000 free service messages a month. They reset monthly and do not roll over. From the 1,001st service message in a month, Meta charges per delivered message. Replies are service messages when sent inside the 24-hour window after the customer writes.
+Q: How much does a WhatsApp API message cost in Singapore?
+A: For recipients with Singapore numbers, about S$0.0937 per delivered marketing message and S$0.0205 per utility or authentication message, at the rates on Meta's rate card used in our calculator. Utility and authentication messages also get volume tiers. Check Meta's current rate card before you budget, because rates change on a published calendar.
+Q: Which WhatsApp messages are free?
+A: Messages customers send you are never charged. When a customer messages you from a click-to-WhatsApp ad on the mobile app, Meta opens a free entry point window in which your marketing, utility, authentication and service messages are not charged. On top of that, each number gets 1,000 free service messages a month.
+Q: Do I pay Meta and a provider like WATI?
+A: Usually both. The provider charges a monthly plan for the shared inbox, broadcasts and automations. Meta's per-message charges come on top, passed through by the provider, sometimes with a markup. Compare plans on the total for your monthly volume, not the headline plan price.
+Q: How many replies before I start paying?
+A: Count service messages per business number. A shop sending 2,000 replies a month from one number pays for about 1,000 of them, which is about S$20.50 at the Singapore utility rate. Two numbers sending 1,000 each pay nothing for replies. Promotions, not replies, are usually the biggest part of the bill.
+
+## ERP Cost in Singapore by Company Size: 2027 Budget Guide
+URL: https://tools.gantry.work/erp-cost-singapore.html
+Summary: How much an ERP costs in Singapore in 2027 by company size: year-one ranges for 5 to 100 staff, a worked example, what the EDGE grant covers and five questions to ask.
+Q: How much does an ERP cost in Singapore?
+A: For an SME, year one usually costs S$8,000 to S$16,000 for 5 to 10 people, S$15,000 to S$40,000 for 10 to 30 people and S$40,000 to S$110,000 for 30 to 100 people. Implementation is the largest line, often one to three times the yearly licence. These are ranges from 2026 Singapore projects, before grants.
+Q: How much of an ERP does the EDGE grant pay?
+A: Under the EDGE Integrated ERP activity, an SME can get up to 50% of the qualifying cost, to a maximum of S$30,000; a non-SME up to 30%, to a maximum of S$18,000. The activity cost is capped at S$60,000. GST and maintenance are not supported, and you must apply before starting work or paying anything.
+Q: Why is implementation more expensive than the software?
+A: Licences are a fixed price per user. Implementation is the work of setting the system up for your flows, cleaning and loading your data, testing with your people and supporting the first weeks. The more modules, messy data and custom requests, the more days it takes.
+Q: What does an ERP cost after the first year?
+A: Usually the licences plus a support arrangement of roughly S$3,000 to S$12,000 a year, plus a small budget for improvements users ask for after go-live. Heavy custom code adds upgrade costs every year.
+Q: Can I pay a deposit to secure the partner before the grant is approved?
+A: Not if you want the grant. Enterprise Singapore does not support applications where work has started or a payment or deposit was made before the application was submitted. Apply first; costs from the application date count if it is approved.
+
+## Is an ERP Worth It for a Small Company? A Payback Test
+URL: https://tools.gantry.work/is-erp-worth-it-small-company.html
+Summary: Is an ERP worth it for a small company? Six signs, a payback test with a worked example for a 25-person distributor, the EDGE grant effect and the smaller fixes to price first.
+Q: Is an ERP worth it for a small company?
+A: When the yearly cost of manual work and errors it removes is clearly larger than its yearly running cost, and the year-one cost pays back within about two years. Count only half of the problem as saving to stay honest. If only one sign of strain applies, a smaller targeted fix is usually cheaper.
+Q: What size of company needs an ERP?
+A: Size is not the test. Complexity is: many items, stock in more than one place, orders from several channels, or several people typing the same data. A 15-person trading company can need one more than a 100-person services firm.
+Q: How long should an ERP take to pay back?
+A: For a small company, aim for 12 to 24 months on a cautious estimate of savings. If the honest estimate does not cover the yearly running cost, wait or fix one problem first.
+Q: Does the EDGE grant change the answer?
+A: Often. For an SME it can cover up to 50% of the qualifying cost of an integrated ERP, to a maximum of S$30,000, with the activity cost capped at S$60,000. Apply before you sign or pay anything.
+
+## ERP Implementation Timeline for an SME: Week by Week
+URL: https://tools.gantry.work/erp-implementation-timeline-sme.html
+Summary: ERP implementation timeline for a small business: 6 to 10 weeks for a focused rollout, 4 to 6 months for a full one, a dated 2027 plan with EDGE approval and what causes delays.
+Q: How long does an ERP implementation take for an SME?
+A: A focused rollout of two or three modules on standard processes takes 6 to 10 weeks. Five or more modules with manufacturing, integrations and years of messy data take 4 to 6 months. The difference is mostly scope, data and how fast decisions are made, not the software.
+Q: How long does EDGE grant approval take for an ERP?
+A: Enterprise Singapore gives about 1 week for an application with a pre-approved vendor and about 10 weeks with other vendors. Do not start work or pay a deposit before you apply, and plan to complete the project within 18 months of approval.
+Q: What is the biggest cause of ERP delays?
+A: Waiting for answers. One owner inside the company who can decide within a day saves more weeks than any other change. Late data cleaning is the second cause.
+Q: When is the best time to go live?
+A: At the start of a month, ideally a quarter, and away from your peak season, audit or year-end close. Pick the date in week one and plan backwards.
+Q: Should we run the old and new systems side by side?
+A: For a short, fixed time only. Keep the old system read-only for about a month for lookups, and enter new work only in the new system. Long parallel running doubles the typing and delays trust in the new numbers.
+
+## Statutory Demand for an Unpaid Invoice in Singapore: S$15,000 Rule
+URL: https://tools.gantry.work/statutory-demand-unpaid-invoice-singapore.html
+Summary: When a statutory demand fits an unpaid invoice in Singapore: the S$15,000 and 3-week rule under the IRDA, Small Claims up to S$20,000, a worked example and the steps.
+Q: What is a statutory demand in Singapore?
+A: A written demand served at a company's registered office for a debt of more than S$15,000 that is due. Under section 125 of the Insolvency, Restructuring and Dissolution Act 2018, if the company does not pay or settle for 3 weeks, it is deemed unable to pay its debts, which is a ground for a winding-up application.
+Q: Can I send a statutory demand for an unpaid invoice?
+A: Yes, if the invoice is owed by a company, the amount due is more than S$15,000, and the debt is not genuinely disputed. Keep the invoice, signed delivery documents and your reminders, and take legal advice before serving it.
+Q: What if the invoice is less than S$15,000?
+A: A statutory demand does not apply. The Small Claims Tribunals hear claims for goods or services of up to S$20,000, or S$30,000 if both parties sign a Memorandum of Consent, filed within 2 years against a party located in Singapore.
+Q: How long does the company have to pay a statutory demand?
+A: 3 weeks from the day the demand is served at its registered office.
+Q: Can I charge interest on a late invoice?
+A: Only if your contract or terms of sale provide for it. Put the interest rate and the legal-costs clause in your terms before you need them.
+
+## Obsolete Stock Write-Off: Valuing Slow-Moving Inventory at Year End
+URL: https://tools.gantry.work/obsolete-stock-write-off-singapore.html
+Summary: How to write off obsolete and slow-moving stock at year end in Singapore: lower of cost and net realisable value (IAS 2, SFRS(I) 1-2), age bands and a worked example.
+Q: How do you value obsolete stock at year end?
+A: At the lower of cost and net realisable value, as IAS 2 and Singapore's SFRS(I) 1-2 require. Net realisable value is the expected selling price less the costs to complete and sell. If that is below cost, the difference is written down and charged to this year's profit.
+Q: When is stock considered obsolete?
+A: A practical policy: no sale in 12 months, or the item is expired, discontinued or damaged. Items with no sale for 181 to 365 days are at risk and should be checked item by item. Write the policy down and apply it every year.
+Q: Is excess stock the same as obsolete stock?
+A: No. Excess stock still sells, you simply hold too much of it. It stays at cost unless its selling price has fallen below cost. The fix is a smaller next order.
+Q: Can I write stock back up if it sells later?
+A: A write-down can be reversed if the circumstances change, but never above the original cost. If written-down stock later sells, the sale is recorded normally.
+Q: Is an inventory write-down tax deductible in Singapore?
+A: Ask your tax agent for your own case. This page covers the accounting rule only.
+
+## Shopee and Lazada Payout Reconciliation: A Weekly Method for Sellers
+URL: https://tools.gantry.work/marketplace-payout-reconciliation-singapore.html
+Summary: Reconcile Shopee and Lazada payouts to your bank in 30 minutes a week: gross sales to payout, why it does not tie, how to book fees, and claiming GST on platform fees in Singapore.
+Q: How do I reconcile a Shopee or Lazada payout?
+A: Download the order-level income report for the payout period. Start from gross sales, subtract seller-funded vouchers, commission, transaction fees, shipping adjustments and refunds, and compare the result with the bank deposit. Any difference is usually a return, an adjustment or a deduction settled in a different period.
+Q: Should I record marketplace sales at gross or net?
+A: At gross, with each fee booked as an expense. Booking only the net payout as sales understates both sales and costs, and hides what the platform keeps.
+Q: Can I claim GST on marketplace fees?
+A: If you are GST-registered and meet IRAS's conditions for claiming input tax, including holding a valid tax invoice addressed to you. Use the platform's monthly fee tax invoice, not the payout statement.
+Q: How often should I reconcile marketplace payouts?
+A: Every payout, or at least weekly. Differences are easy to trace while the orders are fresh and very hard to trace at year end.
+
+## Goods Received Note (GRN) Generator: Free Format, PDF and CSV
+URL: https://tools.gantry.work/goods-received-note-generator.html
+Summary: A goods received note (GRN) records what actually arrived: ordered, delivered, accepted and rejected, signed on receipt. Free GRN format, PDF or CSV, no signup.
+Answer: You order Purchase order 20 boxes PO-0042, S$24.50 a box Supplier says Delivery order 20 boxes DO-7781, signed by the driver You count Goods received note 18 accepted 2 water-damaged, rejected and returned Supplier bills Invoice 20 boxes S$490.00, copied from the DO Pay for 18, not 20: S$441.00 instead of S$490.00, and ask for a credit note for the S$49.00. Without the GRN, the invoice matches the PO and the DO, and the S$49.00 goes out unnoticed. What goes on a goods received note Field What to write Why it matters GRN number A running number: GRN-0001, GRN-0002 The invoice and the stock entry can point to one record Date and time received When the goods were counted, not when the paperwork was done Settles which month, and which year, the goods belong to Supplier and their DO number Copied from the delivery order Ties your count to what the supplier says it sent Your PO number From your purchase order Lets the invoice be matched to what you ordered Item, unit and quantity ordered From the PO The baseline for short or over Quantity delivered What your person counted, not what the DO says The DO is the supplier's claim; this is your count Quantity accepted and rejected Accepted after checking condition; rejected with a reason You pay for accepted goods only Remarks Damage, batch or expiry, what is to follow Evidence for the credit note or the return Received by, checked by, stamp Names, signatures, date and time Someone owns the count Example figures are illustrative. Built 14 December 2026.
+Q: What is the full form of GRN?
+A: GRN stands for goods received note, also called a goods receipt note or receiving report. It is the buyer's own record of what arrived from a supplier, counted and signed on receipt.
+Q: What is the difference between a goods received note and a delivery order?
+A: The supplier writes the delivery order and sends it with the goods: it says what they shipped. You write the goods received note: it says what your own person counted and accepted. When the two disagree, the GRN is what you pay against.
+Q: Who prepares and signs the GRN?
+A: The person who receives and counts the goods, usually the storekeeper or receiving clerk, with a second person checking quality or condition where it matters. Both sign, with the date and time.
+Q: What if only part of the order arrives?
+A: Record what was delivered and accepted on this GRN, mark the line short, and raise a new GRN when the balance arrives. The PO stays open until every line is received or cancelled.
+Q: How long should I keep goods received notes in Singapore?
+A: IRAS asks companies to keep source documents and records of their transactions for at least 5 years from the relevant Year of Assessment, and a GRN is one of those source documents. A scan or photo is acceptable.
+Q: Is this GRN generator free, and where is my data stored?
+A: Yes, free with no signup. Everything you type stays in this browser (local storage). The PDF is made by your browser's print window and the CSV is built on your device. Nothing is uploaded.
+Q: Can I make a GRN from my purchase order?
+A: Yes. If you made the PO in the free purchase order generator on the same browser, pick it under "Start from a purchase order", or click "Turn into goods received note" on the PO page. The supplier, PO number, items and ordered quantities carry over; you enter what was delivered and accepted.
+
+## Singapore SME Numbers 2027: CPF, GST, Levies, Grants, Survival
+URL: https://tools.gantry.work/singapore-sme-numbers-2027.html
+Summary: CPF, GST, MOM, levy, InvoiceNow and EDGE grant figures for Singapore SMEs in 2027, each with its official source, plus company survival by sector.
+Answer: For 2027 the CPF Ordinary Wage ceiling stays at S$8,000 a month, GST stays at 9% and the Local Qualifying Salary is S$1,800 . CPF rates rise on 1 January only for staff aged above 55 to 65. New Employment Pass applications need at least S$6,000 and new S Pass applications S$3,600 from the same day. New data: of 44,239 private companies incorporated in Singapore in 2021, 59% were still live on 31 October 2026. Retail was lowest at 49%, food and beverage was 52% and construction 72%. Last verified 15 December 2026. 72 official figures, each read on the agency's own page that day.
+Q: How many new companies in Singapore survive five years?
+A: Of 44,239 private companies incorporated in Singapore in 2021, 26,144 (59.1%) were still live on 31 October 2026, when they were about five years old. That is our count from the ACRA register on data.gov.sg. A company that is no longer live has not always failed: some never traded, merged or were closed by choice.
+Q: Which sectors have the lowest company survival in Singapore?
+A: Among sectors with at least 300 companies incorporated in 2021, retail trade was lowest at 48.6% still live, then information and communications at 49.7%, food and beverage services at 51.6% and wholesale trade at 51.7%. Construction was at 71.5%.
+Q: What is the CPF Ordinary Wage ceiling in 2027?
+A: S$8,000 a month. It reached that level on 1 January 2026 the last of four steps that began in September 2023, and CPF Board lists no further step for 2027. The annual salary ceiling stays at S$102,000.
+Q: Which CPF rates change on 1 January 2027?
+A: Only the rates for employees aged above 55 to 65. Above 55 to 60 goes from 34% to 35.5% (employer 16.5%, employee 19%). Above 60 to 65 goes from 25% to 26% (employer 13%, employee 13%).
+Q: What is the GST registration threshold in Singapore?
+A: Taxable turnover above S$1 million, either in the calendar year just ended or expected in the next 12 months. The GST rate is 9%.
+Q: How much does the EDGE grant cover for an SME?
+A: Up to 50% for most activities and up to 70% for internationalisation and sustainability. The cap is S$100,000 a company each year, of which at most S$30,000 can go to digital solutions, integrated enterprise systems and pre-scoped equipment.
+Q: Can I quote or reuse these numbers?
+A: Yes. Credit The Gantry with a link to this page for the survival data and the chart, and cite the official page linked in each row for the official figures.

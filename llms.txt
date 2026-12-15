@@ -24,11 +24,11 @@ Updated 19 November 2026. Every page below is free to use and to cite.
 
 ## Get paid faster
 - [Overdue Invoice Reminder Writer](https://tools.gantry.work/invoice-chaser.html): upload a Xero or QuickBooks aged receivables export and get the right reminder for every late customer.
-- [AR Aging Report Generator](https://tools.gantry.work/ar-aging-report.html): aging buckets by customer, overdue totals, DSO and statements from one export.
+- [AR Aging Report Generator](https://tools.gantry.work/ar-aging-report.html): ageing columns by customer, overdue totals, DSO and statements from one export; a worked S$ example and the Excel formulas.
 - [Statement of Account Generator](https://tools.gantry.work/statement-of-account-generator.html): a statement for every customer with open invoices, aging and total due, as PDF.
 - [DSO Calculator](https://tools.gantry.work/dso-calculator.html): DSO = receivables ÷ credit sales × days in the period; days beyond terms and cash tied up.
 - [Invoice Due Date Calculator](https://tools.gantry.work/invoice-due-date-calculator.html): due dates on net 7 to net 90 and net 30 EOM, days overdue, late interest and early payment discounts such as 2/10 net 30 (the annualised cost of skipping the discount).
-- [Get-Paid Kit](https://tools.gantry.work/get-paid-kit.html): payment reminder wording for day 1, 7 and 14, a statement cover note, a call script and a stop-supply rule. Free PDF.
+- [Get-Paid Kit](https://tools.gantry.work/get-paid-kit.html): payment reminder wording for day 1, 7 and 14, a statement cover note, a call script, and when to stop supplying a customer who has not paid (new orders, confirmed orders and instalments). Free PDF.
 - [Statutory Demand for an Unpaid Invoice in Singapore](https://tools.gantry.work/statutory-demand-unpaid-invoice-singapore.html): IRDA section 125 (more than S$15,000 due, served at the registered office, 3 weeks), Small Claims up to S$20,000 or S$30,000 with consent, a dated collection ladder.
 
 ## Documents (free PDF generators)
@@ -49,7 +49,7 @@ Updated 19 November 2026. Every page below is free to use and to cite.
 - [Shopee and Lazada Payout Reconciliation](https://tools.gantry.work/marketplace-payout-reconciliation-singapore.html): rebuild each payout from gross sales less vouchers, commission, fees, shipping and refunds; book sales at gross; GST on fees needs a valid tax invoice (IRAS).
 
 ## Stock, purchasing and imports
-- [Three-Way Match Guide and Checker](https://tools.gantry.work/three-way-match-guide.html): purchase order, goods received note and supplier invoice; worked example (100 ordered, 96 received, 100 invoiced) and a live checker.
+- [Three-Way Match Guide and Checker](https://tools.gantry.work/three-way-match-guide.html): purchase order, goods received note and supplier invoice; worked example (100 ordered, 96 received, 100 invoiced), a live checker and a spreadsheet method without an ERP.
 - [Reorder Point and Safety Stock Calculator](https://tools.gantry.work/reorder-point-calculator.html): reorder point = average daily demand x lead time + safety stock; safety stock by z-score (z x std dev of daily demand x square root of lead time), max-minus-average or days of cover, with the Excel formulas.
 - [Landed Cost Calculator](https://tools.gantry.work/landed-cost-calculator.html): foreign price, exchange rate, freight, insurance, duty, 9% import GST and local charges per unit.
 - [Slow-Moving Stock Calculator](https://tools.gantry.work/slow-moving-stock-calculator.html): months of cover = quantity on hand ÷ average monthly usage, a stock class and a suggested provision.
