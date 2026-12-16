@@ -1054,3 +1054,16 @@ Q: How much does the EDGE grant cover for an SME?
 A: Up to 50% for most activities and up to 70% for internationalisation and sustainability. The cap is S$100,000 a company each year, of which at most S$30,000 can go to digital solutions, integrated enterprise systems and pre-scoped equipment.
 Q: Can I quote or reuse these numbers?
 A: Yes. Credit The Gantry with a link to this page for the survival data and the chart, and cite the official page linked in each row for the official figures.
+
+## Sole Proprietorship vs Company Survival in Singapore: 2026 Statistics
+URL: https://tools.gantry.work/sole-proprietorship-vs-company-survival-singapore.html
+Summary: 32% of sole proprietorships registered in Singapore in 2021 are still live, against 59% of private companies. By year and sector, 2016 to 2025.
+Answer: Of 16,476 sole proprietorships registered in Singapore in 2021, 32.0% were still live on 30 November 2026, against 58.6% of 44,239 private companies limited by shares. Partnerships: 24.2%. LLPs: 44.0%. A registration that has ended is not the same as a business that failed. Counted from the ACRA register on data.gov.sg. Last updated 16 December 2026.
+Q: How many sole proprietorships in Singapore last five years?
+A: Of 16,476 sole proprietorships registered in 2021, 5,275 (32.0%) were still live on 30 November 2026, when they were about five years old. For partnerships it was 24.2%, for limited liability partnerships 44.0% and for private companies 58.6%.
+Q: Does this mean most sole proprietorships fail?
+A: No. A registration can end because the owner did not renew it, stopped a side business, retired, or moved the work into a new company. The register does not say whether the business made money, so this is not a failure rate.
+Q: Is there an official survival rate for Singapore businesses?
+A: We did not find one. SingStat publishes how many businesses of each type are formed and how many cease each year, but its tables do not follow the businesses registered in one year to see how many are left.
+Q: Can I quote or reuse these numbers?
+A: Yes. Please credit The Gantry with a link to this page, and keep the date with the number.

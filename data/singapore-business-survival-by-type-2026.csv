@@ -1,0 +1,295 @@
+business_type,sector,year_registered,registered,live_on_2026-11-30,share_live_pct
+Private company limited by shares,All sectors,2016,34785,13799,39.7
+Private company limited by shares,All sectors,2017,36870,15982,43.3
+Private company limited by shares,All sectors,2018,41172,18452,44.8
+Private company limited by shares,All sectors,2019,42875,21339,49.8
+Private company limited by shares,All sectors,2020,41537,21759,52.4
+Private company limited by shares,All sectors,2021,44239,25919,58.6
+Private company limited by shares,All sectors,2022,45746,29205,63.8
+Private company limited by shares,All sectors,2023,50310,35874,71.3
+Private company limited by shares,All sectors,2024,51782,41508,80.2
+Private company limited by shares,All sectors,2025,57663,51917,90.0
+Limited liability partnership,All sectors,2016,2431,851,35.0
+Limited liability partnership,All sectors,2017,2373,853,35.9
+Limited liability partnership,All sectors,2018,2058,850,41.3
+Limited liability partnership,All sectors,2019,1710,737,43.1
+Limited liability partnership,All sectors,2020,2057,863,42.0
+Limited liability partnership,All sectors,2021,1835,808,44.0
+Limited liability partnership,All sectors,2022,1277,695,54.4
+Limited liability partnership,All sectors,2023,1354,929,68.6
+Limited liability partnership,All sectors,2024,1353,1058,78.2
+Limited liability partnership,All sectors,2025,1452,1266,87.2
+Sole proprietorship,All sectors,2016,25510,3604,14.1
+Sole proprietorship,All sectors,2017,20795,3864,18.6
+Sole proprietorship,All sectors,2018,15015,3810,25.4
+Sole proprietorship,All sectors,2019,14534,3816,26.3
+Sole proprietorship,All sectors,2020,17326,4919,28.4
+Sole proprietorship,All sectors,2021,16476,5275,32.0
+Sole proprietorship,All sectors,2022,14877,5042,33.9
+Sole proprietorship,All sectors,2023,16367,6503,39.7
+Sole proprietorship,All sectors,2024,16465,9524,57.8
+Sole proprietorship,All sectors,2025,17118,12106,70.7
+Partnership,All sectors,2016,1608,221,13.7
+Partnership,All sectors,2017,1353,233,17.2
+Partnership,All sectors,2018,1351,283,20.9
+Partnership,All sectors,2019,1294,285,22.0
+Partnership,All sectors,2020,1605,370,23.1
+Partnership,All sectors,2021,1487,360,24.2
+Partnership,All sectors,2022,1254,327,26.1
+Partnership,All sectors,2023,1435,469,32.7
+Partnership,All sectors,2024,1280,684,53.4
+Partnership,All sectors,2025,1081,801,74.1
+Private company limited by shares,Manufacturing,2016,1272,578,45.4
+Private company limited by shares,Manufacturing,2017,1289,680,52.8
+Private company limited by shares,Manufacturing,2018,1280,707,55.2
+Private company limited by shares,Manufacturing,2019,1437,802,55.8
+Private company limited by shares,Manufacturing,2020,1401,791,56.5
+Private company limited by shares,Manufacturing,2021,1614,1023,63.4
+Private company limited by shares,Manufacturing,2022,1460,992,67.9
+Private company limited by shares,Manufacturing,2023,1691,1251,74.0
+Private company limited by shares,Manufacturing,2024,1674,1362,81.4
+Private company limited by shares,Manufacturing,2025,1787,1624,90.9
+Private company limited by shares,Construction,2016,2068,1059,51.2
+Private company limited by shares,Construction,2017,1908,1044,54.7
+Private company limited by shares,Construction,2018,1935,1166,60.3
+Private company limited by shares,Construction,2019,1970,1250,63.5
+Private company limited by shares,Construction,2020,1745,1212,69.5
+Private company limited by shares,Construction,2021,2302,1634,71.0
+Private company limited by shares,Construction,2022,2581,1909,74.0
+Private company limited by shares,Construction,2023,2707,2151,79.5
+Private company limited by shares,Construction,2024,2794,2439,87.3
+Private company limited by shares,Construction,2025,3084,2853,92.5
+Private company limited by shares,Wholesale trade,2016,6636,2268,34.2
+Private company limited by shares,Wholesale trade,2017,7094,2715,38.3
+Private company limited by shares,Wholesale trade,2018,7694,3062,39.8
+Private company limited by shares,Wholesale trade,2019,8370,3599,43.0
+Private company limited by shares,Wholesale trade,2020,8443,3658,43.3
+Private company limited by shares,Wholesale trade,2021,6132,3153,51.4
+Private company limited by shares,Wholesale trade,2022,7386,4232,57.3
+Private company limited by shares,Wholesale trade,2023,9252,6436,69.6
+Private company limited by shares,Wholesale trade,2024,9922,7893,79.6
+Private company limited by shares,Wholesale trade,2025,10368,9245,89.2
+Private company limited by shares,Retail trade,2016,2148,729,33.9
+Private company limited by shares,Retail trade,2017,2200,802,36.5
+Private company limited by shares,Retail trade,2018,2331,939,40.3
+Private company limited by shares,Retail trade,2019,2593,997,38.4
+Private company limited by shares,Retail trade,2020,3380,1356,40.1
+Private company limited by shares,Retail trade,2021,3450,1664,48.2
+Private company limited by shares,Retail trade,2022,2482,1519,61.2
+Private company limited by shares,Retail trade,2023,2933,1922,65.5
+Private company limited by shares,Retail trade,2024,3273,2329,71.2
+Private company limited by shares,Retail trade,2025,3875,3418,88.2
+Private company limited by shares,Transport and storage,2016,1272,541,42.5
+Private company limited by shares,Transport and storage,2017,1363,656,48.1
+Private company limited by shares,Transport and storage,2018,1462,705,48.2
+Private company limited by shares,Transport and storage,2019,1573,878,55.8
+Private company limited by shares,Transport and storage,2020,1520,869,57.2
+Private company limited by shares,Transport and storage,2021,1608,1013,63.0
+Private company limited by shares,Transport and storage,2022,1728,1208,69.9
+Private company limited by shares,Transport and storage,2023,1747,1346,77.0
+Private company limited by shares,Transport and storage,2024,1886,1611,85.4
+Private company limited by shares,Transport and storage,2025,3074,2795,90.9
+Private company limited by shares,Food and beverage services,2016,1767,667,37.7
+Private company limited by shares,Food and beverage services,2017,1968,761,38.7
+Private company limited by shares,Food and beverage services,2018,2102,944,44.9
+Private company limited by shares,Food and beverage services,2019,1989,985,49.5
+Private company limited by shares,Food and beverage services,2020,1936,1019,52.6
+Private company limited by shares,Food and beverage services,2021,2285,1172,51.3
+Private company limited by shares,Food and beverage services,2022,2137,1303,61.0
+Private company limited by shares,Food and beverage services,2023,2399,1678,69.9
+Private company limited by shares,Food and beverage services,2024,2582,2039,79.0
+Private company limited by shares,Food and beverage services,2025,2673,2413,90.3
+Private company limited by shares,Information and communications,2016,3917,1259,32.1
+Private company limited by shares,Information and communications,2017,4193,1435,34.2
+Private company limited by shares,Information and communications,2018,5871,1860,31.7
+Private company limited by shares,Information and communications,2019,5537,2309,41.7
+Private company limited by shares,Information and communications,2020,5421,2517,46.4
+Private company limited by shares,Information and communications,2021,6512,3197,49.1
+Private company limited by shares,Information and communications,2022,6998,3763,53.8
+Private company limited by shares,Information and communications,2023,7138,4475,62.7
+Private company limited by shares,Information and communications,2024,7235,5469,75.6
+Private company limited by shares,Information and communications,2025,7890,6907,87.5
+Private company limited by shares,"Finance, insurance and holding companies",2016,4130,1989,48.2
+Private company limited by shares,"Finance, insurance and holding companies",2017,4550,2428,53.4
+Private company limited by shares,"Finance, insurance and holding companies",2018,5213,2910,55.8
+Private company limited by shares,"Finance, insurance and holding companies",2019,5792,3410,58.9
+Private company limited by shares,"Finance, insurance and holding companies",2020,5369,3515,65.5
+Private company limited by shares,"Finance, insurance and holding companies",2021,7426,5199,70.0
+Private company limited by shares,"Finance, insurance and holding companies",2022,7230,5173,71.5
+Private company limited by shares,"Finance, insurance and holding companies",2023,6529,5028,77.0
+Private company limited by shares,"Finance, insurance and holding companies",2024,6134,5244,85.5
+Private company limited by shares,"Finance, insurance and holding companies",2025,6656,6181,92.9
+Private company limited by shares,Real estate,2016,499,245,49.1
+Private company limited by shares,Real estate,2017,594,333,56.1
+Private company limited by shares,Real estate,2018,600,345,57.5
+Private company limited by shares,Real estate,2019,569,329,57.8
+Private company limited by shares,Real estate,2020,530,326,61.5
+Private company limited by shares,Real estate,2021,627,459,73.2
+Private company limited by shares,Real estate,2022,656,483,73.6
+Private company limited by shares,Real estate,2023,764,594,77.7
+Private company limited by shares,Real estate,2024,802,691,86.2
+Private company limited by shares,Real estate,2025,845,779,92.2
+Private company limited by shares,Professional services,2016,6149,2432,39.6
+Private company limited by shares,Professional services,2017,6644,2909,43.8
+Private company limited by shares,Professional services,2018,7568,3415,45.1
+Private company limited by shares,Professional services,2019,7819,4045,51.7
+Private company limited by shares,Professional services,2020,7290,3988,54.7
+Private company limited by shares,Professional services,2021,7374,4382,59.4
+Private company limited by shares,Professional services,2022,7903,5142,65.1
+Private company limited by shares,Professional services,2023,9063,6550,72.3
+Private company limited by shares,Professional services,2024,9072,7345,81.0
+Private company limited by shares,Professional services,2025,10173,9222,90.7
+Private company limited by shares,Administrative and support services,2016,1658,668,40.3
+Private company limited by shares,Administrative and support services,2017,1598,686,42.9
+Private company limited by shares,Administrative and support services,2018,1577,712,45.1
+Private company limited by shares,Administrative and support services,2019,1625,855,52.6
+Private company limited by shares,Administrative and support services,2020,1253,694,55.4
+Private company limited by shares,Administrative and support services,2021,1224,755,61.7
+Private company limited by shares,Administrative and support services,2022,1468,970,66.1
+Private company limited by shares,Administrative and support services,2023,1846,1329,72.0
+Private company limited by shares,Administrative and support services,2024,1949,1548,79.4
+Private company limited by shares,Administrative and support services,2025,2246,2037,90.7
+Private company limited by shares,"Education, health and social services",2016,1688,724,42.9
+Private company limited by shares,"Education, health and social services",2017,1897,853,45.0
+Private company limited by shares,"Education, health and social services",2018,1911,923,48.3
+Private company limited by shares,"Education, health and social services",2019,1797,980,54.5
+Private company limited by shares,"Education, health and social services",2020,1691,989,58.5
+Private company limited by shares,"Education, health and social services",2021,1865,1197,64.2
+Private company limited by shares,"Education, health and social services",2022,1654,1160,70.1
+Private company limited by shares,"Education, health and social services",2023,2094,1591,76.0
+Private company limited by shares,"Education, health and social services",2024,2133,1742,81.7
+Private company limited by shares,"Education, health and social services",2025,2385,2169,90.9
+Private company limited by shares,"Arts, recreation and other services",2016,1218,518,42.5
+Private company limited by shares,"Arts, recreation and other services",2017,1249,553,44.3
+Private company limited by shares,"Arts, recreation and other services",2018,1282,622,48.5
+Private company limited by shares,"Arts, recreation and other services",2019,1394,710,50.9
+Private company limited by shares,"Arts, recreation and other services",2020,1231,655,53.2
+Private company limited by shares,"Arts, recreation and other services",2021,1516,898,59.2
+Private company limited by shares,"Arts, recreation and other services",2022,1772,1162,65.6
+Private company limited by shares,"Arts, recreation and other services",2023,1795,1266,70.5
+Private company limited by shares,"Arts, recreation and other services",2024,1960,1518,77.4
+Private company limited by shares,"Arts, recreation and other services",2025,2236,1938,86.7
+Limited liability partnership,Retail trade,2016,351,111,31.6
+Limited liability partnership,Retail trade,2017,345,102,29.6
+Limited liability partnership,Retail trade,2018,312,111,35.6
+Limited liability partnership,Retail trade,2020,479,150,31.3
+Limited liability partnership,Retail trade,2021,404,149,36.9
+Limited liability partnership,Professional services,2016,461,174,37.7
+Limited liability partnership,Professional services,2017,451,175,38.8
+Limited liability partnership,Professional services,2018,418,194,46.4
+Limited liability partnership,Professional services,2019,302,148,49.0
+Limited liability partnership,Professional services,2020,363,175,48.2
+Sole proprietorship,Manufacturing,2016,666,153,23.0
+Sole proprietorship,Manufacturing,2017,619,164,26.5
+Sole proprietorship,Manufacturing,2018,542,154,28.4
+Sole proprietorship,Manufacturing,2019,553,160,28.9
+Sole proprietorship,Manufacturing,2020,862,254,29.5
+Sole proprietorship,Manufacturing,2021,874,282,32.3
+Sole proprietorship,Manufacturing,2022,703,228,32.4
+Sole proprietorship,Manufacturing,2023,740,322,43.5
+Sole proprietorship,Manufacturing,2024,622,403,64.8
+Sole proprietorship,Manufacturing,2025,684,519,75.9
+Sole proprietorship,Construction,2016,941,241,25.6
+Sole proprietorship,Construction,2017,904,253,28.0
+Sole proprietorship,Construction,2018,777,236,30.4
+Sole proprietorship,Construction,2019,763,273,35.8
+Sole proprietorship,Construction,2020,719,271,37.7
+Sole proprietorship,Construction,2021,780,313,40.1
+Sole proprietorship,Construction,2022,721,310,43.0
+Sole proprietorship,Construction,2023,731,297,40.6
+Sole proprietorship,Construction,2024,643,385,59.9
+Sole proprietorship,Construction,2025,618,464,75.1
+Sole proprietorship,Wholesale trade,2016,2117,371,17.5
+Sole proprietorship,Wholesale trade,2017,2034,423,20.8
+Sole proprietorship,Wholesale trade,2018,1845,423,22.9
+Sole proprietorship,Wholesale trade,2019,1556,400,25.7
+Sole proprietorship,Wholesale trade,2020,1983,536,27.0
+Sole proprietorship,Wholesale trade,2021,1827,527,28.8
+Sole proprietorship,Wholesale trade,2022,1698,489,28.8
+Sole proprietorship,Wholesale trade,2023,1589,586,36.9
+Sole proprietorship,Wholesale trade,2024,1609,832,51.7
+Sole proprietorship,Wholesale trade,2025,1353,944,69.8
+Sole proprietorship,Retail trade,2016,2945,476,16.2
+Sole proprietorship,Retail trade,2017,2645,487,18.4
+Sole proprietorship,Retail trade,2018,2359,550,23.3
+Sole proprietorship,Retail trade,2019,2521,598,23.7
+Sole proprietorship,Retail trade,2020,4023,912,22.7
+Sole proprietorship,Retail trade,2021,3504,988,28.2
+Sole proprietorship,Retail trade,2022,2328,769,33.0
+Sole proprietorship,Retail trade,2023,2711,973,35.9
+Sole proprietorship,Retail trade,2024,2614,1514,57.9
+Sole proprietorship,Retail trade,2025,3275,2146,65.5
+Sole proprietorship,Transport and storage,2016,9631,665,6.9
+Sole proprietorship,Transport and storage,2017,5877,589,10.0
+Sole proprietorship,Transport and storage,2018,1380,303,22.0
+Sole proprietorship,Transport and storage,2019,1321,348,26.3
+Sole proprietorship,Transport and storage,2020,1209,289,23.9
+Sole proprietorship,Transport and storage,2021,1120,363,32.4
+Sole proprietorship,Transport and storage,2022,831,290,34.9
+Sole proprietorship,Transport and storage,2023,895,399,44.6
+Sole proprietorship,Transport and storage,2024,882,482,54.6
+Sole proprietorship,Transport and storage,2025,782,505,64.6
+Sole proprietorship,Food and beverage services,2016,890,126,14.2
+Sole proprietorship,Food and beverage services,2017,999,157,15.7
+Sole proprietorship,Food and beverage services,2018,912,155,17.0
+Sole proprietorship,Food and beverage services,2019,819,150,18.3
+Sole proprietorship,Food and beverage services,2020,1089,230,21.1
+Sole proprietorship,Food and beverage services,2021,1165,285,24.5
+Sole proprietorship,Food and beverage services,2022,916,259,28.3
+Sole proprietorship,Food and beverage services,2023,1001,364,36.4
+Sole proprietorship,Food and beverage services,2024,1013,597,58.9
+Sole proprietorship,Food and beverage services,2025,1240,892,71.9
+Sole proprietorship,Information and communications,2016,1053,176,16.7
+Sole proprietorship,Information and communications,2017,1016,191,18.8
+Sole proprietorship,Information and communications,2018,771,176,22.8
+Sole proprietorship,Information and communications,2019,788,199,25.3
+Sole proprietorship,Information and communications,2020,1046,298,28.5
+Sole proprietorship,Information and communications,2021,1070,338,31.6
+Sole proprietorship,Information and communications,2022,1511,406,26.9
+Sole proprietorship,Information and communications,2023,1847,585,31.7
+Sole proprietorship,Information and communications,2024,2057,1029,50.0
+Sole proprietorship,Information and communications,2025,1803,1237,68.6
+Sole proprietorship,Professional services,2016,2739,531,19.4
+Sole proprietorship,Professional services,2017,2556,620,24.3
+Sole proprietorship,Professional services,2018,2482,738,29.7
+Sole proprietorship,Professional services,2019,2207,631,28.6
+Sole proprietorship,Professional services,2020,2293,738,32.2
+Sole proprietorship,Professional services,2021,2176,779,35.8
+Sole proprietorship,Professional services,2022,2301,867,37.7
+Sole proprietorship,Professional services,2023,2563,1081,42.2
+Sole proprietorship,Professional services,2024,2735,1665,60.9
+Sole proprietorship,Professional services,2025,2794,2026,72.5
+Sole proprietorship,Administrative and support services,2016,1092,174,15.9
+Sole proprietorship,Administrative and support services,2017,942,200,21.2
+Sole proprietorship,Administrative and support services,2018,920,215,23.4
+Sole proprietorship,Administrative and support services,2019,906,224,24.7
+Sole proprietorship,Administrative and support services,2020,868,270,31.1
+Sole proprietorship,Administrative and support services,2021,714,232,32.5
+Sole proprietorship,Administrative and support services,2022,726,254,35.0
+Sole proprietorship,Administrative and support services,2023,826,337,40.8
+Sole proprietorship,Administrative and support services,2024,839,466,55.5
+Sole proprietorship,Administrative and support services,2025,884,579,65.5
+Sole proprietorship,"Education, health and social services",2016,1242,279,22.5
+Sole proprietorship,"Education, health and social services",2017,1206,330,27.4
+Sole proprietorship,"Education, health and social services",2018,1090,366,33.6
+Sole proprietorship,"Education, health and social services",2019,1023,349,34.1
+Sole proprietorship,"Education, health and social services",2020,1126,418,37.1
+Sole proprietorship,"Education, health and social services",2021,1079,437,40.5
+Sole proprietorship,"Education, health and social services",2022,1018,438,43.0
+Sole proprietorship,"Education, health and social services",2023,1198,589,49.2
+Sole proprietorship,"Education, health and social services",2024,1188,800,67.3
+Sole proprietorship,"Education, health and social services",2025,1335,1069,80.1
+Sole proprietorship,"Arts, recreation and other services",2016,1821,339,18.6
+Sole proprietorship,"Arts, recreation and other services",2017,1642,367,22.4
+Sole proprietorship,"Arts, recreation and other services",2018,1607,411,25.6
+Sole proprietorship,"Arts, recreation and other services",2019,1722,411,23.9
+Sole proprietorship,"Arts, recreation and other services",2020,1793,610,34.0
+Sole proprietorship,"Arts, recreation and other services",2021,1841,642,34.9
+Sole proprietorship,"Arts, recreation and other services",2022,1813,649,35.8
+Sole proprietorship,"Arts, recreation and other services",2023,1920,835,43.5
+Sole proprietorship,"Arts, recreation and other services",2024,1948,1182,60.7
+Sole proprietorship,"Arts, recreation and other services",2025,2103,1541,73.3
+Partnership,Retail trade,2020,492,105,21.3
+Partnership,Retail trade,2021,386,79,20.5
+note,Sector rows appear only where 300 or more businesses registered. Closed does not mean failed.,,,,
+source,Contains information from ACRA Information on Corporate Entities accessed on 16 December 2026 from data.gov.sg which is made available under the terms of the Singapore Open Data Licence version 1.0 https://data.gov.sg/open-data-licence,,,,
