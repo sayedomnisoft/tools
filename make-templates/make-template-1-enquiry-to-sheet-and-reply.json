@@ -1,0 +1,104 @@
+{
+  "name": "1. Enquiry to sheet and reply (The Gantry)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": null,
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {},
+      "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "values": {
+          "0": "{{formatDate(now; \"YYYY-MM-DD HH:mm\")}}",
+          "1": "{{1.name}}",
+          "2": "{{1.email}}",
+          "3": "{{1.phone}}",
+          "4": "{{1.message}}",
+          "5": "New"
+        },
+        "sheetId": "Enquiries",
+        "spreadsheetId": "",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "useColumnHeaders": false,
+        "valueInputOption": "RAW",
+        "insertUnformatted": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "google-email:sendAnEmail",
+      "version": 4,
+      "parameters": {},
+      "filter": {
+        "name": "Has an email address",
+        "conditions": [
+          [
+            {
+              "a": "{{1.email}}",
+              "b": "@",
+              "o": "text:contain"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "to": [
+          "{{1.email}}"
+        ],
+        "subject": "We have your enquiry",
+        "bodyType": "rawHtml",
+        "content": "<p>Hi {{1.name}},</p><p>Thank you for your enquiry. We have it, and a person will reply by the end of the next working day.</p><p>If it is urgent, please call us on YOUR PHONE NUMBER.</p><p>YOUR BUSINESS NAME</p>"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "notes": []
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "name": "2. Supplier invoice email saved and logged (The Gantry)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-email:triggerWatchNewEmails",
+      "version": 4,
+      "parameters": {
+        "filterType": "gmailSearch",
+        "q": "has:attachment filename:pdf subject:invoice",
+        "format": "full",
+        "markSeen": false,
+        "limit": 10
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "google-email:listEmailAttachments",
+      "version": 4,
+      "parameters": {},
+      "mapper": {
+        "messageId": "{{1.id}}",
+        "include": [
+          "attachment"
+        ],
+        "returnAttachmentData": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "google-drive:uploadAFile",
+      "version": 4,
+      "parameters": {},
+      "filter": {
+        "name": "PDF files only",
+        "conditions": [
+          [
+            {
+              "a": "{{2.filename}}",
+              "b": ".pdf",
+              "o": "text:contain:ci"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "select": "value",
+        "destination": "drive",
+        "folderId": "",
+        "filename": "{{formatDate(now; \"YYYY-MM-DD\")}} {{2.filename}}",
+        "data": "{{2.data}}",
+        "convert": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {},
+      "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "values": {
+          "0": "{{formatDate(now; \"YYYY-MM-DD\")}}",
+          "1": "{{1.fromName}}",
+          "2": "{{1.fromEmail}}",
+          "3": "{{1.subject}}",
+          "4": "{{3.name}}",
+          "5": "{{3.webViewLink}}",
+          "7": "To check"
+        },
+        "sheetId": "Supplier invoices",
+        "spreadsheetId": "",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "useColumnHeaders": false,
+        "valueInputOption": "RAW",
+        "insertUnformatted": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "notes": []
+  }
+}
