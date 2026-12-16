@@ -146,6 +146,7 @@
     <div class="warn" id="warn"></div>
     <div class="tip" id="tip"></div>
     <a class="cta" id="makeBtn" href="https://www.make.com/en/register?pc=gntrywk" target="_blank" rel="sponsored noopener" style="margin-top:20px">Start free on Make</a>
+    <p class="disc" id="makeTplNote" hidden></p>
     <p class="disc">Affiliate link: if you sign up through it, The Gantry may earn a commission at no extra cost to you. Free plan: 1,000 credits a month, 2 active scenarios, checks no more often than every 15 minutes. Most modules use 1 credit per run; AI modules and some apps use more. See <a href="https://www.gantry.work/p/make-pricing-review">how Make counts credits</a>.</p>
     <a class="cta-ghost" href="https://tools.gantry.work/automation-help/?from=make-calculator">Not sure how to build it? Tell me what you want to automate</a>
     <p class="disc" style="margin-top:10px">Want a head start? <a href="https://tools.gantry.work/blueprints/?utm_source=tools&amp;utm_medium=make-credit-calculator">Free automation blueprints</a>, each with the steps to rebuild it in Make.</p>
@@ -179,6 +180,18 @@ const PRESETS = {
   po:        { trig: 'poll', interval: '60', office: true, items: 100, steps: 4, scen: 1, lines: 0, lineSteps: 0, guide: 'https://www.gantry.work/p/purchase-order-template-google-sheets' },
   reminders: { trig: 'poll', interval: 'day', office: true, items: 60, steps: 4, scen: 1, lines: 0, lineSteps: 0, guide: 'https://www.gantry.work/p/xero-invoice-reminders-automation' }
 };
+// Ready-made Make templates, one per preset. A preset is added here only after its Make page is opened and confirmed
+// (right template, no card needed). None confirmed yet (16 Dec 2026: Make blocks automated checks), so every preset keeps the register button.
+// Pending, to add once confirmed:
+const TPL_PENDING = {
+  gmail:     { slug: '5769-save-gmail-emails-and-attachments-to-google-sheets-and-google-drive', close: false },
+  shopify:   { slug: '3716-create-quickbooks-invoice-from-new-shopify-orders', close: false },
+  stripe:    { slug: '6344-create-a-quickbooks-sales-receipt-from-a-stripe-charge', close: false },
+  po:        { slug: '3244-create-a-quote-with-google-docs-for-each-new-row-in-google-sheets', close: true },
+  reminders: { slug: '12006-follow-up-on-overdue-xero-invoices', close: false }
+};
+const TPL = {};
+const REGISTER = 'https://www.make.com/en/register?pc=gntrywk';
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('en-SG');
 let guide = null;
@@ -218,7 +231,7 @@ function calc(fromUser) {
   // 17 Nov 2026: always the register page. Make's affiliate help only shows pc= on /en/register, so the pricing
   // page risked losing the referral for the visitors most likely to pay. Plans can be picked after signing up.
   $('makeBtn').textContent = paid ? 'Start on Make, then choose ' + need : 'Start free on Make';
-  $('makeBtn').href = 'https://www.make.com/en/register?pc=gntrywk';
+  $('makeBtn').href = REGISTER; $('makeTplNote').hidden = true;
 
   let tip = '';
   if (trig === 'poll' && interval !== 'day') {
@@ -236,6 +249,13 @@ function applyPreset(k) {
   $('interval').value = p.interval; $('office').checked = p.office; $('items').value = p.items; $('steps').value = p.steps;
   $('scen').value = p.scen; $('lines').value = p.lines; $('lineSteps').value = p.lineSteps;
   guide = p.guide; calc(false);
+  const tp = TPL[k];
+  if (tp) {
+    $('makeBtn').textContent = 'Open this ready-made template in Make';
+    $('makeBtn').href = 'https://tools.gantry.work/go/?s=tool-make-calc&u=' + encodeURIComponent('https://www.make.com/en/templates/' + tp.slug + '?pc=gntrywk');
+    $('makeTplNote').textContent = 'Partner link: The Gantry may earn a commission if you sign up through it, at no extra cost to you.' + (tp.close ? ' This is the closest Make template, a quote built from a new spreadsheet row. Change it to make a purchase order.' : '') + ' New to Make? The free plan needs no card. Build one job, let it run for a week, then decide.';
+    $('makeTplNote').hidden = false;
+  }
   document.querySelectorAll('#presets button').forEach(b => b.classList.toggle('on', b.dataset.p === k));
   try { gtag('event', 'make_calc_preset', { preset: k }); } catch (e) {}
 }

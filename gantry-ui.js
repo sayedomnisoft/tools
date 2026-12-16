@@ -281,7 +281,7 @@
   function footer(after) {
     if ($('gt-foot')) return;
     var f = document.createElement('footer'); f.id = 'gt-foot'; f.className = 'gt-foot noprint';
-    f.innerHTML = '<span>The Gantry · Singapore</span><nav aria-label="More from The Gantry"><a href="/index.html">All free tools</a><a href="https://www.gantry.work">Newsletter</a><a href="/about-sayed.html">About Sayed</a><a href="/privacy.html">Privacy</a></nav>';
+    f.innerHTML = '<span>The Gantry · Singapore</span><nav aria-label="More from The Gantry"><a href="/index.html">All free tools</a><a href="https://www.gantry.work/subscribe?utm_source=tools&amp;utm_medium=footer">One useful email a week, free</a><a href="/about-sayed.html">About Sayed</a><a href="/privacy.html">Privacy</a></nav>';
     after.parentNode.insertBefore(f, after.nextSibling);
     /* the small "Privacy and cookies" link from /track.js: one privacy link in the footer is enough */
     var move = function () { document.querySelectorAll('.gantry-privacy').forEach(function (l) { if (l.parentNode) l.parentNode.removeChild(l); }); };
@@ -344,7 +344,51 @@
     var card = document.querySelector('.card'); if (card) card.appendChild(d);
   }
 
-  function init() { if (EMBED) { embedMode(); return; } header(); trust(); embedBox(); autoAttach(); pending(); tidy(); }
+
+  /* ---- 6. Click-to-play video (16 Dec 2026, repair 10) ----
+     One of our own long videos under the result. Nothing is requested from YouTube until the visitor clicks:
+     the box is plain text on a styled background, then the privacy-enhanced player (youtube-nocookie.com) replaces it.
+     Fixed 16:9 box, so nothing moves on click. Not in embed view. Add a page here only once its video is public. */
+  var VIDEO_OF = {
+    "month-end-close": "rV1L_7qVKog", "month-end-close-scorecard": "rV1L_7qVKog", "december-close-checklist": "rV1L_7qVKog", "three-way-match-guide": "gvABSMIsAL4", "purchase-order-generator": "gvABSMIsAL4", "goods-received-note-generator": "gvABSMIsAL4", "reorder-point-calculator": "ULgEID9NLGQ", "data-migration-readiness-test": "oO9xoxzPfWM", "system-project-rescue-checklist": "oHW1FsHAKV0", "system-project-parts-checklist": "oHW1FsHAKV0", "make-credit-calculator": "Hb4ka20L8dE", "invoice-chaser": "6SwDvQLBAmc", "wati-free-trial-plan": "3IeY6Y-ihu0", "wati-fit-check": "UJqAuxCqrRQ", "wati-guide": "UJqAuxCqrRQ", "wati-pricing-singapore": "_nHNlhrUkGM", "whatsapp-api-cost-calculator": "9NUsrlCRACI", "jotform-job-sheet": "yupSLVgpF7s"};
+  var VIDEOS = {"rV1L_7qVKog": [104, "Month End Close Process: How to Close in Days, Not Weeks"], "gvABSMIsAL4": [145, "Three Way Matching in Accounts Payable: PO, Goods Received Note and Invoice (Animated)"], "ULgEID9NLGQ": [168, "Reorder Point Formula: With Safety Stock, Worked Example"], "oO9xoxzPfWM": [111, "ERP Data Migration Checklist: Why Master Data Comes First (16,000 Products)"], "oHW1FsHAKV0": [122, "Why ERP Projects Stall: The 3 Boring Parts Nobody Owns (Animated Explainer)"], "Hb4ka20L8dE": [129, "Make.com Free Plan Limits 2026: What 1,000 Credits Really Get You (Animated Guide)"], "6SwDvQLBAmc": [111, "Xero Overdue Invoice Reminders, Automated at 7, 14 and 30 Days: 5 Steps (Make.com)"], "3IeY6Y-ihu0": [114, "WATI Free Trial (7 Days): What You Can Test Each Day and What Needs a Paid Plan"], "UJqAuxCqrRQ": [138, "WhatsApp Business API vs WhatsApp Business App: Which Do You Need? (Animated Guide)"], "_nHNlhrUkGM": [146, "WATI Pricing 2026 Explained: Plan Fee vs WhatsApp Message Charges (Singapore)"], "9NUsrlCRACI": [97, "WhatsApp Business API Pricing 2026 in Singapore: 300 Order Updates + 1 Promotion, Priced"], "yupSLVgpF7s": [122, "Jotform Work Order Form: Make One on the Free Plan"]};
+  function videoBox() {
+    var id = VIDEO_OF[path]; if (!id || /^(review|privacy|go(\/|$))/.test(path) || FRAMED || EMBED || $('gt-video-box') || !VIDEOS[id]) return;
+    var secs = VIDEOS[id][0], title = VIDEOS[id][1], mins = Math.max(1, Math.round(secs / 60));
+    var len = Math.floor(secs / 60) + ':' + ('0' + (secs % 60)).slice(-2);
+    var d = document.createElement('section'); d.id = 'gt-video-box'; d.className = 'gt-video-box noprint'; d.setAttribute('aria-labelledby', 'gtVideoH');
+    d.innerHTML = '<h2 id="gtVideoH">Watch it done (' + mins + (mins === 1 ? ' minute' : ' minutes') + ')</h2>' +
+      '<div class="gt-v-frame"><button type="button" class="gt-v-play" aria-label="Play video: ' + esc(title) + ', ' + len + '">' +
+      '<span class="gt-v-ico">' + PLAY + '</span><span class="gt-v-t">' + esc(title) + '</span><span class="gt-v-len" aria-hidden="true">' + len + '</span></button></div>';
+    var st = document.createElement('style');
+    st.textContent = '.gt-video-box{margin:20px 0;max-width:100%}.gt-video-box h2{font-size:18px;margin:0 0 8px}' +
+      '.gt-v-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#141c5c}' +
+      '.gt-v-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}' +
+      '.gt-v-play{position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;padding:16px;cursor:pointer;color:#fff;font:inherit;text-align:left;' +
+      'display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;background:linear-gradient(135deg,#141c5c,#2a3a9c)}' +
+      '.gt-v-play:hover{filter:brightness(1.08)}.gt-v-play:focus-visible{outline:3px solid #ffd24a;outline-offset:-4px}' +
+      '.gt-v-ico svg{width:52px;height:52px;display:block}.gt-v-t{font-weight:700;font-size:16px;line-height:1.35;max-width:34em}' +
+      '.gt-v-len{font-size:13px;opacity:.85}@media(max-width:480px){.gt-v-t{font-size:14px}.gt-v-ico svg{width:40px;height:40px}.gt-v-play{padding:12px}}';
+    document.head.appendChild(st);
+    d.querySelector('.gt-v-play').addEventListener('click', function () {
+      var fr = d.querySelector('.gt-v-frame'), f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
+      f.title = title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.setAttribute('allowfullscreen', '');
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      fr.textContent = ''; fr.appendChild(f); f.focus();
+      ev('video_play', { video_id: id, video_title: title.slice(0, 80) });
+    });
+    var anchor = $('gt-embed-box');
+    if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(d, anchor.nextSibling); return; }
+    var app = $('app'), lines = $('lines');
+    if (app) { app.parentNode.insertBefore(d, app.nextSibling); return; }
+    var box = (lines && lines.closest('.box')) || $('results') || $('result');
+    var wrap = box && box.parentNode && box.parentNode.parentNode ? box.parentNode : box;
+    if (wrap && wrap.parentNode) { wrap.parentNode.insertBefore(d, wrap.nextSibling); return; }
+    var card = document.querySelector('.card'); if (card) card.appendChild(d);
+  }
+
+  function init() { if (EMBED) { embedMode(); return; } header(); trust(); embedBox(); videoBox(); autoAttach(); pending(); tidy(); }
   window.GantryLadder = { render: render, trust: trust };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
