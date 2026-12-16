@@ -183,16 +183,14 @@ const PRESETS = {
   reminders: { trig: 'poll', interval: 'day', office: true, items: 60, steps: 4, scen: 1, lines: 0, lineSteps: 0, guide: 'https://www.gantry.work/p/xero-invoice-reminders-automation' }
 };
 // Ready-made Make templates, one per preset. A preset is added here only after its Make page is opened and confirmed
-// (right template, no card needed). None confirmed yet (16 Dec 2026: Make blocks automated checks), so every preset keeps the register button.
-// Pending, to add once confirmed:
-const TPL_PENDING = {
+// (page exists and is the right template). All five confirmed on Make's own pages 16 Dec 2026. Partner link through /go/.
+const TPL = {
   gmail:     { slug: '5769-save-gmail-emails-and-attachments-to-google-sheets-and-google-drive', close: false },
   shopify:   { slug: '3716-create-quickbooks-invoice-from-new-shopify-orders', close: false },
   stripe:    { slug: '6344-create-a-quickbooks-sales-receipt-from-a-stripe-charge', close: false },
   po:        { slug: '3244-create-a-quote-with-google-docs-for-each-new-row-in-google-sheets', close: true },
   reminders: { slug: '12006-follow-up-on-overdue-xero-invoices', close: false }
 };
-const TPL = {};
 const REGISTER = 'https://www.make.com/en/register?pc=gntrywk';
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('en-SG');
@@ -255,7 +253,7 @@ function applyPreset(k) {
   if (tp) {
     $('makeBtn').textContent = 'Open this ready-made template in Make';
     $('makeBtn').href = 'https://tools.gantry.work/go/?s=tool-make-calc&u=' + encodeURIComponent('https://www.make.com/en/templates/' + tp.slug + '?pc=gntrywk');
-    $('makeTplNote').textContent = 'Partner link: The Gantry may earn a commission if you sign up through it, at no extra cost to you.' + (tp.close ? ' This is the closest Make template, a quote built from a new spreadsheet row. Change it to make a purchase order.' : '') + ' New to Make? The free plan needs no card. Build one job, let it run for a week, then decide.';
+    $('makeTplNote').textContent = 'Partner link: The Gantry may earn a commission if you sign up through it, at no extra cost to you.' + (tp.close ? ' This is the closest Make template, a quote built from a new spreadsheet row. Change it to make a purchase order.' : '') + '';
     $('makeTplNote').hidden = false;
   }
   document.querySelectorAll('#presets button').forEach(b => b.classList.toggle('on', b.dataset.p === k));
