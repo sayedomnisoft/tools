@@ -57,8 +57,15 @@ function rowHtml(r, i) {
     '<td class="c-x"><button type="button" class="fg-x" data-del="' + i + '" aria-label="Remove row ' + (i + 1) + '">&times;</button></td></tr>';
 }
 function fitCls(f) { return f === 'Fit' ? 'fit-fit' : f === 'Partial' ? 'fit-partial' : f === 'Gap' ? 'fit-gap' : ''; }
+/* text boxes grow so no line is cut off */
+function grow(ta) { ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 2) + 'px'; }
+function growAll() { var l = $('fgBody').querySelectorAll('textarea'); for (var i = 0; i < l.length; i++) grow(l[i]); }
+$('fgBody').addEventListener('input', function (e) { if (e.target.tagName === 'TEXTAREA') grow(e.target); });
+window.addEventListener('resize', growAll);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(growAll);
 function render() {
   $('fgBody').innerHTML = rows.map(rowHtml).join('');
+  growAll();
   $('fgNote').hidden = !rows.some(function (r) { return r.ex; });
   totals();
 }
