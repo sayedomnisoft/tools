@@ -99,7 +99,8 @@
     'overtime-calculator-singapore': 'payroll:hr', 'notice-period-calculator-singapore': 'payroll:hr', 'timesheet-calculator': 'payroll:hr',
     'singapore-public-holidays-2027': 'payroll:hr',
     'invoicenow-deadline': 'inow:grants', 'invoicenow-explained': 'inow:grants', 'invoicenow-software': 'inow:grants', 'invoicenow-free': 'inow:grants',
-    'invoicenow-grants': 'inow:grants', 'invoicenow-providers': 'inow:grants'
+    'invoicenow-grants': 'inow:grants', 'invoicenow-providers': 'inow:grants',
+    'erp-fit-gap-template': 'erp-select:start'
   };
   var HIGH_INTENT = /^(health-check|singapore-sme-systems-checklist|erp-readiness|erp-roi|inventory-software-cost-calculator|edge-grant-calculator|month-end-close|invoicenow-software)$/;
   function familyKit() { var v = FAMILY_KIT[path]; if (!v) return null; var p = v.split(':'); return { key: p[0], family: p[1], high: HIGH_INTENT.test(path) }; }
@@ -380,15 +381,27 @@
       fr.textContent = ''; fr.appendChild(f); f.focus();
       ev('video_play', { video_id: id, video_title: title.slice(0, 80) });
     });
+    /* 17 Dec 2026: never below the page footer. A page can name its own spot (VIDEO_AFTER); otherwise the old order applies,
+       and whatever was chosen is moved above the byline or footer if it landed after them. */
+    var own = VIDEO_AFTER[path] && document.querySelector(VIDEO_AFTER[path]);
     var anchor = $('gt-embed-box');
-    if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(d, anchor.nextSibling); return; }
     var app = $('app'), lines = $('lines');
-    if (app) { app.parentNode.insertBefore(d, app.nextSibling); return; }
     var box = (lines && lines.closest('.box')) || $('results') || $('result');
     var wrap = box && box.parentNode && box.parentNode.parentNode ? box.parentNode : box;
-    if (wrap && wrap.parentNode) { wrap.parentNode.insertBefore(d, wrap.nextSibling); return; }
-    var card = document.querySelector('.card'); if (card) card.appendChild(d);
+    if (own && own.parentNode) own.parentNode.insertBefore(d, own.nextSibling);
+    else if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(d, anchor.nextSibling);
+    else if (app) app.parentNode.insertBefore(d, app.nextSibling);
+    else if (wrap && wrap.parentNode) wrap.parentNode.insertBefore(d, wrap.nextSibling);
+    else { var card = document.querySelector('.card'); if (card) card.appendChild(d); }
+    var stop = null;
+    Array.prototype.forEach.call(document.querySelectorAll('.card .byline, .card .footer, .card #baseFooter'), function (x) {
+      if (x.closest('.gate, #gate, .hidden')) return;
+      if (!stop || (stop.compareDocumentPosition(x) & 2)) stop = x;   /* earliest in the page */
+    });
+    if (!stop) stop = $('gt-foot');
+    if (stop && stop.parentNode && (stop.compareDocumentPosition(d) & 4)) stop.parentNode.insertBefore(d, stop);
   }
+  var VIDEO_AFTER = { 'year-end-stock-take-checklist': '.kt-steps' };
 
   function init() { if (EMBED) { embedMode(); return; } header(); trust(); embedBox(); videoBox(); autoAttach(); pending(); tidy(); }
   window.GantryLadder = { render: render, trust: trust };
