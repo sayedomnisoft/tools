@@ -2,7 +2,7 @@
    Prices are WATI's published Singapore prices as read on 10 Nov 2026 (wati.io/pricing). Update P when they change. */
 (function () {
   'use strict';
-  var P = { growthY: 119, growthM: 159, proY: 329, proM: 429, extraUser: 35, growthUsers: 3, proUsers: 5, extraNumber: 39, mktg: 0.0937, util: 0.0205, days: 22 };
+  var P = { growthY: 119, growthM: 159, proY: 329, proM: 429, extraUser: 35, growthUsers: 3, proUsers: 5, extraNumber: 39, mktg: 0.1124, util: 0.0246, days: 22 };
   var page = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '');
   var $ = function (id) { return document.getElementById(id); };
   var ev = function (n, p) { try { p = p || {}; p.page = page; p.tool_name = page; p.tool_category = 'guide'; gtag('event', n, p); } catch (e) {} };
@@ -93,15 +93,16 @@
     var calc = function (fromUser) {
       var people = Math.max(1, Math.round(num('prPeople')) || 1), monthly = $('prBill').value === 'm';
       var needPro = false; Array.prototype.forEach.call(document.querySelectorAll('.prNeed'), function (c) { if (c.checked) needPro = true; });
-      var nums = Math.round(num('prNums')), mk = num('prMk'), ut = num('prUt');
-      var pl = planFor(people, monthly, needPro), meta = mk * P.mktg + ut * P.util, total = pl.month + nums * P.extraNumber + meta;
+      var nums = Math.round(num('prNums')), mk = num('prMk'), ut = num('prUt'), rp = $('prRp') ? num('prRp') : 0, paid = Math.max(0, rp - 1000 * (1 + nums));
+      var pl = planFor(people, monthly, needPro), meta = mk * P.mktg + (ut + paid) * P.util, total = pl.month + nums * P.extraNumber + meta;
       $('tPlan').textContent = pl.name; $('tMonth').textContent = money(total); $('tYear').textContent = money(total * 12);
       $('tDay').textContent = 'S$' + (total / people / P.days).toFixed(2);
       var why = pl.name === 'Growth' ? 'Growth covers up to ' + P.growthUsers + ' users.' : (people > P.growthUsers ? 'Growth stops at ' + P.growthUsers + ' users and cannot add more, so ' + people + ' people need Pro.' : 'You ticked something that is only in Pro.');
       var lines = [pl.name + ' plan, ' + (monthly ? 'billed monthly' : 'billed yearly') + ': ' + money(pl.base) + ' a month'];
       if (pl.extra) lines.push(pl.extra + ' extra users × ' + money(P.extraUser) + ': ' + money(pl.extra * P.extraUser) + (monthly ? ' (extra-user price as shown on the yearly view; check the monthly view on WATI)' : ''));
       if (nums) lines.push(nums + ' extra WhatsApp number' + (nums > 1 ? 's' : '') + ' × ' + money(P.extraNumber) + ': ' + money(nums * P.extraNumber));
-      if (meta) lines.push('Message charges (estimate at Meta\'s Singapore rates): S$' + meta.toFixed(2));
+      if (meta) lines.push('Message charges (estimate from WATI\'s own rate card): S$' + meta.toFixed(2));
+      if (rp) lines.push(paid ? paid.toLocaleString('en-SG') + ' of your replies are charged after the free ones' : 'All your replies are inside the free 1,000 a month');
       var save = !monthly ? '' : ' Paying yearly instead would be ' + money((planFor(people, false, needPro).month - pl.month) * -12) + ' less over 12 months.';
       $('prWhy').innerHTML = '<b>' + why + '</b> ' + lines.join(' · ') + '.' + save;
       if (fromUser) ev('wati_price_calc', { people: people, plan: pl.name, billing: monthly ? 'monthly' : 'yearly', month: Math.round(total) });
