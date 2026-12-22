@@ -63,6 +63,45 @@
     after.parentNode.insertBefore(d, after.nextSibling);
   }
 
+  /* ---- 2b. "Connect with Sayed" card and Health Check link (22 Dec 2026) ----
+     The second option after the booking step under a result, and on the review pages before booking.
+     LinkedIn clicks are counted in /track.js (linkedin_click). */
+  var liStyled = false;
+  function liStyle() {
+    if (liStyled) return; liStyled = true;
+    var st = document.createElement('style');
+    st.textContent = '.gt-li{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px;border:1px solid #dfe2ea;border-radius:12px;background:#fff;color:#141b3d;text-align:left;box-sizing:border-box}' +
+      '.gt-li img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;margin:0}' +
+      '.gt-li p{flex:1 1 150px;margin:0;padding:0;max-width:none;font:400 14.5px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:#141b3d}' +
+      '.gt-li a.gt-li-btn,.gt-li a.gt-li-btn:visited{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;box-sizing:border-box;border:1.5px solid #0a66c2;border-radius:10px;background:#fff;color:#0a66c2;font:700 15px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none}' +
+      '.gt-li a.gt-li-btn:hover{background:#eef5fc;color:#084e96}.gt-li a.gt-li-btn svg{width:18px;height:18px;flex:none;fill:currentColor}' +
+      '@media(min-width:560px){.gt-li a.gt-li-btn{flex:0 0 auto}}' +
+      '.gt-li-after{margin:14px 0 4px}.gt-li-after ~ .gt-li-after{display:none}' +
+      '.gt-li-wrap{margin-top:24px;margin-bottom:32px}.gt-li-wrap .gt-li{max-width:760px;margin:0 auto}' +
+      'a.gt-hc,a.gt-hc:visited{display:block;margin:12px 0 0;padding:6px 0;font-size:14.5px;line-height:1.45;font-weight:600;color:#1f3fbf;text-decoration:underline;text-underline-offset:3px}' +
+      'body:has(#bookedPanel:not([hidden])) .gt-li-wrap{display:none}@media print{.gt-li,a.gt-hc{display:none!important}}';
+    document.head.appendChild(st);
+  }
+  var IN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
+  function liCard(what) {
+    liStyle();
+    return '<div class="gt-li noprint"><img src="/sayed-160.jpg" alt="Sayed Rashid" width="52" height="52" loading="lazy">' +
+      '<p>I\'m Sayed. I set up these systems for Singapore businesses. Connect on LinkedIn and send me your ' + what + ' if you want a second pair of eyes.</p>' +
+      '<a class="gt-li-btn" href="https://www.linkedin.com/in/sayedomni/" target="_blank" rel="noopener">' + IN + 'Connect on LinkedIn</a></div>';
+  }
+  function hcLink() {
+    if (path === 'health-check') return '';
+    return '<a class="gt-hc" data-k="health" href="/health-check/?utm_source=tools&amp;utm_medium=' + encodeURIComponent(path) + '&amp;utm_campaign=tool_ladder">Which process is leaking the most? Take the 60-second Health Check</a>';
+  }
+  /* the review pages: one card near the booking step, visible before anything is booked */
+  var REVIEW_SPOT = { 'review': ['section[aria-labelledby="callH"]', 1], 'review-call': ['section.book-wrap', 1], 'review-video': ['section.zone-sec', 1], 'review-tools': ['section.tools-sec', 0] };
+  function reviewCard() {
+    var spot = REVIEW_SPOT[path]; if (!spot || FRAMED || document.querySelector('.gt-li-wrap')) return;
+    var at = document.querySelector(spot[0]); if (!at) return;
+    var d = document.createElement('div'); d.className = 'wrap gt-li-wrap'; d.innerHTML = liCard('question');
+    at.parentNode.insertBefore(d, spot[1] ? at.nextSibling : at);
+  }
+
   /* ---- 3. Ladder ---- */
   var FIX = {
     'cost-of-manual-work': function () { return 'The first fix most 10 to 30 person firms make is one shared record for orders, so the same line is never typed twice.'; },
@@ -149,8 +188,9 @@
     host.innerHTML = '<p class="ladder-fix">' + esc(fix) + '</p>' +
       '<div class="ladder-steps">' +
       '<a class="ls ls-call" data-k="call" href="' + curl + '">Book the free 20 minutes ' + ARROW + '</a>' +
+      liCard('result') +
       '<div class="ls-alt"><button type="button" class="ls ls-email" data-k="email">' + MAIL + '<span>Email me this result + the 1-page fix plan</span></button>' +
-      '<a class="ls" data-k="video" href="' + vurl + '">' + PLAY + '<span>Get a 2-minute video on this number</span></a></div></div>' +
+      '<a class="ls" data-k="video" href="' + vurl + '">' + PLAY + '<span>Get a 2-minute video on this number</span></a></div></div>' + hcLink() +
       '<div class="ladder-form" hidden><iframe data-tally-src="' + tallySrc(result) + '" loading="lazy" title="Email me this result" style="width:100%;border:0;min-height:300px;background:#fff;border-radius:12px"></iframe>' +
       '<p class="ladder-thanks" hidden><b>Sent.</b> Your result and the one-page fix plan are on their way. If you would rather talk it through, the booking button above still works.</p></div>' +
       '<p class="ladder-note">All free. Nothing you typed is sent; the email form carries only your address, your company and the headline result.</p>';
@@ -159,7 +199,7 @@
       var open = form.hidden; form.hidden = !open;
       if (open) { loadTally(frame); ev('result_email_open', { result_band: result.slice(0, 60) }); setTimeout(function () { try { form.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }, 150); }
     });
-    host.querySelectorAll('a.ls').forEach(function (a) { a.addEventListener('click', function () { ev('ladder_click', { step: a.getAttribute('data-k'), result_band: result.slice(0, 60) }); }); });
+    host.querySelectorAll('a.ls, a.gt-hc').forEach(function (a) { a.addEventListener('click', function () { ev('ladder_click', { step: a.getAttribute('data-k'), result_band: result.slice(0, 60) }); }); });
     track(host.querySelector('.ls-call'), 'tool_ladder');
     if (first) ev('ladder_shown', { result_band: result.slice(0, 60) });
     host._gantryResult = result;
@@ -174,8 +214,8 @@
     var toOwn = own ? '<a class="ls" data-k="kit" href="#' + (own.id || (own.id = 'gt-own-kit')) + '">' + MAIL + '<span>Get the free kit for this</span></a>' : '';
     var slot = fk && !own ? '<div class="kc-slot"></div>' : '';
     host.innerHTML = '<p class="ladder-fix">' + esc(o.fix) + '</p>' +
-      (high ? '<div class="ladder-steps">' + call + '<div class="ls-alt">' + (toOwn || video) + (toOwn ? video : '') + '</div></div>' + (slot ? '<p class="ladder-or">Or start with the free kit</p>' + slot : '')
-            : slot + '<div class="ladder-steps ladder-after-kit"><div class="ls-alt">' + call + video + '</div>' + toOwn + '</div>') +
+      (high ? '<div class="ladder-steps">' + call + liCard('result') + '<div class="ls-alt">' + (toOwn || video) + (toOwn ? video : '') + '</div></div>' + hcLink() + (slot ? '<p class="ladder-or">Or start with the free kit</p>' + slot : '')
+            : slot + '<div class="ladder-steps ladder-after-kit"><div class="ls-alt">' + call + video + '</div>' + liCard('result') + toOwn + '</div>' + hcLink()) +
       '<p class="ladder-note">All free. Nothing you typed is sent. The kit form carries only your name, work email, company and the headline result.</p>';
     if (slot) {
       var s = host.querySelector('.kc-slot'), box = keep || kitBox(fk);
@@ -184,7 +224,7 @@
       ensureKits();
       offerShown(fk, 'ladder');
     }
-    host.querySelectorAll('a.ls').forEach(function (a) {
+    host.querySelectorAll('a.ls, a.gt-hc').forEach(function (a) {
       a.addEventListener('click', function (e) {
         var k = a.getAttribute('data-k');
         ev('ladder_click', { step: k, result_band: String(result).slice(0, 60) });
@@ -256,7 +296,12 @@
     if (fk && !pageKit() && !$('ladder') && !$('result') && !$('results')) { after.appendChild(kitBox(fk)); ensureKits(); offerShown(fk, 'page'); }
     /* the printable PDFs on the open guide pages go behind the same short form (kitclaim.js) */
     if (document.querySelector('a[href*="kits/"][href$=".pdf"]')) ensureKits();
-    after.appendChild(bookCard());
+    var book = bookCard(); after.appendChild(book);
+    /* 22 Dec 2026: a tool without a result ladder (reports, document makers, guides) gets the Connect card right after the booking card */
+    if (!$('ladder') && !$('result') && !$('results')) {
+      var li = document.createElement('div'); li.className = 'gt-li-after noprint'; li.innerHTML = liCard('result') + hcLink(); after.appendChild(li);
+      var who = book.querySelector('.gt-b-who'); if (who) who.parentNode.removeChild(who);   /* one photo of Sayed is enough */
+    }
     var move = function (sel) { kids(card, sel).forEach(function (el) { after.appendChild(el); }); };
     /* on a tool page the short answer and the long guide come after the tool; on a guide page the text is the page and stays put */
     var tool = Array.prototype.filter.call(card.querySelectorAll('#app, #form, #quiz, #intro, #inputBox, #ckf, .pc, .dm, input:not([type=hidden]), select, textarea'),
@@ -403,7 +448,7 @@
   }
   var VIDEO_AFTER = { 'year-end-stock-take-checklist': '.kt-steps' };
 
-  function init() { if (EMBED) { embedMode(); return; } header(); trust(); embedBox(); videoBox(); autoAttach(); pending(); tidy(); }
+  function init() { if (EMBED) { embedMode(); return; } header(); trust(); reviewCard(); embedBox(); videoBox(); autoAttach(); pending(); tidy(); }
   window.GantryLadder = { render: render, trust: trust };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

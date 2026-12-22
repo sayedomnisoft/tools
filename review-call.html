@@ -662,12 +662,9 @@ var BOOK_WINDOW_DAYS = 3;
   if (!document.hidden) start();
 })();
 
-/* GA4: which button people use, plus LinkedIn clicks (existing events, now with page). */
+/* GA4: which button people use. LinkedIn clicks are counted in /track.js. */
 document.querySelectorAll('[data-cta]').forEach(function (a) {
   a.addEventListener('click', function () { try { var p = { cta: a.dataset.cta, source: window.gSrc, page: 'call' }; if (a.dataset.tool) p.tool = a.dataset.tool; gtag('event', 'review_cta_click', p); } catch (e) {} });
-});
-document.querySelectorAll('a[href*="linkedin.com"]').forEach(function (a) {
-  a.addEventListener('click', function () { try { gtag('event', 'linkedin_click', { page: 'review', source: window.gSrc }); } catch (e) {} });
 });
 
 /* Industries block: draws itself the first time it is on screen. Pure CSS animation; this only arms it, counts 0 to 8 and links the list to the ring.

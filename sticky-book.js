@@ -112,7 +112,7 @@
 
   /* the one-time privacy notice (fixed, bottom 12px, from /track.js): the bar rides above it while it is open */
   function lift() {
-    var n = document.getElementById('gantry-notice'), off = 0, h = n ? n.getBoundingClientRect().height : 0;   /* fixed, so offsetParent is always null */
+    var n = document.getElementById('gantry-notice'), off = 0, h = n && getComputedStyle(n).position === 'fixed' ? n.getBoundingClientRect().height : 0;   /* only a floating notice needs room */
     if (h > 0) off = h + 12 + 2;
     bar.style.bottom = off ? off + 'px' : '';
   }

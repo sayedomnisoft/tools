@@ -250,18 +250,29 @@
     if (gm) { var inner = decodeURIComponent(gm[1]), tagged = tagPartner(inner); if (tagged !== inner) a.setAttribute('href', h.replace(gm[1], encodeURIComponent(tagged))); return; }
     // 4 Dec 2026: free templates and open data downloads.
     if (/\.(xlsx|csv|json|docx|pdf)(\?|#|$)/i.test(h) && !/^https?:\/\/(?!tools\.gantry\.work)/.test(h)) { ev('template_download', { link_target: h.split('?')[0].slice(0, 90) }); return; }
-    if (/cal\.com\/sayed\.r|review\.html|automation-help/.test(h)) ev('lead_click', { link_target: h.split('?')[0].slice(0, 90) });
+    if (/cal\.com\/sayed\.r|review(-call)?\.html|automation-help/.test(h)) ev('lead_click', { link_target: h.split('?')[0].slice(0, 90) });
     else if (/affiliates\.wati|pc=gntrywk|make\.com|jotform\.com/.test(h)) { a.setAttribute('href', tagPartner(h)); ev('affiliate_click', { link_target: h.split('?')[0].slice(0, 90) }); }
     else if (/gantry\.work\/p\//.test(h)) ev('guide_click', { link_target: h.split('?')[0].slice(0, 90) });
   }, true);
 
+  // 22 Dec 2026: every LinkedIn link click, on every page. gtag is mirrored to Clarity below, so this is also the
+  // Clarity 'linkedin_click' event. Links that already send it from their own onclick are not counted twice.
+  function onLinkedIn(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="linkedin.com"]') : null;
+    if (!a || /linkedin_click/.test(a.getAttribute('onclick') || '')) return;
+    try { window.gtag('event', 'linkedin_click', { page: location.pathname }); } catch (x) {}
+  }
+  document.addEventListener('click', onLinkedIn, true);
+  document.addEventListener('auxclick', onLinkedIn, true);
+
   // One-time notice + permanent small privacy link.
   function ui() {
-    var css = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:#141c5c;color:#fff;border:1px solid rgba(242,207,110,.5);border-radius:12px;padding:12px 14px;font:14px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)';
+    var css = 'position:relative;box-sizing:border-box;width:calc(100% - 16px);max-width:760px;margin:8px auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;background:#141c5c;color:#fff;border:1px solid rgba(242,207,110,.5);border-radius:10px;padding:8px 12px;font:13px/1.4 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;text-align:left';
     if (!store.get('gantry_notice')) {
       var d = document.createElement('div'); d.id = 'gantry-notice'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Privacy notice'); d.style.cssText = css;
-      d.innerHTML = 'These free tools use Google Analytics cookies to count which tools are used and to show relevant Gantry ads elsewhere. Nothing you type is sent. <a href="/privacy.html" style="color:#f2cf6e">Privacy</a>' +
-        '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-k="ok" style="background:#f2cf6e;color:#14142a;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer">OK</button>' +
+      d.innerHTML = '<span style="flex:1 1 260px">Google Analytics cookies count which tools are used and show relevant Gantry ads elsewhere. Nothing you type is sent. <a href="/privacy.html" style="color:#f2cf6e">Privacy</a></span>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-k="ok" style="background:#f2cf6e;color:#14142a;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer">OK</button>' +
         '<button type="button" data-k="no" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:7px 14px;cursor:pointer">Opt out</button></div>';
       d.addEventListener('click', function (e) {
         var k = e.target && e.target.getAttribute && e.target.getAttribute('data-k'); if (!k) return;
@@ -269,7 +280,10 @@
         if (k === 'no') { store.set('gantry_optout', '1'); gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' }); try { if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); } catch (x) {} }
         d.parentNode.removeChild(d);
       });
-      document.body.appendChild(d);
+      /* 22 Dec 2026: at the top, in the page flow (it used to float over "Build the report"). A side-by-side body keeps it floating. */
+      var bs = getComputedStyle(document.body);
+      if (/flex/.test(bs.display) && /^row/.test(bs.flexDirection)) { d.style.position = 'fixed'; d.style.left = '8px'; d.style.right = '8px'; d.style.bottom = '8px'; d.style.width = 'auto'; d.style.zIndex = '9999'; document.body.appendChild(d); }
+      else { if (/grid/.test(bs.display)) d.style.gridColumn = '1 / -1'; document.body.insertBefore(d, document.body.firstChild); }
     }
     // Privacy link: inside the page's last card when there is one. Appended straight to <body> it became a
     // side column on pages whose body is a flex row, squeezing the tool on phones (fixed 2026-10-20).
@@ -319,6 +333,7 @@
     (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', String(cfg.clarityId));
     var cl = function () { try { window.clarity.apply(null, arguments); } catch (e) {} };
     cl('set', 'tool_name', path); cl('set', 'tool_category', cat); cl('set', 'traffic_source', curSrc());
+    if (/^review(-call)?$/.test(path)) cl('event', 'review_page');
     var MASK = 'input,textarea,select,[contenteditable],#result,#results,.result,.results,[data-result],#ladder,#prep,#money';
     var maskAll = function () { try { var m = document.querySelectorAll(MASK); for (var i = 0; i < m.length; i++) m[i].setAttribute('data-clarity-mask', 'true'); } catch (e) {} };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', maskAll); else maskAll();
