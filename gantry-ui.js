@@ -100,7 +100,7 @@
     'singapore-public-holidays-2027': 'payroll:hr',
     'invoicenow-deadline': 'inow:grants', 'invoicenow-explained': 'inow:grants', 'invoicenow-software': 'inow:grants', 'invoicenow-free': 'inow:grants',
     'invoicenow-grants': 'inow:grants', 'invoicenow-providers': 'inow:grants',
-    'erp-fit-gap-template': 'erp-select:start'
+    'erp-fit-gap-template': 'erp-select:start', 'n8n-vs-make-vs-zapier-cost-calculator': 'make:automation'
   };
   var HIGH_INTENT = /^(health-check|singapore-sme-systems-checklist|erp-readiness|erp-roi|inventory-software-cost-calculator|edge-grant-calculator|month-end-close|invoicenow-software)$/;
   function familyKit() { var v = FAMILY_KIT[path]; if (!v) return null; var p = v.split(':'); return { key: p[0], family: p[1], high: HIGH_INTENT.test(path) }; }
