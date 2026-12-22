@@ -187,13 +187,17 @@ A: It depends on the trade. Compare your own margin month by month and against y
 ## Free GST Calculator Singapore: Add or Remove 9% GST, Service Charge
 URL: https://tools.gantry.work/gst-calculator.html
 Summary: Free GST calculator: add GST to a price or remove it from a GST-inclusive amount, at Singapore's 9% or any rate. Several amounts at once. No signup.
-Answer: To add Singapore GST, multiply the price before GST by 1.09: S$1,000 becomes S$1,090, including S$90 of GST. To remove GST from a GST-inclusive amount, divide it by 1.09, or take 9/109 of it: S$1,000 including GST contains S$82.57 of GST. The standard rate has been 9% since 1 January 2024 ( IRAS ). Checked 7 December 2026. Figures in S$; change the currency box for any other.
+Answer: To add Singapore GST, multiply the price before GST by 1.09: S$1,000 becomes S$1,090, including S$90 of GST. To remove GST from a GST-inclusive amount, divide it by 1.09, or take 9/109 of it: S$1,000 including GST contains S$82.57 of GST. The standard rate has been 9% since 1 January 2024 ( IRAS ). Checked 22 December 2026. Figures in S$; change the currency box for any other.
 Q: Is GST charged on the service charge?
 A: Yes. In Singapore the service charge is part of the price, so GST is worked out on the bill including it: S$100 plus S$10 service charge plus S$9.90 GST is S$119.90.
 Q: How do I calculate 9% GST?
 A: Multiply the price before GST by 0.09 for the GST, or by 1.09 for the price including GST. S$500 becomes S$545 including S$45 of GST.
 Q: How do I remove GST from a total?
 A: Multiply the GST-inclusive total by 9/109 to get the GST included, or divide it by 1.09 to get the price before GST.
+Q: Can I show a price as S$100 + GST?
+A: No, not if you are GST-registered and showing it to the public: the price shown or quoted must include GST, for example S$109. Hotels and food and beverage outlets that impose a service charge have an exception, if they display a prominent statement such as "Prices are subject to GST and service charge".
+Q: How is GST rounded on an invoice?
+A: IRAS lets you round the total GST to the nearest cent. You may work it out item by item or on the subtotal, which can differ by a cent, as long as you apply the same method every time.
 Q: Can I use another rate?
 A: Yes. Change the GST rate box to any rate, for example for another country's VAT or GST.
 
@@ -545,7 +549,7 @@ A: It is not one of the 12 required items, because it is not deducted from the e
 Q: How long must payslip records be kept?
 A: For current employees, the latest two years. For former employees, the last two years of employment, kept for one year after they leave.
 Q: Is there a payslip template for Excel?
-A: Download for Excel saves a CSV that opens in Excel or Google Sheets with every MOM item on its own row, so you can keep one file per employee per month.
+A: Yes. The free Excel file on this page holds 12 months of payslips for one employee, with the 12 MOM items, overtime and a leave balance, and prints on one A4 page. Download for Excel in the maker saves a single payslip as a CSV.
 Q: How is salary calculated for an incomplete month?
 A: MOM formula: monthly gross rate of pay divided by the number of working days in that month, times the days actually worked. On S$3,000 gross with 22 working days in the month and 10 days worked, the salary is S$1,363.64.
 
@@ -875,7 +879,7 @@ A: On 10 November 2026 WATI's pricing page showed Growth at S$119 a month billed
 Q: Does WATI charge a setup fee?
 A: WATI's pricing page lists zero setup fees and a 7-day free trial.
 Q: Does WATI charge per message?
-A: Template messages carry additional charges on every plan, and the rate depends on whether the message is marketing, utility or authentication. Check WATI's rate card for the current rates in your country.
+A: Template messages carry additional charges on every plan, and the rate depends on whether the message is marketing, utility or authentication. On WATI's Singapore rate card dated 1 October 2026, a marketing message is US$0.0878 and a utility message is US$0.0192. Normal replies are free for the first 1,000 a month on each number, then US$0.0192 each.
 Q: Can I add a fourth user on the WATI Growth plan?
 A: No. Growth includes 3 users and has no option to add more. A fourth user needs the Pro plan, which includes 5 users and allows extra users at S$35 each a month.
 Q: Is yearly billing cheaper than monthly?
@@ -884,14 +888,15 @@ A: Yes. On Growth the difference is S$40 a month, or S$480 over 12 months. On Pr
 ## WhatsApp Business API Cost Calculator 2026
 URL: https://tools.gantry.work/whatsapp-api-cost-calculator.html
 Summary: Free WhatsApp Business API cost calculator. Enter your chats, order updates and broadcasts to see Meta's monthly charges in Singapore, the October 2026 change and provider plans.
+Answer: Meta charges S$0.0937 for each delivered marketing message and S$0.0205 for each utility or authentication message. Your replies are free for the first 1,000 a month on each business number, then S$0.0205 each. A provider plan such as WATI is extra. Message Each 1,000 of them Marketing offers and promotions S$0.0937 S$93.70 Utility order and delivery updates, reminders S$0.0205 S$20.50 Authentication one-time login codes S$0.0205 S$20.50 Service your replies in the 24-hour window S$0.0205 First 1,000 a month free, then S$20.50 From Meta's SGD rate card effective 1 October 2026, checked 22 December 2026. These are list rates: utility gets cheaper above 150,000 messages a month and authentication above 100,000. Meta's published 1 January 2027 rate card keeps all four Singapore rates the same. Provider fees are not included.
 Q: How much does a WhatsApp Business API message cost in Singapore?
 A: About S$0.0937 (US$0.0732) for a marketing message and S$0.0205 (US$0.016) for a utility or authentication message, per delivered message, for customers with Singapore numbers in 2026.
 Q: Are replies to customers charged on the WhatsApp Business API?
-A: Yes, above a free allowance. Meta's pricing documentation (checked 2 December 2026) says that from 1 October 2026 the first 1,000 service messages each month on each business phone number are free, and service replies from the 1,001st are charged at the utility rate (about S$0.0205 each in Singapore). The calculator takes the free 1,000 off for you.
+A: Yes, above a free allowance. Meta's pricing documentation (checked 22 December 2026) says that from 1 October 2026 the first 1,000 service messages each month on each business phone number are free, and service replies from the 1,001st are charged at the utility rate (about S$0.0205 each in Singapore). The calculator takes the free 1,000 off for you.
 Q: Do I pay both Meta and a provider like WATI?
 A: Yes. The provider charges a monthly plan for the shared inbox, broadcasts and automation, and Meta's message charges are passed on per message, sometimes with the provider's own markup.
 Q: Which WhatsApp messages are free?
-A: Conversations started from a click-to-WhatsApp ad or a Facebook Page button are free for 72 hours, and the free WhatsApp Business app has no message charges at all.
+A: If a customer messages you from an ad that clicks to WhatsApp, using the Android or iOS app, and you reply within 24 hours, Meta opens a free entry point window of up to 7 days in which it does not charge for marketing, utility, authentication or service messages. The free WhatsApp Business app has no message charges at all.
 
 ## Year-End Stock Take Checklist and Count Sheet
 URL: https://tools.gantry.work/year-end-stock-take-checklist.html
@@ -914,7 +919,7 @@ A: The count sheet on this page prints as a template: item, location, a blank co
 ## Free Business Templates for Singapore SMEs (Excel, Word)
 URL: https://tools.gantry.work/templates.html
 Summary: Free Excel and Word templates for Singapore small businesses: 13-week cash flow forecast, stock take count sheet, 2027 leave tracker, purchase order, goods received note. No signup.
-Answer: Free spreadsheet and Word templates for Singapore small businesses: a 13-week cash flow forecast, a stock take count sheet with variance, a 2027 leave tracker, purchase orders, goods received notes, approvals and onboarding. No signup, no macros. They open in Excel, Google Sheets, Numbers and LibreOffice.
+Answer: Free spreadsheet and Word templates for Singapore small businesses: a 13-week cash flow forecast, a stock take count sheet with variance, a 2027 leave tracker, a progress claim with retention, a payslip with leave balance, purchase orders, goods received notes, approvals and onboarding. No signup, no macros. They open in Excel, Google Sheets, Numbers and LibreOffice.
 
 ## Singapore 2027 SME Deadlines and Public Holidays (Open Data)
 URL: https://tools.gantry.work/data/
@@ -962,6 +967,21 @@ Q: How long should an ERP take to pay back?
 A: For a small company, aim for 12 to 24 months on a cautious estimate of savings. If the honest estimate does not cover the yearly running cost, wait or fix one problem first.
 Q: Does the EDGE grant change the answer?
 A: Often. For an SME it can cover up to 50% of the qualifying cost of an integrated ERP, to a maximum of S$30,000, with the activity cost capped at S$60,000. Apply before you sign or pay anything.
+
+## ERP Fit-Gap Analysis Template: Free Editable Table and CSV
+URL: https://tools.gantry.work/erp-fit-gap-template.html
+Summary: Free ERP fit-gap analysis template: rate each need fit, partial or gap, with days, owner and decision. Live totals, copy to Sheets, CSV, print.
+Answer: A trading company writes 20 requirements. In the demos, 12 fit as they come, 5 are partial and 3 are gaps. The fit percentage is 12 ÷ 20 = 60% . The 5 partial rows need 10 days of setup and small changes between them, and the 3 gaps need 14 days or a change in how the work is done, so the gap days are 10 + 14 = 24 . Rating Rows Days to close Fit 12 0 Partial 5 10 Gap 3 14 All rows 20 24 Two of the three gaps are must-haves, such as a delivery order layout a customer insists on. Those two are decided before anything is signed, and the 60% on its own would have hidden them. Example figures, made up to show the sums. The table above does the same sums for your rows.
+Q: What is a fit-gap analysis in ERP?
+A: It is a list of what your business needs from a new system, with each need marked fit (works as it comes), partial (works with setup or a small change) or gap (needs custom work, a change in how you work, or dropping the need). It turns a demo into a costed list before you sign.
+Q: How do I work out the fit percentage?
+A: Count the rows rated fit and divide by the rows you have rated. Twelve fit rows out of 20 rated is 60%. Then look at the must-have rows on their own, because a high percentage can hide one gap that stops the business working.
+Q: Who should fill in a fit-gap analysis?
+A: The people who do the work write the requirements, one department at a time. The person who knows the system, such as the vendor or implementer, rates fit, partial or gap in a demo on your own data. Whoever pays decides each partial and gap row.
+Q: When should I do a fit-gap analysis?
+A: Before you sign. Write the must-haves before the first demo, rate them during the demos, and decide every partial and gap row before the contract is fixed. Do it again after setup, because some rows that looked like a fit turn out to be partial.
+Q: Is my data stored or uploaded?
+A: No. The table is kept in this browser (local storage) so it is still here when you come back on the same device. Nothing is sent anywhere. Use Copy to Sheets or Download CSV to keep a copy of your own.
 
 ## ERP Implementation Timeline for an SME: Week by Week
 URL: https://tools.gantry.work/erp-implementation-timeline-sme.html
@@ -1055,10 +1075,10 @@ A: Up to 50% for most activities and up to 70% for internationalisation and sust
 Q: Can I quote or reuse these numbers?
 A: Yes. Credit The Gantry with a link to this page for the survival data and the chart, and cite the official page linked in each row for the official figures.
 
-## Sole Proprietorship vs Company Survival in Singapore: 2026 Statistics
+## Singapore Sole Prop vs Company Survival Statistics 2026
 URL: https://tools.gantry.work/sole-proprietorship-vs-company-survival-singapore.html
 Summary: 32% of sole proprietorships registered in Singapore in 2021 are still live, against 59% of private companies. By year and sector, 2016 to 2025.
-Answer: Of 16,476 sole proprietorships registered in Singapore in 2021, 32.0% were still live on 30 November 2026, against 58.6% of 44,239 private companies limited by shares. Partnerships: 24.2%. LLPs: 44.0%. A registration that has ended is not the same as a business that failed. Counted from the ACRA register on data.gov.sg. Last updated 16 December 2026.
+Answer: Of 16,476 sole proprietorships registered in Singapore in 2021, 32.0% were still live on 30 November 2026, against 58.6% of 44,239 private companies limited by shares. Partnerships were lowest at 24.2%. Limited liability partnerships (LLPs) were at 44.0%. A registration that has ended is not the same as a business that failed. Last updated 16 December 2026. Register data to 30 November 2026.
 Q: How many sole proprietorships in Singapore last five years?
 A: Of 16,476 sole proprietorships registered in 2021, 5,275 (32.0%) were still live on 30 November 2026, when they were about five years old. For partnerships it was 24.2%, for limited liability partnerships 44.0% and for private companies 58.6%.
 Q: Does this mean most sole proprietorships fail?
@@ -1067,3 +1087,30 @@ Q: Is there an official survival rate for Singapore businesses?
 A: We did not find one. SingStat publishes how many businesses of each type are formed and how many cease each year, but its tables do not follow the businesses registered in one year to see how many are left.
 Q: Can I quote or reuse these numbers?
 A: Yes. Please credit The Gantry with a link to this page, and keep the date with the number.
+
+## 3 Free Make.com Templates for Small Business (With Setup)
+URL: https://tools.gantry.work/make-templates/
+Summary: Free Make.com templates: enquiry to Google Sheets and reply, supplier invoices saved and logged, overdue invoice reminders. Setup steps and fixes included.
+Q: Are these templates really free?
+A: Yes. Each one is a small file that you download and open in Make. There is no form to fill in and no payment.
+Q: Does the free Make plan cover all three?
+A: The credits do. With 60 enquiries, 40 supplier invoices and 20 reminders a month, it comes to about 422 of the 1,000 free credits. The free plan keeps only 2 scenarios switched on, so run the third one by hand with Run once, or move to a paid plan when you want all three on.
+Q: Have these templates been run in a live account?
+A: Not by us. We checked the files against the format that Make uses, tested the sheet formulas, and walked an example record through each step. Send your first tests to your own email address and check the result before you use real customers.
+Q: Can I use Outlook or Excel instead?
+A: Yes, but you swap the circles. Make has Microsoft 365 Email and Microsoft 365 Excel apps. Keep the same order and map the same fields.
+Q: Is it safe to put customer details through Make?
+A: Customer names and emails will pass through Make and your Google account, so treat them like any other system that holds personal data. Give access only to people who need it, and delete what you no longer use.
+
+## n8n vs Make vs Zapier Pricing: Monthly Cost Calculator
+URL: https://tools.gantry.work/n8n-vs-make-vs-zapier-cost-calculator.html
+Summary: Compare Zapier, Make.com and n8n Cloud pricing for your own runs and steps, plus a self-hosted n8n estimate. Prices checked 22 Dec 2026.
+Answer: Job, one workflow Zapier Make n8n Cloud n8n own server WhatsApp order to a sheet Read the message, add a row, send a reply. 300 runs, 3 steps US$39 US$9 about US$21.41 US$12 Invoice reminder Find the overdue invoice, send the email, log it. 150 runs, 3 steps US$19.99 US$0 about US$21.41 US$12 Website lead to CRM Check for a duplicate, create the contact and deal, alert sales, send a reply. 1,500 runs, 5 steps US$129 US$9 about US$21.41 US$12 A month, paid yearly, US dollars before GST. Assumed volumes. The WhatsApp case uses a webhook, so it needs a paid Zapier plan. WhatsApp message charges are extra: work those out here .
+Q: Is n8n cheaper than Zapier?
+A: For most business workflows, yes. n8n counts one execution for a whole run, while Zapier counts a task for each action. 2,000 runs with 5 actions is 10,000 Zapier tasks, US$129 a month billed yearly, against 2,000 n8n Cloud executions on the €20 Starter plan.
+Q: What is the difference between a task, a credit and an execution?
+A: A Zapier task is one successful action step. A Make credit is used each time a module runs, including the trigger. An n8n execution is one full run of a workflow, however many steps it has.
+Q: Is self-hosted n8n free?
+A: The Community Edition has no licence fee for your own internal business use under the n8n Sustainable Use License. You still pay for a server, and someone has to update it, back it up and fix it.
+Q: Do these prices include Singapore GST?
+A: No. They are list prices in US dollars (n8n lists euros, converted here). Singapore GST and card exchange fees are not included, so your statement can show more.
