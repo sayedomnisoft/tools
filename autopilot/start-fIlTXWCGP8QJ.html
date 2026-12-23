@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're in: your Gantry Autopilot Pack</title>
+<!-- Buyer page (Stripe redirects here after payment). noindex permanently; keep out of sitemaps and navigation. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="preload" href="/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- Analytics. Skipped for automated browsers, local hosts, any host that is not gantry.work, and our own visits
+     (open the page once with ?internal=1 and this browser stays excluded). Same consent defaults as the tools site. -->
+<script>
+(function () {
+  var off = false;
+  try {
+    if (/[?&]internal=1(&|$)/.test(location.search)) localStorage.setItem('gantry_internal', '1');
+    off = !!navigator.webdriver || !/gantry\.work$/.test(location.hostname) || localStorage.getItem('gantry_internal') === '1';
+  } catch (e) { off = true; }
+  window.__gOff = off;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { if (!off) window.dataLayer.push(arguments); };
+  if (off) { window['ga-disable-G-EW5Y0JHSF9'] = true; return; }
+  var EEA = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  var D = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
+  gtag('consent', 'default', Object.assign({ region: EEA }, D));
+  gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+  var optout = false; try { optout = localStorage.getItem('gantry_optout') === '1'; } catch (e) {}
+  if (optout) gtag('consent', 'update', D);
+  var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-EW5Y0JHSF9'; document.head.appendChild(s);
+  gtag('js', new Date()); gtag('config', 'G-EW5Y0JHSF9', { page_location: location.origin + location.pathname });   // address without ?k= and ?order=
+  /* No Clarity on this page: the address carries the buyer's private unlock code (23 Dec 2026). */
+})();
+</script>
+
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url("/schibsted-grotesk-latin.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("/source-serif-4-latin.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+
+:root {
+  --paper: #fcfcfa; --paper-2: #f4f4ef; --ink: #141b3d; --ink-2: #474f6e; --ink-3: #636a88; --rule: #e3e5ec; --line: #cdd1dc;
+  --blue: #1f3fbf; --blue-d: #172f93; --blue-wash: #e9edfb; --canary: #fbf1b0; --canary-line: #e3d36b;
+  --red: #c4303a; --red-wash: #fcebed; --green: #1f7a4d; --green-wash: #e7f4ec; --night: #0d1024;
+  --font: "Schibsted Grotesk", ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --shadow: 0 1px 2px rgba(20,27,61,.06), 0 18px 40px -22px rgba(20,27,61,.38);
+  --shadow-lg: 0 2px 4px rgba(20,27,61,.05), 0 30px 60px -28px rgba(20,27,61,.45);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --wrap: 1160px; --gut: 20px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font: 400 17px/1.6 var(--font); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: var(--canary); color: var(--ink); }
+img, video { display: block; max-width: 100%; }
+a { color: var(--blue); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--blue-d); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut); }
+.serif { font-family: var(--serif); }
+.hl { font-family: var(--serif); font-style: italic; font-weight: 600; letter-spacing: -0.015em; background: linear-gradient(transparent 56%, var(--canary) 56%, var(--canary) 94%, transparent 94%); padding: 0 .12em; margin: 0 -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ico { width: 20px; height: 20px; flex: none; }
+
+/* ---------- top bar ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+.mark { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 800; font-size: 17px; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.mark svg { width: 24px; height: 24px; }
+.top-buy { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.top-buy b { background: var(--ink); color: #fff; padding: 7px 12px; border-radius: 9px; font-weight: 800; }
+.top-buy:hover b { background: var(--blue); }
+.top-buy span { display: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 14px 26px; border-radius: 14px; background: var(--blue); color: #fff; font: 800 clamp(17px, .6vw + 14px, 20px)/1.2 var(--font); letter-spacing: -0.01em; text-decoration: none; text-align: center; border: 0; cursor: pointer; box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 12px 26px -14px rgba(20,27,61,.55); transition: transform .25s var(--ease), background .2s, box-shadow .25s var(--ease); }
+.btn:hover { background: var(--blue-d); color: #fff; transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 18px 32px -14px rgba(20,27,61,.6); }
+.btn:active { transform: translateY(0); }
+.btn svg { width: 20px; height: 20px; transition: transform .25s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+.btn .price { background: rgba(255,255,255,.16); padding: 3px 10px; border-radius: 8px; }
+.btn[data-state="notify"] .price { display: none; }
+/* ---------- sections ---------- */
+section.s { padding-top: 76px; padding-bottom: 76px; }
+.s-head { max-width: 720px; margin-bottom: 36px; }
+.s-head h2 { font-size: clamp(1.85rem, 1.25rem + 2.5vw, 3.1rem); line-height: 1.05; letter-spacing: -0.035em; }
+.s-head p { margin-top: 14px; font-family: var(--serif); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); color: var(--ink-2); line-height: 1.55; max-width: 60ch; }
+
+/* about */
+.about { display: grid; gap: 22px; align-items: start; }
+.about img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--rule), var(--shadow); }
+.about h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); line-height: 1.1; }
+.about p { margin-top: 12px; font-family: var(--serif); font-size: 18px; line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
+.li-btn { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 16px; border-radius: 11px; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 800; font-size: 15.5px; text-decoration: none; transition: background .2s, color .2s; }
+.li-btn svg { width: 18px; height: 18px; }
+.li-btn:hover { background: var(--ink); color: #fff; }
+
+/* footer */
+.foot { background: var(--night); color: rgba(255,255,255,.7); border-top: 1px solid rgba(255,255,255,.1); }
+.foot .wrap { padding-top: 30px; padding-bottom: 96px; display: grid; gap: 18px; font-size: 15px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.foot nav a { color: #fff; font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+.foot nav a:hover { color: var(--canary); }
+.foot nav a svg { width: 14px; height: 14px; opacity: .7; }
+.foot .mark { color: #fff; }
+.foot small { font-size: 13px; color: rgba(255,255,255,.55); }
+
+
+.top-ok { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: var(--green); background: var(--green-wash); padding: 7px 13px; border-radius: 30px; }
+.top-ok svg { width: 18px; height: 18px; }
+.ty-hero { position: relative; padding-top: 30px; padding-bottom: 44px; text-align: center; overflow: hidden; }
+.ty-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 60% at 50% 0%, rgba(251,241,176,.65), transparent 70%), radial-gradient(rgba(20,27,61,.07) 1px, transparent 1px); background-size: auto, 24px 24px; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.ty-hero h1 { font-size: clamp(2.8rem, 1.6rem + 5vw, 4.8rem); line-height: 1.02; letter-spacing: -0.04em; }
+.ty-hero p { margin: 18px auto 0; font-family: var(--serif); font-size: clamp(1.08rem, 1rem + .45vw, 1.3rem); line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
+.paid { display: inline-block; transform: rotate(-6deg); border: 4px solid var(--green); color: var(--green); background: var(--green-wash); border-radius: 10px; padding: 4px 16px 5px; font-size: 22px; font-weight: 900; letter-spacing: .08em; margin-bottom: 22px; }
+section.ty { padding-top: 44px; padding-bottom: 44px; }
+.ty .s-head { margin-bottom: 28px; }
+.ty .s-head h2 { font-size: clamp(1.7rem, 1.25rem + 1.8vw, 2.6rem); }
+
+.btn-s { width: 100%; min-height: 56px; padding: 10px 16px; font-size: 16px; border-radius: 12px; flex-direction: column; gap: 2px; }
+.btn-s:hover svg { transform: none; }
+.btn.line { background: #fff; color: var(--ink); border: 1.5px solid var(--ink); box-shadow: none; }
+.btn.line:hover { background: var(--ink); color: #fff; }
+.btn small { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: 0; line-height: 1.35; }
+.btn.off, .btn.off:hover { background: var(--paper-2); color: var(--ink-2); border: 1.5px dashed var(--line); box-shadow: none; transform: none; cursor: default; }
+
+.steps { list-style: none; counter-reset: st; display: grid; gap: 16px; }
+.steps > li { counter-increment: st; min-width: 0; background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 22px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.steps > li::before { content: counter(st); width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.steps h3 { margin-top: 14px; font-size: 21px; line-height: 1.2; }
+.steps p { margin: 8px 0 18px; font-family: var(--serif); font-size: 16.5px; line-height: 1.55; color: var(--ink-2); }
+.steps .act { margin-top: auto; }
+.test-on { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 56px; border-radius: 12px; background: var(--canary); color: #5c4d00; font-weight: 800; font-size: 15px; padding: 10px 14px; line-height: 1.35; }
+.note { margin-top: 18px; font-size: 14.5px; color: var(--ink-3); text-align: center; }
+
+.band { background: var(--paper-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.cards { display: grid; gap: 18px; }
+.card { min-width: 0; background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 22px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.kit-label { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; color: var(--blue); }
+.kit-label i { font-style: normal; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--blue); color: #fff; font-size: 15px; }
+.card h3 { margin-top: 14px; font-size: 24px; line-height: 1.15; }
+.card p { margin: 8px 0 20px; font-family: var(--serif); font-size: 16.5px; line-height: 1.5; color: var(--ink-2); }
+.card .acts { margin-top: auto; display: grid; gap: 10px; }
+
+.dl { display: grid; gap: 12px; }
+.dl-item { min-width: 0; display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--rule); background: #fff; border-radius: 14px; padding: 18px; }
+.dl-item b { display: block; font-size: 17px; line-height: 1.3; }
+.dl-item span.d { display: block; margin-top: 4px; font-family: var(--serif); font-size: 15.5px; color: var(--ink-2); line-height: 1.45; }
+.dl-item .btn { margin-top: auto; }
+
+.duo { display: grid; gap: 18px; }
+.duo > div { min-width: 0; background: #fff; border: 1px solid var(--rule); border-radius: 20px; box-shadow: var(--shadow-lg); padding: 28px 22px; display: flex; flex-direction: column; align-items: flex-start; }
+.duo h2 { font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem); line-height: 1.15; }
+.duo p { margin: 10px 0 20px; font-family: var(--serif); font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+.duo .btn, .duo .li-btn { margin-top: auto; }
+.duo .btn { width: 100%; }
+.who { display: flex; align-items: center; gap: 14px; }
+.who img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.refund { margin: 30px auto 0; max-width: 62ch; text-align: center; font-size: 16px; color: var(--ink-2); }
+.refund b { color: var(--ink); }
+.foot .wrap { padding-bottom: 40px; }
+
+@media (min-width: 560px) { :root { --gut: 28px; } .duo .btn { width: auto; } }
+@media (min-width: 900px) {
+  :root { --gut: 40px; }
+  .steps, .cards, .dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .duo > div { padding: 36px 34px; }
+  .steps > li, .card { padding: 28px 26px; }
+  section.ty { padding-top: 64px; padding-bottom: 64px; }
+  .foot .wrap { grid-template-columns: auto 1fr auto; align-items: center; gap: 32px; }
+  .foot nav { justify-content: center; }
+  .foot small { max-width: 30ch; }
+}
+/* ---------- buyer journey (22 Dec 2026) ---------- */
+.order-ref { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--ink-3); letter-spacing: .02em; }
+.order-ref[hidden] { display: none; }
+.keep { margin: 26px auto 0; max-width: 640px; text-align: left; background: #fff; border: 1px solid var(--rule); border-radius: 16px; box-shadow: var(--shadow); padding: 18px 18px 16px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 14px; }
+.keep .i { grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; background: var(--canary); display: grid; place-items: center; color: var(--ink); }
+.keep .i svg { width: 20px; height: 20px; }
+.keep b { font-size: 17px; line-height: 1.3; }
+.keep p { margin: 0; font-family: var(--serif); font-size: 15.5px; line-height: 1.5; color: var(--ink-2); max-width: none; }
+.keep[hidden] { display: none; }
+.keep .row { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }
+.copy-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); font: 800 15px/1.2 var(--font); cursor: pointer; }
+.copy-link:hover { background: var(--ink); color: #fff; }
+.copy-link svg { width: 16px; height: 16px; }
+.copy-link { text-decoration: none; } .copy-link[hidden] { display: none; }
+.keep .kbd { font-size: 14px; color: var(--ink-3); }
+kbd { font: 700 13px/1 var(--font); background: var(--paper-2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 2px 6px; color: var(--ink); }
+
+.path { max-width: 860px; margin: 0 auto; }
+.prog { position: sticky; top: 0; z-index: 20; background: rgba(252,252,250,.95); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 12px 0 12px; margin-bottom: 18px; border-bottom: 1px solid var(--rule); }
+.prog-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; }
+.prog-top b { font-size: 16px; }
+.prog-top a { font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+.bar { margin-top: 8px; height: 8px; border-radius: 8px; background: var(--rule); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--green); border-radius: 8px; transition: width .5s var(--ease); }
+.path-steps { list-style: none; display: grid; gap: 16px; }
+.step { background: #fff; border: 1px solid var(--rule); border-radius: 18px; box-shadow: var(--shadow); padding: 20px 18px 18px; scroll-margin-top: 84px; transition: border-color .3s; }
+.step.done { border-color: #a9d3bc; }
+.step-head { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center; }
+.tick { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; color: var(--ink); font: 800 17px/1 var(--font); display: grid; place-items: center; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.tick svg { width: 22px; height: 22px; display: none; }
+.step.done .tick { background: var(--green); border-color: var(--green); color: #fff; }
+.step.done .tick span { display: none; }
+.step.done .tick svg { display: block; }
+.step-head small { display: block; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.step.done .step-head small { color: var(--green); }
+.step-head h3 { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.2; letter-spacing: -0.02em; }
+.step-body { margin-top: 14px; }
+.step-body > p { font-family: var(--serif); font-size: 16.5px; line-height: 1.55; color: var(--ink-2); }
+.step-body > p + p { margin-top: 8px; }
+.see { margin-top: 14px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; }
+.see > b { display: block; font-size: 13px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.see ol, .see ul { margin-top: 8px; padding-left: 22px; display: grid; gap: 8px; font-size: 15.5px; line-height: 1.5; }
+.see ul { list-style: none; padding-left: 0; }
+.see ul li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; }
+.see ul li svg { width: 18px; height: 18px; color: var(--green); margin-top: 2px; }
+.see q { quotes: "\201C" "\201D"; font-weight: 700; }
+.see .if { margin-top: 10px; font-size: 14.5px; color: var(--ink-2); }
+.step .act { margin-top: 14px; display: grid; gap: 10px; }
+.step .act .btn { width: 100%; }
+.shot-row { margin-top: 14px; display: grid; gap: 14px; align-items: start; }
+.fig { margin: 0; }
+.fig img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); background: #fff; }
+.fig.tall img { max-width: 300px; }
+figure.fig img.auth { border-radius: 26px; }
+@media (max-width: 559px) { .fig.tall { text-align: center; } .fig.tall img { max-width: 250px; margin: 0 auto; } .keep .kbd { display: none; } }
+.fig figcaption { margin-top: 8px; font-size: 13.5px; color: var(--ink-3); line-height: 1.45; }
+.mini { border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: var(--shadow); overflow: hidden; font-size: 14px; }
+.mini-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #f6f7fa; border-bottom: 1px solid var(--rule); font-size: 12px; color: var(--ink-3); }
+.mini-bar i { width: 8px; height: 8px; border-radius: 50%; background: #d5d8e1; }
+.mini-bar span { margin-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-in { padding: 16px 16px 18px; }
+.mini-in h4 { font-size: 17px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; }
+.mini-in p { margin-top: 6px; font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+.mini-in .hit { display: inline-block; margin-top: 10px; padding: 4px 9px; border-radius: 7px; background: var(--canary); box-shadow: 0 0 0 2px var(--canary-line); font-weight: 800; font-size: 13.5px; color: var(--ink); }
+.mini-in .ghost { display: inline-block; margin-top: 10px; margin-left: 8px; padding: 4px 9px; border-radius: 7px; background: var(--blue); color: #fff; font-weight: 700; font-size: 12.5px; opacity: .55; }
+.mini-in .boxes { margin-top: 10px; display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.mini-in .boxes span { display: flex; align-items: center; gap: 8px; }
+.mini-in .boxes span::before { content: ""; width: 14px; height: 14px; border-radius: 3px; background: var(--blue); flex: none; box-shadow: inset 0 0 0 3px #fff, 0 0 0 1.5px var(--blue); }
+.mini-tag { display: block; padding: 0 16px 12px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.to-panel { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-weight: 800; font-size: 15.5px; }
+.to-panel svg { width: 18px; height: 18px; }
+.step-foot { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); display: grid; gap: 12px; align-items: center; }
+.done-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 16px; border-radius: 12px; border: 1.5px solid var(--green); background: var(--green-wash); color: var(--green); font: 800 15.5px/1.2 var(--font); cursor: pointer; transition: background .2s, color .2s; }
+.done-btn:hover { background: var(--green); color: #fff; }
+.done-btn svg { width: 18px; height: 18px; }
+.step.done .done-btn { background: var(--green); color: #fff; }
+.stuck { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.stuck b { color: var(--ink); }
+.stuck a { font-weight: 700; }
+.stuck a.off { display: inline; min-height: 0; padding: 0; border: 0; background: none; font-weight: 700; }
+.stuck a.off small { display: inline; margin-left: 4px; }
+.all-done { margin-top: 18px; border-radius: 16px; background: var(--green-wash); border: 1px solid #a9d3bc; padding: 18px 20px; text-align: center; font-weight: 800; color: var(--green); }
+.all-done[hidden] { display: none; }
+.all-done span { display: block; margin-top: 4px; font-family: var(--serif); font-weight: 400; color: var(--ink-2); font-size: 16px; }
+.reset { margin-top: 14px; text-align: center; font-size: 13.5px; color: var(--ink-3); }
+.reset button { background: none; border: 0; font: inherit; color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; padding: 0 6px; }
+
+/* read before you start: disclaimer card */
+.read-first { margin: 0 0 22px; background: #fff; border: 1px solid var(--rule); border-left: 5px solid var(--canary-line); border-radius: 16px; box-shadow: var(--shadow); padding: 20px 18px 18px; }
+.read-first h3 { font-size: 19px; line-height: 1.25; }
+.read-first ul { margin-top: 12px; padding-left: 20px; display: grid; gap: 9px; }
+.read-first li, .read-first p { font-family: var(--serif); font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.read-first p { margin-top: 12px; }
+.read-first a { overflow-wrap: anywhere; }
+@media (min-width: 900px) { .read-first { padding: 26px 30px 22px; } }
+
+/* google warning panel */
+.gw-why { display: grid; gap: 16px; }
+.gw-why > div { background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 20px 18px; box-shadow: var(--shadow); }
+.gw-why h3 { font-size: 19px; line-height: 1.25; display: flex; align-items: center; gap: 10px; }
+.gw-why h3 svg { width: 22px; height: 22px; color: var(--blue); flex: none; }
+.gw-why p { margin-top: 8px; font-family: var(--serif); font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.screens { list-style: none; margin-top: 28px; display: grid; gap: 18px; counter-reset: sc; }
+.screens > li { min-width: 0; display: grid; gap: 10px; align-content: start; }
+.screens .cap { font-size: 15.5px; line-height: 1.45; }
+.screens .cap b { display: block; font-size: 13px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.screens .cap em { font-style: normal; font-weight: 800; background: var(--canary); padding: 0 4px; border-radius: 4px; }
+.screens .fig img { border-radius: 16px; }
+.then { margin-top: 18px; font-size: 16px; background: var(--blue-wash); border-radius: 12px; padding: 14px 16px; line-height: 1.5; }
+.perms { margin-top: 34px; }
+.perms h3 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.7rem); line-height: 1.15; }
+.perms > p { margin-top: 8px; font-family: var(--serif); color: var(--ink-2); font-size: 16.5px; max-width: 62ch; }
+.perm-list { list-style: none; margin-top: 18px; display: grid; gap: 12px; }
+.perm-list li { min-width: 0; background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 16px 16px; display: grid; gap: 6px; }
+.perm-list b { font-size: 17px; line-height: 1.3; }
+.perm-list .does, .perm-list .never { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.perm-list svg { width: 18px; height: 18px; margin-top: 2px; }
+.perm-list .does svg { color: var(--green); }
+.perm-list .never svg { color: var(--red); }
+.cannot { margin-top: 18px; background: var(--ink); color: #fff; border-radius: 16px; padding: 20px 20px; display: grid; gap: 10px; }
+.cannot b { font-size: 18px; }
+.cannot ul { list-style: none; display: grid; gap: 8px; }
+.cannot li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; font-size: 15.5px; line-height: 1.45; color: rgba(255,255,255,.86); }
+.cannot li svg { width: 18px; height: 18px; color: var(--canary); margin-top: 2px; }
+.gw-foot { margin-top: 16px; font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
+
+@media (min-width: 560px) {
+  .step { padding: 24px 24px 22px; }
+  .step .act .btn { width: auto; justify-self: start; min-width: 280px; }
+  .step-foot { grid-template-columns: auto minmax(0, 1fr); gap: 18px; }
+  .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+  .perm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .step { padding: 28px 30px 24px; }
+  .step-head { grid-template-columns: 48px minmax(0, 1fr); gap: 18px; }
+  .tick { width: 48px; height: 48px; }
+  .step-body { margin-left: 66px; }
+  .shot-row.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+  .gw-why { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .gw-why > div { padding: 24px 24px; }
+  .perm-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cannot { grid-template-columns: 220px minmax(0, 1fr); align-items: start; padding: 24px 28px; }
+}
+
+/* ---------- order check: copy buttons unlock only after Stripe confirms the order (22 Dec 2026) ---------- */
+.top-ok.pending { color: #5c4d00; background: var(--canary); }
+.top-ok[hidden], .paid[hidden] { display: none; }
+.gate { margin: 24px auto 0; max-width: 640px; text-align: left; background: #fff; border: 1px solid var(--rule); border-left: 5px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px 18px 16px 16px; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 14px; outline: none; }
+.gate[hidden] { display: none; }
+.gate[data-state="ok"] { border-left-color: var(--green); }
+.gate[data-state="wait"] { border-left-color: var(--canary-line); }
+.gate[data-state="lost"] { border-left-color: var(--blue); }
+.gate[data-state="error"] { border-left-color: var(--red); }
+.g-i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--paper-2); color: var(--ink-2); }
+.g-i svg { width: 20px; height: 20px; display: none; }
+.gate[data-state="ok"] .g-i { background: var(--green-wash); color: var(--green); }
+.gate[data-state="wait"] .g-i { background: var(--canary); color: #5c4d00; }
+.gate[data-state="lost"] .g-i { background: var(--blue-wash); color: var(--blue); }
+.gate[data-state="error"] .g-i { background: var(--red-wash); color: var(--red); }
+.gate[data-state="ok"] .g-ok, .gate[data-state="wait"] .g-wait, .gate[data-state="lost"] .g-mail, .gate[data-state="error"] .g-err { display: block; }
+.gate[data-state="checking"] .g-i::after { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--line); border-top-color: var(--blue); animation: gspin .8s linear infinite; }
+@keyframes gspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .gate[data-state="checking"] .g-i::after { animation-duration: 2.4s; } }
+.g-body { min-width: 0; }
+.gate b { display: block; font-size: 17px; line-height: 1.3; padding-top: 6px; }
+.ty-hero .gate p { margin: 4px 0 0; max-width: none; font-family: var(--serif); font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.g-row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+.g-row[hidden], .g-form[hidden], .ty-hero .gate p[hidden] { display: none; }
+.g-form { margin-top: 14px; display: grid; gap: 6px; }
+.g-form label { font-size: 14px; font-weight: 800; color: var(--ink); }
+.g-in { display: grid; gap: 8px; }
+.g-in input { width: 100%; min-height: 50px; border: 1.5px solid var(--line); border-radius: 11px; padding: 10px 13px; font: 500 16px/1.3 var(--font); color: var(--ink); background: #fff; }
+.g-in input:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 3px var(--blue-wash); }
+.g-in .btn { min-height: 50px; width: 100%; font-size: 16px; }
+.g-in .btn[disabled] { opacity: .6; cursor: progress; transform: none; }
+.ty-hero .gate p.g-note { font-family: var(--font); font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.ty-hero .gate p.g-note:empty { display: none; }
+.ty-hero .gate p.g-help { margin-top: 12px; font-family: var(--font); font-size: 14px; color: var(--ink-3); }
+.ty-hero .gate p.g-help a { font-weight: 700; }
+.btn.off.lock { cursor: pointer; }
+.btn.off.lock:hover { border-color: var(--ink-3); color: var(--ink); }
+.nojs { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--ink-2); background: var(--canary); border-radius: 12px; padding: 12px 14px; }
+@media (min-width: 560px) { .g-in { grid-template-columns: minmax(0, 1fr) auto; } .g-in .btn { width: auto; } }
+</style>
+<!-- JavaScript off: buttons without a link look switched off, so nobody clicks a dead button. -->
+<noscript><style>.btn:not([href]) { background: var(--paper-2); color: var(--ink-2); border: 1.5px dashed var(--line); box-shadow: none; cursor: default; }</style></noscript>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".14"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-3 7.8-7 9.5-4-1.7-7-5.2-7-9.5V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".12"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<header class="wrap top">
+  <a class="mark" href="https://www.gantry.work/" aria-label="The Gantry home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" d="M3 21V4h18v17M3 9h18M8 9v5M16 9v5"/></svg>
+    The Gantry
+  </a>
+  <span class="top-ok" id="topOk"><svg aria-hidden="true"><use href="#i-tick"/></svg><span id="topOkText">Payment received</span></span>
+</header>
+
+<main>
+<section class="ty-hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="paid" id="paidStamp" aria-hidden="true">PAID</div>
+    <h1 id="h1">You're <span class="hl">in.</span></h1>
+    <p>Thank you for buying the Gantry Autopilot Pack. Your kit lives on this page, so save it now. Stripe emails your receipt to the address you used at checkout.</p>
+    <span class="order-ref" id="orderRef" hidden></span>
+    <!-- Order check panel: the script below fills it. The copy buttons unlock only after Stripe confirms the order. -->
+    <div class="gate" id="gate" data-state="checking" tabindex="-1" aria-live="polite" hidden>
+      <span class="g-i" aria-hidden="true"><svg class="g-ok"><use href="#i-check"/></svg><svg class="g-wait"><use href="#i-shield"/></svg><svg class="g-mail"><use href="#i-mail"/></svg><svg class="g-err"><use href="#i-x"/></svg></span>
+      <div class="g-body">
+        <b id="gateTitle">Checking your order with Stripe...</b>
+        <p id="gateMsg">This takes a second or two.</p>
+        <div class="g-row" id="gateRow" hidden><button type="button" class="copy-link" id="gateRetry"><span>Check again</span></button></div>
+        <form class="g-form" id="gateForm" novalidate hidden>
+          <label for="gateEmail">Email you used at checkout</label>
+          <div class="g-in"><input type="email" id="gateEmail" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@yourbusiness.com" required><button type="submit" class="btn btn-s" id="gateSend">Email me the link</button></div>
+          <p class="g-note" id="gateFormMsg" role="status"></p>
+        </form>
+        <p class="g-help" id="gateHelp" hidden>Still stuck? Email <a href="mailto:sydrshd@gmail.com">sydrshd@gmail.com</a> with the email you paid with.</p>
+      </div>
+    </div>
+    <noscript><p class="nojs"><b>Turn on JavaScript to see your Make my copy buttons.</b> Your kit links are locked until a small script opens them with your private link. Everything else on this page works without it. Cannot turn it on? Email <a href="mailto:sydrshd@gmail.com">sydrshd@gmail.com</a> with the email you paid with.</p></noscript>
+    <div class="keep">
+      <span class="i" aria-hidden="true"><svg><use href="#i-book"/></svg></span>
+      <b>Save this page now. It is your permanent kit page.</b>
+      <p>Every copy link, guide and update lives here, and your receipt does not carry this link. On your phone right now? Setup needs a computer, so email it to yourself.</p>
+      <div class="row">
+        <button class="copy-link" type="button" id="copyLink"><svg aria-hidden="true"><use href="#i-link"/></svg><span>Copy the page link</span></button>
+        <a class="copy-link" id="mailLink" href="#" hidden><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Email it to myself</span></a>
+        <span class="kbd">or press <kbd>Ctrl</kbd> + <kbd>D</kbd> (<kbd>Cmd</kbd> + <kbd>D</kbd> on Mac)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ty" aria-labelledby="ph" style="padding-top:8px">
+  <div class="wrap">
+    <div class="path">
+      <div class="s-head" style="text-align:center;margin-left:auto;margin-right:auto"><h2 id="ph">Your setup path, one step at a time</h2><p style="margin-left:auto;margin-right:auto">About an hour for Kit 1, all at a computer. Tick each step as you finish it: this page remembers where you are.</p></div>
+
+      <aside class="read-first" aria-labelledby="rfh">
+        <h3 id="rfh">Please read: what this kit is, and what it is not</h3>
+        <ul>
+          <li>I built these kits carefully, tested them thousands of times, and checked every rate against official Singapore government pages on the date shown in the kit. They are shared in good faith and to the best of my knowledge.</li>
+          <li>They are tools that calculate, remind and send emails for you. They are not legal, tax, payroll, accounting or financial advice, and they do not replace a qualified professional or the official calculators on cpf.gov.sg, mom.gov.sg and iras.gov.sg.</li>
+          <li>Rules and rates change (for example at each Budget). You are responsible for checking the figures, the emails and the documents before you send, file or pay anything, and for how you use the kit in your business.</li>
+          <li>Your data stays in your own Google account. I never see it. You decide what you store and you are responsible for your own customers' and staff's personal data under the PDPA.</li>
+          <li>Test mode is on when you start. Nothing reaches a customer or employee until you turn it off.</li>
+          <li>Found something that looks wrong, or the kit does not fit how your business works? Tell me. I would rather fix it than have you guess. Reply to your receipt or email <a href="mailto:sydrshd@gmail.com">sydrshd@gmail.com</a>, or book a free 20-minute call: <a href="https://cal.com/sayed.r/20min">https://cal.com/sayed.r/20min</a></li>
+        </ul>
+        <p>The full wording is in the <a href="terms.html">terms</a>.</p>
+      </aside>
+
+      <div class="prog" id="prog" aria-live="polite">
+        <div class="prog-top"><span><b id="progN">0 of 7</b> steps done</span><a href="#step-1" id="progNext">Next: Get ready</a></div>
+        <div class="bar" aria-hidden="true"><i id="progBar"></i></div>
+      </div>
+
+      <ol class="path-steps">
+        <!-- 1 -->
+        <li class="step" id="step-1" data-step="1">
+          <div class="step-head"><button class="tick" type="button" aria-label="Step 1 done" aria-pressed="false"><span>1</span><svg aria-hidden="true"><use href="#i-check"/></svg></button><div><small>2 minutes</small><h3>Get ready</h3></div></div>
+          <div class="step-body">
+            <p>Setup needs a computer with Chrome, Edge, Safari or Firefox. After setup, daily use works on your phone.</p>
+            <div class="see"><b>Before you start</b>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span>Sign in to <b>only</b> the Google account you want to send invoices from. A free Gmail works best. Two accounts signed in at once can confuse Google's permission screen; a separate browser profile fixes that.</span></li>
+                <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span>Have the PayNow QR image from your bank ready. Optional, but customers pay faster with it.</span></li>
+                <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span>Optional: watch the 2-minute "Before you start" video first.</span></li>
+              </ul>
+            </div>
+            <div class="act"><a class="btn btn-s line" data-link="START_VIDEO_URL"><span>Watch the start video</span></a></div>
+            <div class="step-foot"><button class="done-btn" type="button"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Mark step 1 done</span></button><p class="stuck"><b>Stuck at any step?</b> <a href="https://cal.com/sayed.r/20min" data-link="CALL_URL" data-ev="kit_call_click" data-step="1">Book a free 20-minute call</a> or <a href="mailto:sydrshd@gmail.com">email me</a>.</p></div>
+          </div>
+        </li>
+        <!-- 2 -->
+        <li class="step" id="step-2" data-step="2">
+          <div class="step-head"><button class="tick" type="button" aria-label="Step 2 done" aria-pressed="false"><span>2</span><svg aria-hidden="true"><use href="#i-check"/></svg></button><div><small>2 minutes</small><h3>Make your Kit 1 copy</h3></div></div>
+          <div class="step-body">
+            <p>One click puts a private copy of the sheet in your own Google Drive. It belongs only to you: we cannot see it, and nothing you type is sent to us.</p>
+            <div class="act"><a class="btn btn-s" data-link="KIT1_COPY_URL" data-ev="kit_copy_click" data-kit="1"><span>Make my Kit 1 copy</span></a></div>
+            <div class="see"><b>What you will see</b>
+              <ol>
+                <li>Google's <q>Copy document</q> page. Keep the name (or add your business name), then click the blue <b>Make a copy</b> button. If Google mentions the attached Apps Script is copied too: that is the automation, and it is now yours.</li>
+                <li>Your copy opens. Wait about 10 seconds: a menu called <b>Gantry Autopilot</b> appears at the top, to the right of Help.</li>
+              </ol>
+              <p class="if">No menu after 20 seconds? Reload the page (<kbd>Ctrl</kbd> + <kbd>R</kbd>, or <kbd>Cmd</kbd> + <kbd>R</kbd> on Mac) and wait again.</p>
+            </div>
+            <div class="step-foot"><button class="done-btn" type="button"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Mark step 2 done</span></button><p class="stuck"><b>Stuck at any step?</b> <a href="https://cal.com/sayed.r/20min" data-link="CALL_URL" data-ev="kit_call_click" data-step="2">Book a free 20-minute call</a> or <a href="mailto:sydrshd@gmail.com">email me</a>.</p></div>
+          </div>
+        </li>
+        <!-- 3 -->
+        <li class="step" id="step-3" data-step="3">
+          <div class="step-head"><button class="tick" type="button" aria-label="Step 3 done" aria-pressed="false"><span>3</span><svg aria-hidden="true"><use href="#i-check"/></svg></button><div><small>3 minutes, once</small><h3>Allow access once</h3></div></div>
+          <div class="step-body">
+            <p>In your copy, click <b>Gantry Autopilot &gt; Setup wizard</b>. The first time only, Google asks for your permission. It looks alarming. It is expected.</p>
+            <div class="shot-row two">
+              <div class="see" style="margin-top:0"><b>What you will see</b>
+                <ol>
+                  <li><q>Authorisation required</q>: click <b>OK</b>.</li>
+                  <li>Choose your Google account.</li>
+                  <li><q>Google hasn't verified this app</q>: click <b>Advanced</b> (small grey text, bottom left), then <b>Go to Get Paid on Autopilot (unsafe)</b>.</li>
+                  <li>The list of permissions: tick <b>Select all</b>, then <b>Continue</b>.</li>
+                  <li>Click <b>Gantry Autopilot &gt; Setup wizard</b> again. The first click only gave permission.</li>
+                </ol>
+              </div>
+              <figure class="fig" data-shot="AUTH_1"><img class="auth" src="auth-1.png" alt="Google's box: Authorisation required. A script attached to this document needs your permission to run. Buttons Cancel and OK." width="922" height="362" loading="lazy"><figcaption>Screen 1: the box inside your sheet. Click OK.</figcaption></figure>
+            </div>
+            <a class="to-panel" href="#google-warning"><svg aria-hidden="true"><use href="#i-down"/></svg>See every screen, and what each permission means</a>
+            <div class="step-foot"><button class="done-btn" type="button"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Mark step 3 done</span></button><p class="stuck"><b>Stuck at any step?</b> <a href="https://cal.com/sayed.r/20min" data-link="CALL_URL" data-ev="kit_call_click" data-step="3">Book a free 20-minute call</a> or <a href="mailto:sydrshd@gmail.com">email me</a>.</p></div>
+          </div>
+        </li>
+        <!-- 4 -->
+        <li class="step" id="step-4" data-step="4">
+          <div class="step-head"><button class="tick" type="button" aria-label="Step 4 done" aria-pressed="false"><span>4</span><svg aria-hidden="true"><use href="#i-check"/></svg></button><div><small>About 25 minutes</small><h3>Run the setup wizard, with test mode on</h3></div></div>
+          <div class="step-body">
+            <p>The wizard opens on the right of your sheet: 8 short steps. Your business, how customers pay you, GST, your industry, terms, messages, email and safety, finish. Click <b>Save and next</b> after each one. You can come back any time from the menu.</p>
+            <div class="shot-row two">
+              <div>
+                <div class="see" style="margin-top:0"><b>What you will see</b>
+                  <ul>
+                    <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span>A yellow strip at the top: <q>TEST MODE is ON: every email comes to you, never to a customer.</q> Leave it on for now.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span>Numbered circles that turn green as each step is done.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span>In wizard step 2, add your PayNow QR, then scan it with your own banking app: it must show <b>your</b> business name.</span></li>
+                  </ul>
+                </div>
+                <div class="act"><div class="test-on">Leave TEST MODE on: every email comes to you</div></div>
+              </div>
+              <figure class="fig tall" data-shot="WIZARD_TEST_MODE"><img src="wizard-test-mode.png" alt="The setup wizard in the sheet: a yellow strip says TEST MODE is ON, every email comes to you, never to a customer. Step 7 of 8, Email and safety, with six green ticks." width="600" height="1184" loading="lazy"><figcaption>The wizard, with the demo business filled in. Yellow strip = test mode.</figcaption></figure>
+            </div>
+            <div class="step-foot"><button class="done-btn" type="button"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Mark step 4 done</span></button><p class="stuck"><b>Stuck at any step?</b> <a href="https://cal.com/sayed.r/20min" data-link="CALL_URL" data-ev="kit_call_click" data-step="4">Book a free 20-minute call</a> or <a href="mailto:sydrshd@gmail.com">email me</a>.</p></div>
+          </div>
+        </li>
+        <!-- 5 -->
+        <li class="step" id="step-5" data-step="5">
+          <div class="step-head"><button class="tick" type="button" aria-label="Step 5 done" aria-pressed="false"><span>5</span><svg aria-hidden="true"><use href="#i-check"/></svg></button><div><small>10 minutes</small><h3>Test it on the demo business</h3></div></div>
+          <div class="step-body">
+            <p>Your sheet arrives with a made-up business and six made-up customers, so you can watch it work before you add anyone real.</p>
+            <div class="see"><b>What you will see</b>
+              <ol>
+                <li>Wizard step 8: click <b>Send me a test email</b>. An invoice email with the PDF lands in your inbox. Check the numbers, your details and the QR.</li>
+                <li>Click <b>Gantry Autopilot &gt; Run reminders now</b>. Friendly, firm and final reminders, a quote follow-up and your morning summary arrive, all marked <b>[TEST]</b>.</li>
+                <li>Run it again: nothing new goes out. The kit never sends the same reminder twice. The <b>Activity Log</b> sheet lists every line.</li>
+              </ol>
+            </div>
+            <div class="step-foot"><button class="done-btn" type="button"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Mark step 5 done</span></button><p class="stuck"><b>Stuck at any step?</b> <a href="https://cal.com/sayed.r/20min" data-link="CALL_URL" data-ev="kit_call_click" data-step="5">Book a free 20-minute call</a> or <a href="mailto:sydrshd@gmail.com">email me</a>.</p></div>
+          </div>
+        </li>
+        <!-- 6 -->
+        <li class="step" id="step-6" data-step="6">
+          <div class="step-head"><button class="tick" type="button" aria-label="Step 6 done" aria-pressed="false"><span>6</span><svg aria-hidden="true"><use href="#i-check"/></svg></button><div><small>1 minute</small><h3>Turn on the automations</h3></div></div>
+          <div class="step-body">
+            <p>Click <b>Gantry Autopilot &gt; Turn on automations</b> (or the button in wizard step 8). They run in Google's cloud, so your laptop can be off.</p>
+            <div class="see"><b>What you will see</b>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span>The <b>Start Here</b> sheet shows ON and the time of the last run.</span></li>
+                <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span>Every morning between 9 and 10 am: overdue reminders, quote follow-ups and your summary. On the 1st of each month: statements.</span></li>
+                <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span>To stop everything: <b>Gantry Autopilot &gt; Turn off automations</b>.</span></li>
+              </ul>
+            </div>
+            <div class="step-foot"><button class="done-btn" type="button"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Mark step 6 done</span></button><p class="stuck"><b>Stuck at any step?</b> <a href="https://cal.com/sayed.r/20min" data-link="CALL_URL" data-ev="kit_call_click" data-step="6">Book a free 20-minute call</a> or <a href="mailto:sydrshd@gmail.com">email me</a>.</p></div>
+          </div>
+        </li>
+        <!-- 7 -->
+        <li class="step" id="step-7" data-step="7">
+          <div class="step-head"><button class="tick" type="button" aria-label="Step 7 done" aria-pressed="false"><span>7</span><svg aria-hidden="true"><use href="#i-check"/></svg></button><div><small>10 minutes</small><h3>Send your first real invoice</h3></div></div>
+          <div class="step-body">
+            <p>Now swap the demo for your own business. Test mode still protects you until the last click.</p>
+            <div class="see"><b>What you will do</b>
+              <ol>
+                <li><b>Gantry Autopilot &gt; Clear demo data</b>, then <b>Yes</b>. Your settings, logo and QR stay.</li>
+                <li>Add your customer on the <b>Customers</b> sheet, a row on <b>Invoices</b>, and its items on <b>Invoice Lines</b> with the same Ref.</li>
+                <li>Click your invoice row, then <b>Gantry Autopilot &gt; Email invoice or quote</b>. In test mode it comes to you. Check it.</li>
+                <li>Happy with it? Wizard step 7: switch <b>TEST MODE</b> off and <b>Save</b>. The yellow strip turns green: emails now go to your customers.</li>
+              </ol>
+              <p class="if">From now on, your daily 2 minutes: when money arrives, type <b>Amount paid</b> and <b>Date paid</b> on the invoice row. Reminders for it stop by themselves.</p>
+            </div>
+            <div class="step-foot"><button class="done-btn" type="button"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Mark step 7 done</span></button><p class="stuck"><b>Stuck at any step?</b> <a href="https://cal.com/sayed.r/20min" data-link="CALL_URL" data-ev="kit_call_click" data-step="7">Book a free 20-minute call</a> or <a href="mailto:sydrshd@gmail.com">email me</a>.</p></div>
+          </div>
+        </li>
+      </ol>
+      <div class="all-done" id="allDone" hidden>Kit 1 is live.<span>Your sheet now chases late payers every morning. Add Kit 2 or Kit 3 below when you are ready.</span></div>
+      <p class="reset"><button type="button" id="resetTicks">Clear my ticks</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="ty band" id="google-warning" aria-labelledby="gwh">
+  <div class="wrap">
+    <div class="s-head"><h2 id="gwh">The Google warning screen, explained</h2><p>The first time you open the Setup wizard, Google shows four screens. Here is why they appear, what to click, and exactly what you are allowing.</p></div>
+    <div class="gw-why">
+      <div>
+        <h3><svg aria-hidden="true"><use href="#i-shield"/></svg>Why Google warns you</h3>
+        <p>The automation is a small script inside your own copy of the sheet. Google has not reviewed your private copy, so it shows the same warning anyone sees when they write a script for themselves. It is a real warning, so only continue for a file you opened from this kit page.</p>
+      </div>
+      <div>
+        <h3><svg aria-hidden="true"><use href="#i-eye"/></svg>You can read every line</h3>
+        <p>In your copy, open <b>Extensions &gt; Apps Script</b> to see the code, with a plain-English comment on what it does. The sheet <b>What this can access</b> lists the same permissions as below.</p>
+      </div>
+    </div>
+
+    <ol class="screens">
+      <li>
+        <figure class="fig" data-shot="AUTH_1"><img class="auth" src="auth-1.png" alt="Google's box: Authorisation required. A script attached to this document needs your permission to run. Buttons Cancel and OK." width="922" height="362" loading="lazy"></figure>
+        <p class="cap"><b>Screen 1</b><q>Authorisation required</q> inside your sheet. Click <em>OK</em>.</p>
+      </li>
+      <li>
+        <div class="mini" data-shot="AUTH_2"><div class="mini-bar"><i></i><i></i><i></i><span>accounts.google.com</span></div><div class="mini-in"><h4>Choose an account</h4><p>to continue to Get Paid on Autopilot</p><span class="hit">you@gmail.com</span></div><span class="mini-tag">Simplified drawing</span></div>
+        <p class="cap"><b>Screen 2</b>Pick the <em>account you send invoices from</em>.</p>
+      </li>
+      <li>
+        <div class="mini" data-shot="AUTH_3"><div class="mini-bar"><i></i><i></i><i></i><span>accounts.google.com</span></div><div class="mini-in"><h4>Google hasn't verified this app</h4><p>The app is requesting access to sensitive info in your Google Account.</p><span class="hit">Advanced</span><span class="ghost">Back to safety</span><p style="margin-top:10px"><span class="hit" style="margin-top:0">Go to Get Paid on Autopilot (unsafe)</span></p></div><span class="mini-tag">Simplified drawing</span></div>
+        <p class="cap"><b>Screen 3</b>Click <em>Advanced</em>, then <em>Go to Get Paid on Autopilot (unsafe)</em>.</p>
+      </li>
+      <li>
+        <div class="mini" data-shot="AUTH_4"><div class="mini-bar"><i></i><i></i><i></i><span>accounts.google.com</span></div><div class="mini-in"><h4>Get Paid on Autopilot wants access to your Google Account</h4><span class="hit">Select all</span><div class="boxes"><span>Only this spreadsheet</span><span>Send email as you</span><span>Run when you are not there</span><span>Show its menu and wizard</span></div><span class="ghost" style="margin-left:0">Continue</span></div><span class="mini-tag">Simplified drawing</span></div>
+        <p class="cap"><b>Screen 4</b>Tick <em>Select all</em>, then click <em>Continue</em>.</p>
+      </li>
+    </ol>
+    <p class="then"><b>Then:</b> click <b>Gantry Autopilot &gt; Setup wizard</b> once more and the wizard opens. If the permission screen keeps coming back, a box was unticked or two Google accounts are signed in: use a browser profile with only your business account and tick <b>Select all</b>.</p>
+
+    <div class="perms">
+      <h3>What each permission means</h3>
+      <p>All three kits ask for the same four. Google's wording may differ slightly from the words here.</p>
+      <ul class="perm-list">
+        <li><b>Only this spreadsheet</b><span class="does"><svg aria-hidden="true"><use href="#i-tick"/></svg><span>Reads your customers and invoices, writes dates, status and the Activity Log.</span></span><span class="never"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Cannot open any other file in your Drive.</span></span></li>
+        <li><b>Send email as you</b><span class="does"><svg aria-hidden="true"><use href="#i-tick"/></svg><span>Sends your invoices, reminders, statements and morning summary.</span></span><span class="never"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Cannot read, search or delete your email. It can only send.</span></span></li>
+        <li><b>Run when you are not there</b><span class="does"><svg aria-hidden="true"><use href="#i-tick"/></svg><span>Runs the morning check and the 1st-of-month statements on a schedule.</span></span><span class="never"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Runs nothing else. Turn off automations removes the schedule.</span></span></li>
+        <li><b>Show its menu and wizard</b><span class="does"><svg aria-hidden="true"><use href="#i-tick"/></svg><span>Shows the setup wizard, the help box and the PDF box inside the sheet.</span></span><span class="never"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Does not send what you type to us or anyone else.</span></span></li>
+      </ul>
+      <div class="cannot">
+        <b>What it cannot do</b>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>It cannot see your other files, folders or Drive.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>It cannot read your Gmail. It has send-only access.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>It cannot see your bank. You type Paid when the money lands.</span></li>
+        </ul>
+      </div>
+      <p class="gw-foot">To remove the access later: <b>myaccount.google.com &gt; Security &gt; Your connections to third-party apps and services &gt; Get Paid on Autopilot &gt; Delete all connections</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ty" aria-labelledby="kh">
+  <div class="wrap">
+    <div class="s-head"><h2 id="kh">Your three kits</h2><p>Set up Kit 1 first. Kits 2 and 3 use the same kind of wizard and the same four permissions. Add them when you are ready.</p><noscript><p class="nojs"><b>Turn on JavaScript to see your Make my copy buttons.</b> Cannot turn it on? Email <a href="mailto:sydrshd@gmail.com">sydrshd@gmail.com</a> with the email you paid with.</p></noscript></div>
+    <div class="cards">
+      <article class="card">
+        <span class="kit-label"><i>1</i>Kit 1</span>
+        <h3>Get Paid on Autopilot</h3>
+        <p>Invoices with your PayNow QR, and reminders that chase late payers every morning. Start with this one.</p>
+        <div class="acts">
+          <a class="btn btn-s" data-link="KIT1_COPY_URL" data-ev="kit_copy_click" data-kit="1"><span>Make my copy</span></a>
+          <a class="btn btn-s line" data-link="KIT1_GUIDE_URL"><span>Setup guide: Playbook page 18</span></a>
+          <a class="btn btn-s line" data-link="KIT1_VIDEO_URL"><span>Setup video</span></a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="kit-label"><i>2</i>Kit 2</span>
+        <h3>Pay Staff on Autopilot</h3>
+        <p>Phone clock-in, CPF 2027 payslips, leave requests and deadline reminders.</p>
+        <div class="acts">
+          <a class="btn btn-s" data-link="KIT2_COPY_URL" data-ev="kit_copy_click" data-kit="2"><span>Make my copy</span></a>
+          <a class="btn btn-s line" data-link="KIT2_CLOCK_COPY_URL" data-ev="kit_copy_click" data-kit="2-clock"><span>Staff Clock copy (optional)</span></a>
+          <a class="btn btn-s line" data-link="KIT2_GUIDE_URL"><span>Setup guide: Playbook page 34</span></a>
+          <a class="btn btn-s line" data-link="KIT2_VIDEO_URL"><span>Setup video</span></a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="kit-label"><i>3</i>Kit 3</span>
+        <h3>Never Run Out</h3>
+        <p>Order form, stock that counts itself down, low-stock email and purchase orders.</p>
+        <div class="acts">
+          <a class="btn btn-s" data-link="KIT3_COPY_URL" data-ev="kit_copy_click" data-kit="3"><span>Make my copy</span></a>
+          <a class="btn btn-s line" data-link="KIT3_GUIDE_URL"><span>Setup guide: Playbook page 53</span></a>
+          <a class="btn btn-s line" data-link="KIT3_VIDEO_URL"><span>Setup video</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ty" aria-labelledby="dh" style="padding-top:0">
+  <div class="wrap">
+    <div class="s-head"><h2 id="dh">Downloads</h2></div>
+    <div class="dl">
+      <div class="dl-item"><div><b>Playbook PDF</b><span class="d">Every step for all three kits, with screenshots.</span></div><a class="btn btn-s line" data-link="PLAYBOOK_URL"><span>Download the Playbook</span></a></div>
+      <div class="dl-item"><div><b>Excel back-office workbook</b><span class="d">Your bonus, for when you would rather work in Excel: a filled example and a blank copy.</span></div><a class="btn btn-s line" data-link="WORKBOOK_URL"><span>Download the workbook</span></a></div>
+      <div class="dl-item"><div><b>Quick-Start</b><span class="d">The short version, to keep beside you while you set up.</span></div><a class="btn btn-s line" data-link="QUICKSTART_URL"><span>Download the Quick-Start</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="ty" id="help" aria-label="Help from Sayed" style="padding-top:0">
+  <div class="wrap">
+    <div class="duo">
+      <div>
+        <h2>Stuck on a step?</h2>
+        <p>Your pack includes a free 20-minute setup call. Share your screen with demo rows, not real customer data. Prefer email? Write to <a href="mailto:sydrshd@gmail.com">sydrshd@gmail.com</a> and tell me which step you are on.</p>
+        <a class="btn btn-s" href="https://cal.com/sayed.r/20min" data-link="CALL_URL" data-ev="kit_call_click" data-step="help"><span>Book your free 20-minute setup call</span></a>
+      </div>
+      <div>
+        <div class="who"><img src="sayed.jpg" alt="Sayed Rashid" width="64" height="64"><h2>I'm Sayed.<br>I made this pack.</h2></div>
+        <p>Say hello, and tell me what you want to automate first.</p>
+        <a class="li-btn" href="https://www.linkedin.com/in/sayedomni/" target="_blank" rel="noopener" data-cta="linkedin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          Connect with Sayed on LinkedIn
+        </a>
+      </div>
+    </div>
+    <p class="refund"><b>Not worth your time?</b> Email <a href="mailto:sydrshd@gmail.com">sydrshd@gmail.com</a> within 14 days and I will refund your S$17.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="mark" href="https://www.gantry.work/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" d="M3 21V4h18v17M3 9h18M8 9v5M16 9v5"/></svg>The Gantry</a>
+    <nav aria-label="More from The Gantry">
+      <a href="https://tools.gantry.work/" data-cta="footer-tools">tools.gantry.work: free tools<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="https://www.gantry.work/" data-cta="footer-main">www.gantry.work<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="terms.html">Terms</a>
+      <a href="https://tools.gantry.work/privacy.html">Privacy</a>
+    </nav>
+    <small>© 2026 The Gantry. You bought the Autopilot Pack. Thank you.</small>
+  </div>
+</footer>
+
+<script>
+/* ===== ORDER CHECK: the "Gantry Autopilot Access" web app (Apps Script /exec URL, see growth2026/product_s17/autopilot/gate/SETUP.md).
+   Set  -> the Make my copy buttons unlock only after Stripe confirms the order on ?order=cs_... ; the /copy links come
+           from the web app's Script properties and are NEVER written in this file.
+   Empty -> those buttons show "Arriving shortly", as before. ===== */
+var GATE_URL = '';
+var GATED = ['KIT1_COPY_URL', 'KIT2_COPY_URL', 'KIT2_CLOCK_COPY_URL', 'KIT3_COPY_URL'];
+var GATE_RETRY_MS = 10000;    // PayNow still settling: check again every 10 seconds...
+var GATE_WINDOW_MS = 120000;  // ...for 2 minutes, then leave it to the Check again button
+var CONTACT_EMAIL = 'sydrshd@gmail.com';
+
+/* ===== PRIVATE LINK (23 Dec 2026, no Stripe key): this file sits in a PUBLIC repo, so the kit links are stored encrypted here.
+   The code that opens them is only in the address Stripe sends buyers to after payment (?k=...). Never write that code or a plain
+   kit link in this file. To change a link: edit growth2026/product_s17/autopilot/lock/links.json, then run lock/lock_links.mjs. ===== */
+/*LOCK-START*/var LOCKED = {"keys":["KIT1_COPY_URL","KIT2_COPY_URL","KIT2_CLOCK_COPY_URL","KIT3_COPY_URL","START_VIDEO_URL","PLAYBOOK_URL","KIT1_GUIDE_URL","KIT2_GUIDE_URL","KIT3_GUIDE_URL","QUICKSTART_URL","WORKBOOK_URL"],"iv":"O5kJgucpOan3mbkg","ct":"JsnW7zgSUbWf1hRW9EXS9f1Z4N6qLmh1OWBqg0yJQpZfpxb86vVf2n935WppZ5ZXCAqOz1MWSN9MiYXKcK0/XhmKMRXfyk8GVT0HMf4vM6+ygydR8T+2xMD5No5nogBNdcaDcLDaC3ghbU9z104M4GkXPm5j4FkIH8G1h0poPrlQPg80KwEpg0DgJGGOaxB0Vg8qZBVe9y6TuXJ78F1zISYy/RQDIVh/OwjOSaT+sPbZhUfkatUTBWCzXLuNhWQ0KAlIiePHNTFl+a+rslIyxi+H4su1to3x3UGA3r/jO1+vJMJeJsbImz1b7oghAck+M3Unfl3EIBNCldUiQ+LsYQh5/28eAc7h4kq1XzUn7einYLJvSc4zNidU2XcHViyolBhMkbKfIhA2FBD96EMepLdsfWn/sEvVQiutQPg+zBUdsGXzI8YHiWpeQ9e07DrUnYj76g2tQ0H6y/0yhO/2DOKSnVtMoZm0fCBoyJaokJpO5hpR8/cpotZHLBU9pG/0ZtfJ6NK6KZvZRXWRG/X9qIHtvuDlhWv/HSPmjfEQXsGpgUtOp3H5pf1CL/GOMQfdZ7Gzv9/qaxuLnoximaqsaYRGWODA9qGpV4qcWpU6MMOKotBSbrRuYBawKWLapWCUOOgW+wdrLRXABYyGTeFJ5z4bSOlksWiQb8tZAFUH/zcqD0f6U7DxP7CrimxTvj0i9i8x1vXPK48p2oURzRgp48n2GgSHVXZzItS9lm6SfJkfLWRlZjMFJz67CfqwhsiB1hi9PWaTTEXoBOFbnpV7KIJS70UFggtOlIdvr6jBS9mYUXDI+09GX0mTLahfL8NLt9Zo+EkXS1tv/8PVWdfbPXncwkvZDKqEX6pMjg6HY0ugmB+0kGJf7KkFOf4dlRMR1jr47sinEUSPeWJ8iJ9r2e5ipdrhu0hWDzS370Z1mrgyWYKHhj3mpB/hU9fBQZmbiPgvht64r8t9/jvwRXMUoplkAB8Y44YJcLjtl1YmbFWa7ufQNravaRQ8Hk3h0tjJO68ycSHQvfZoWEeoWwmTIMNPTA+J+6EY1+twS5MCI8Ij2KERrle9BmukM+CC5SBKRVALnfdmae5FM07zkg7inOxNMrkHW3/zZHCJFaZrBv8cY2xvCRylUfYSKoMbKqulizS9IkcKHEHsI3RJ9eCOVjD1hf68scfRroncJcs3sd7PPACLsP5lXwWN6hSgQ7JkVXILBTuh+udwpbi8rc/X8hdHvMxC21DQPk9FTK4tyPFA2ZES5rnEdK1DBtJSbzD9WTeDkxLDgE7CBzpKCO3VbNaRUOaPNKnnx8RBjIz0ukG9pzIqiLbrOGaSOvWnPo3pDCFLGCbjWcYXhbNDKH6I5wVGpDPlWk0Gy4q8nGJtKgefN29FopyL9VE1XXHsjvFRc7+LQzULwIpZwJ80hYTW3zR4mdIsoBpp"};/*LOCK-END*/
+
+/* ===== CONFIG: public links only (call booking). Kit links go in the lock above. Empty = "Arriving shortly". ===== */
+var LINKS = {
+  START_VIDEO_URL: '',   // 3-minute start video
+  KIT1_COPY_URL: '',
+  KIT2_COPY_URL: '',
+  KIT2_CLOCK_COPY_URL: '',
+  KIT3_COPY_URL: '',
+  KIT1_GUIDE_URL: '',    // setup guide PDFs
+  KIT2_GUIDE_URL: '',
+  KIT3_GUIDE_URL: '',
+  KIT1_VIDEO_URL: '',    // setup videos
+  KIT2_VIDEO_URL: '',
+  KIT3_VIDEO_URL: '',
+  PLAYBOOK_URL: '',
+  WORKBOOK_URL: '',
+  QUICKSTART_URL: '',
+  CALL_URL: 'https://cal.com/sayed.r/20min'
+};
+/* Real screenshots for the Google permission screens. Empty = the simplified drawing stays.
+   Put the PNG in this folder (same name as auth-1.png style) and type its file name here. */
+var SHOTS = {
+  AUTH_2: '',  // "Choose an account"
+  AUTH_3: '',  // "Google hasn't verified this app" after clicking Advanced (shows "Go to ... (unsafe)")
+  AUTH_4: ''   // permission list with "Select all" and Continue
+};
+var STEP_TITLES = ['Get ready', 'Make your Kit 1 copy', 'Allow access once', 'Run the setup wizard', 'Test it on the demo business', 'Turn on the automations', 'Send your first real invoice'];
+
+(function () {
+  'use strict';
+  function track(name, params) {
+    try { window.gtag('event', name, params || {}); } catch (e) {}
+    try { if (window.clarity && !window.__gOff) window.clarity('event', name); } catch (e) {}
+  }
+  try {
+    if (!sessionStorage.getItem('gantry_kit_landed')) { sessionStorage.setItem('gantry_kit_landed', '1'); track('kit_purchase_landing', {}); }
+  } catch (e) { track('kit_purchase_landing', {}); }
+
+  function $(id) { return document.getElementById(id); }
+  var ORDER_RE = /^cs_(live|test)_[A-Za-z0-9]{10,200}$/;
+  var SOON = 'Arriving shortly, check back on this page';
+  var GATE_ON = !!GATE_URL, LOCK_ON = !GATE_ON && !!(LOCKED && LOCKED.ct);
+
+  /* order reference from Stripe (?order={CHECKOUT_SESSION_ID}), remembered on this browser */
+  var order = null;
+  try {
+    var q = new URLSearchParams(location.search).get('order');
+    if (q && ORDER_RE.test(q)) localStorage.setItem('gantry_ap_order', q);
+    var o = localStorage.getItem('gantry_ap_order');
+    if (o && ORDER_RE.test(o)) order = o;
+  } catch (e) {
+    try { var q2 = new URLSearchParams(location.search).get('order'); if (q2 && ORDER_RE.test(q2)) order = q2; } catch (e2) {}
+  }
+  if (order) { $('orderRef').textContent = 'Order ref ...' + order.slice(-8); $('orderRef').hidden = false; }
+
+  /* links: set one button to a real link, "Arriving shortly", or locked (points to the order check panel) */
+  function setBtn(a, url, note, lock) {
+    var s = a.querySelector('small');
+    a.classList.remove('off', 'lock', 'wait');
+    a.removeAttribute('role'); a.removeAttribute('aria-disabled'); a.removeAttribute('target'); a.removeAttribute('rel');
+    if (url) {
+      if (s) a.removeChild(s);
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      return;
+    }
+    a.classList.add('off');
+    if (lock) { a.classList.add('lock'); a.href = '#gate'; }
+    else { a.removeAttribute('href'); a.setAttribute('role', 'link'); a.setAttribute('aria-disabled', 'true'); if (note !== SOON) a.classList.add('wait'); }
+    if (!s) { s = document.createElement('small'); a.appendChild(s); }
+    s.textContent = note;
+  }
+  var allBtns = Array.prototype.slice.call(document.querySelectorAll('[data-link]'));
+  function isGated(a) { return GATED.indexOf(a.getAttribute('data-link')) >= 0; }
+  function isLocked(a) { return LOCK_ON && LOCKED.keys.indexOf(a.getAttribute('data-link')) >= 0; }
+  var gatedBtns = allBtns.filter(isGated);
+  allBtns.forEach(function (a) {
+    if (GATE_ON && isGated(a)) setBtn(a, '', 'Checking your order...', false);
+    else if (LOCK_ON && isLocked(a)) setBtn(a, '', 'Opening your kit...', false);
+    else setBtn(a, LINKS[a.getAttribute('data-link')] || '', SOON, false);
+    var ev = a.getAttribute('data-ev');
+    a.addEventListener('click', function (e) {
+      if (a.classList.contains('lock')) {
+        e.preventDefault();
+        var g = $('gate'); g.scrollIntoView({ block: 'center', behavior: 'smooth' }); g.focus({ preventScroll: true });
+        return;
+      }
+      if (!ev || a.classList.contains('off')) return;
+      var p = {};
+      if (a.getAttribute('data-kit')) p.kit = a.getAttribute('data-kit');
+      if (a.getAttribute('data-step')) p.step = a.getAttribute('data-step');
+      track(ev, p);
+    });
+  });
+
+  /* ===== order check (only when GATE_URL is set) ===== */
+  var verified = null, timer = null, windowStart = 0, errTries = 0, sentOk = false, sentFail = {};
+
+  /** Calls the web app. fetch first (Apps Script answers with a redirect to googleusercontent.com, which fetch follows);
+      if fetch is blocked, one JSONP try. cb gets the parsed answer, or null when nothing usable came back. */
+  function gateCall(params, cb) {
+    var done = false;
+    function finish(r) { if (done) return; done = true; cb(r && typeof r === 'object' ? r : null); }
+    var qs = Object.keys(params).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
+    function jsonp() {
+      var name = '__gateCb' + Date.now() + Math.floor(Math.random() * 1e6), sc = document.createElement('script');
+      var t = setTimeout(function () { cleanup(); finish(null); }, 15000);
+      function cleanup() { clearTimeout(t); try { delete window[name]; } catch (e) { window[name] = undefined; } if (sc.parentNode) sc.parentNode.removeChild(sc); }
+      window[name] = function (r) { cleanup(); finish(r); };
+      sc.onerror = function () { cleanup(); finish(null); };
+      sc.src = GATE_URL + (GATE_URL.indexOf('?') < 0 ? '?' : '&') + qs + '&callback=' + name;
+      document.head.appendChild(sc);
+    }
+    if (!window.fetch) { jsonp(); return; }
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); finish(null); }, 15000);
+    var opts = { redirect: 'follow', cache: 'no-store', credentials: 'omit' };
+    if (ctl) opts.signal = ctl.signal;
+    var url = GATE_URL;
+    if (params.action === 'resend') { opts.method = 'POST'; opts.body = new URLSearchParams(params); }   // email stays out of the URL
+    else url += (url.indexOf('?') < 0 ? '?' : '&') + qs;
+    fetch(url, opts)
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function (r) { clearTimeout(t); finish(r); }, function () { clearTimeout(t); if (!done) jsonp(); });
+  }
+
+  /** Hero chip and PAID stamp follow what Stripe says: 'paid', 'pending' or 'unknown'. */
+  function hero(mode) {
+    $('topOk').hidden = mode === 'unknown'; $('paidStamp').hidden = mode !== 'paid';
+    $('topOk').classList.toggle('pending', mode === 'pending');
+    $('topOkText').textContent = mode === 'pending' ? 'Payment confirming' : 'Payment received';
+  }
+  /** Shows the order check panel in one state. o.retry / o.form / o.help switch the extra parts on. */
+  function panel(state, title, msg, o) {
+    o = o || {};
+    var g = $('gate'); g.hidden = false; g.setAttribute('data-state', state);
+    $('gateTitle').textContent = title; $('gateMsg').textContent = msg; $('gateMsg').hidden = !msg;
+    $('gateRow').hidden = !o.retry; $('gateForm').hidden = !o.form; $('gateHelp').hidden = !o.help;
+  }
+  function lockAll(note) { gatedBtns.forEach(function (a) { setBtn(a, '', note, true); }); }
+  function fail(reason) { if (!sentFail[reason]) { sentFail[reason] = true; track('kit_gate_fail', { reason: reason }); } }
+  var secs = Math.max(1, Math.round(GATE_RETRY_MS / 1000)) + (GATE_RETRY_MS < 1500 ? ' second' : ' seconds');
+
+  function check(manual) {
+    clearTimeout(timer);
+    if (manual) { windowStart = 0; errTries = 0; }
+    if (manual || !$('gate').getAttribute('data-shown')) panel('checking', 'Checking your order with Stripe...', 'This takes a second or two.');
+    $('gate').setAttribute('data-shown', '1');
+    gateCall({ action: 'verify', order: order }, handle);
+  }
+
+  function handle(r) {
+    if (r && r.ok === true) {
+      verified = order; errTries = 0;
+      var links = r.links || {};
+      allBtns.forEach(function (a) {
+        var k = a.getAttribute('data-link'), u = links[k];
+        var good = typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u);
+        if (isGated(a)) setBtn(a, good ? u : '', SOON, false);
+        else if (good && !LINKS[k]) setBtn(a, u, SOON, false);
+      });
+      var name = String(r.first_name || '').slice(0, 24);
+      hero('paid');
+      panel('ok', 'Order confirmed' + (name ? ', welcome ' + name + '.' : '. Welcome.'),
+        'Your Make my copy buttons are unlocked below. Start with step 2.' + (r.test ? ' (Test order.)' : ''));
+      if (!sentOk) { sentOk = true; track('kit_gate_ok', { test: r.test ? 1 : 0 }); }
+      return;
+    }
+    var reason = (r && r.reason) || 'error';
+    if (reason === 'not_paid') {
+      if (!windowStart) windowStart = Date.now();
+      var more = Date.now() - windowStart < GATE_WINDOW_MS;
+      hero('pending');
+      lockAll('Unlocks when your payment is confirmed');
+      panel('wait', 'Your payment is still being confirmed',
+        more ? 'PayNow can take a minute or two to reach us. This page checks again every ' + secs + ', so you can leave it open.'
+             : 'It is taking longer than usual. If your bank app shows the payment as done, click Check again in a few minutes. The buttons unlock as soon as Stripe confirms it.',
+        { retry: true, help: !more });
+      fail('not_paid');
+      if (more) timer = setTimeout(function () { check(false); }, GATE_RETRY_MS);
+      return;
+    }
+    if (reason === 'not_found' || reason === 'bad_order') {
+      try { if (localStorage.getItem('gantry_ap_order') === order) localStorage.removeItem('gantry_ap_order'); } catch (e) {}
+      $('orderRef').hidden = true;
+      return lost('We could not find a paid order for this link', reason);
+    }
+    if (reason === 'rate_limited') {
+      lockAll('Waiting for your order check');
+      panel('error', 'Please try again a little later', 'This order was checked many times in the last hour. Try again later, or get the link emailed to you.', { retry: true, form: true, help: true });
+      return fail('rate_limited');
+    }
+    errTries++;
+    var again = errTries <= 3;
+    lockAll('Waiting for your order check');
+    panel('error', 'We could not check your order just now',
+      again ? 'Trying again in ' + secs + '. Or get the link emailed to you.' : 'Click Check again in a minute, or get the link emailed to you.',
+      { retry: true, form: true, help: true });
+    fail('error');
+    if (again) timer = setTimeout(function () { check(false); }, GATE_RETRY_MS);
+  }
+
+  function lost(title, reason) {
+    hero('unknown');
+    lockAll('Unlocks with your private kit link');
+    panel('lost', title, 'The Make my copy buttons unlock when this page is opened from your private kit link (the page Stripe opened after you paid). Lost it? Type the email you paid with and we will email it to you.', { form: true, help: true });
+    fail(reason);
+  }
+
+  if (GATE_ON) {
+    $('gateRetry').addEventListener('click', function () { if (order) check(true); });
+    $('gateForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = $('gateEmail').value.trim(), note = $('gateFormMsg'), btn = $('gateSend');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || v.length > 254) { note.textContent = 'Please check the email address.'; $('gateEmail').focus(); return; }
+      btn.disabled = true; note.textContent = 'Sending...';
+      gateCall({ action: 'resend', email: v }, function (r) {
+        btn.disabled = false;
+        if (r && r.ok) note.textContent = 'If that email bought the pack, the link is on its way. Check your inbox (and spam folder) in a few minutes.';
+        else if (r && r.reason === 'bad_email') note.textContent = 'Please check the email address.';
+        else note.textContent = 'We could not send it just now. Please email ' + CONTACT_EMAIL + ' and we will send it.';
+      });
+      track('kit_gate_resend', {});
+    });
+    if (order) check(true);
+    else lost('Unlock your Make my copy buttons', 'no_order');
+  }
+
+  /* ===== private link: the code in ?k= (kept on this browser after it works once) opens the encrypted links ===== */
+  var CODE_RE = /^[A-Za-z0-9]{20,64}$/, code = null;
+  function bytes(t) { var b = atob(t), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function unlock(c) {
+    var S = window.crypto && window.crypto.subtle;
+    if (!S || !window.TextEncoder) return Promise.reject(new Error('old_browser'));
+    return S.digest('SHA-256', new TextEncoder().encode('gantry-autopilot-v1:' + c))
+      .then(function (h) { return S.importKey('raw', h, 'AES-GCM', false, ['decrypt']); })
+      .then(function (k) { return S.decrypt({ name: 'AES-GCM', iv: bytes(LOCKED.iv) }, k, bytes(LOCKED.ct)); })
+      .then(function (p) { return JSON.parse(new TextDecoder().decode(p)); });
+  }
+  function opened(c, links) {
+    code = c;
+    try { localStorage.setItem('gantry_ap_code', c); } catch (e) {}
+    allBtns.forEach(function (a) { if (isLocked(a)) setBtn(a, links[a.getAttribute('data-link')] || '', SOON, false); });
+    hero('paid');
+    panel('ok', 'Your kit is open.', 'The Make my copy buttons below work now. First save this page: copy the link or email it to yourself, just below.');
+    var m = $('mailLink'), url = pageUrl();
+    m.href = 'mailto:?subject=' + encodeURIComponent('My Gantry Autopilot kit page') + '&body=' + encodeURIComponent('My private kit page (only for my own business, please do not share it):\n' + url + '\n\nStuck? Email ' + CONTACT_EMAIL + ' or book the free 20-minute call: ' + LINKS.CALL_URL);
+    m.hidden = false;
+    m.addEventListener('click', function () { track('kit_link_click', { cta: 'email_page_link' }); });
+    track('kit_gate_ok', { mode: 'link' });
+  }
+  function shut(reason) {
+    hero('unknown');
+    [].forEach.call(document.querySelectorAll('.keep'), function (k) { k.hidden = true; });   // saving this address without the code would be no use
+    allBtns.forEach(function (a) { if (isLocked(a)) setBtn(a, '', 'Opens from your private link', true); });
+    if (reason === 'old_browser') panel('error', 'This browser is too old to open your kit', 'Open the same link in an up-to-date Chrome, Edge, Safari or Firefox.', { help: true });
+    else panel('lost', 'Open this page from your private link', 'Your kit opens from the address Stripe took you to right after you paid. Look for it in your bookmarks, your email or your browser history.', { help: true });
+    fail(reason);
+  }
+  function tryCodes(list, i) {
+    if (i >= list.length) return shut(list.length ? 'bad_code' : 'no_code');
+    unlock(list[i]).then(function (links) { opened(list[i], links); }, function (e) {
+      if (e && e.message === 'old_browser') return shut('old_browser');
+      tryCodes(list, i + 1);
+    });
+  }
+  if (LOCK_ON) {
+    var codes = [];
+    try { codes.push(new URLSearchParams(location.search).get('k')); } catch (e) {}
+    try { codes.push(localStorage.getItem('gantry_ap_code')); } catch (e) {}
+    tryCodes(codes.filter(function (c, i, all) { return c && CODE_RE.test(c) && all.indexOf(c) === i; }), 0);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cta]'), function (a) {
+    a.addEventListener('click', function () { track('kit_link_click', { cta: a.getAttribute('data-cta') }); });
+  });
+
+  /* real screenshots replace the drawings when configured */
+  Object.keys(SHOTS).forEach(function (k) {
+    if (!SHOTS[k]) return;
+    var box = document.querySelector('[data-shot="' + k + '"]'); if (!box) return;
+    var f = document.createElement('figure'); f.className = 'fig';
+    var img = document.createElement('img'); img.src = SHOTS[k]; img.loading = 'lazy';
+    img.alt = 'Screenshot: ' + (box.querySelector('h4') ? box.querySelector('h4').textContent : 'Google permission screen');
+    f.appendChild(img); box.parentNode.replaceChild(f, box);
+  });
+
+  /* copy the page link. With the order check on and the order confirmed, the link carries the order code,
+     so it unlocks the copy buttons on any computer; otherwise the plain page address. */
+  function pageUrl() { return location.origin + location.pathname + (code ? '?k=' + code : GATE_ON && verified ? '?order=' + encodeURIComponent(verified) : ''); }
+  var cb = document.getElementById('copyLink');
+  cb.addEventListener('click', function () {
+    var url = pageUrl(), lbl = cb.querySelector('span');
+    function ok() { lbl.textContent = 'Link copied'; setTimeout(function () { lbl.textContent = 'Copy the page link'; }, 2500); }
+    try { navigator.clipboard.writeText(url).then(ok, function () { window.prompt('Copy this link:', url); }); }
+    catch (e) { window.prompt('Copy this link:', url); }
+    track('kit_link_click', { cta: 'copy_page_link' });
+  });
+
+  /* checklist: ticks saved on this browser */
+  var KEY = 'gantry_ap_steps_v1', done = {};
+  try { (JSON.parse(localStorage.getItem(KEY) || '[]') || []).forEach(function (n) { done[n] = true; }); } catch (e) {}
+  var steps = document.querySelectorAll('.step'), total = steps.length;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(Object.keys(done).filter(function (k) { return done[k]; }))); } catch (e) {} }
+  function render() {
+    var n = 0, next = null;
+    Array.prototype.forEach.call(steps, function (li) {
+      var s = li.getAttribute('data-step'), on = !!done[s];
+      li.classList.toggle('done', on);
+      li.querySelector('.tick').setAttribute('aria-pressed', on ? 'true' : 'false');
+      li.querySelector('.done-btn span').textContent = on ? 'Done. Click to undo' : 'Mark step ' + s + ' done';
+      if (on) n++; else if (!next) next = s;
+    });
+    document.getElementById('progN').textContent = n + ' of ' + total;
+    document.getElementById('progBar').style.width = Math.round(n / total * 100) + '%';
+    var nx = document.getElementById('progNext');
+    if (next) { nx.textContent = 'Next: ' + STEP_TITLES[next - 1]; nx.href = '#step-' + next; nx.hidden = false; } else { nx.hidden = true; }
+    document.getElementById('allDone').hidden = n !== total;
+  }
+  function toggle(li) {
+    var s = li.getAttribute('data-step');
+    done[s] = !done[s]; save(); render();
+    if (done[s]) track('kit_step_done', { step: s });
+  }
+  Array.prototype.forEach.call(steps, function (li) {
+    li.querySelector('.tick').addEventListener('click', function () { toggle(li); });
+    li.querySelector('.done-btn').addEventListener('click', function () { toggle(li); });
+  });
+  document.getElementById('resetTicks').addEventListener('click', function () { done = {}; save(); render(); });
+  render();
+})();
+</script>
+</body>
+</html>
