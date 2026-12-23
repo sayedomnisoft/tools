@@ -418,8 +418,8 @@
      Fixed 16:9 box, so nothing moves on click. Not in embed view. Add a page here only once its video is public. */
   var VIDEO_OF = {
     "month-end-close": "rV1L_7qVKog", "month-end-close-scorecard": "rV1L_7qVKog", "december-close-checklist": "rV1L_7qVKog", "three-way-match-guide": "gvABSMIsAL4", "purchase-order-generator": "gvABSMIsAL4", "goods-received-note-generator": "gvABSMIsAL4", "reorder-point-calculator": "ULgEID9NLGQ",
-    "year-end-stock-take-checklist": "atXXbSZclfM", "stock-take-variance-calculator": "atXXbSZclfM", "data-migration-readiness-test": "oO9xoxzPfWM", "system-project-rescue-checklist": "oHW1FsHAKV0", "system-project-parts-checklist": "oHW1FsHAKV0", "make-credit-calculator": "Hb4ka20L8dE", "invoice-chaser": "6SwDvQLBAmc", "wati-free-trial-plan": "3IeY6Y-ihu0", "wati-fit-check": "UJqAuxCqrRQ", "wati-guide": "UJqAuxCqrRQ", "wati-pricing-singapore": "_nHNlhrUkGM", "whatsapp-api-cost-calculator": "9NUsrlCRACI", "jotform-job-sheet": "yupSLVgpF7s"};
-  var VIDEOS = {"rV1L_7qVKog": [104, "Month End Close Process: How to Close in Days, Not Weeks"], "gvABSMIsAL4": [145, "Three Way Matching in Accounts Payable: PO, Goods Received Note and Invoice (Animated)"], "atXXbSZclfM": [325, "Year End Stock Take Procedures: How to Run the Count Step by Step"],
+    "year-end-stock-take-checklist": "atXXbSZclfM", "stock-take-variance-calculator": "atXXbSZclfM", "data-migration-readiness-test": "oO9xoxzPfWM", "system-project-rescue-checklist": "oHW1FsHAKV0", "system-project-parts-checklist": "oHW1FsHAKV0", "make-credit-calculator": "uVzDmgP0MlA", "make-templates": "uVzDmgP0MlA", "invoice-chaser": "6SwDvQLBAmc", "wati-free-trial-plan": "3IeY6Y-ihu0", "wati-fit-check": "UJqAuxCqrRQ", "wati-guide": "UJqAuxCqrRQ", "wati-pricing-singapore": "_nHNlhrUkGM", "whatsapp-api-cost-calculator": "9NUsrlCRACI", "jotform-job-sheet": "yupSLVgpF7s"};
+  var VIDEOS = {"uVzDmgP0MlA": [614, "Make.com Tutorial for Beginners: Build 3 Automations (Free Templates)"], "rV1L_7qVKog": [104, "Month End Close Process: How to Close in Days, Not Weeks"], "gvABSMIsAL4": [145, "Three Way Matching in Accounts Payable: PO, Goods Received Note and Invoice (Animated)"], "atXXbSZclfM": [325, "Year End Stock Take Procedures: How to Run the Count Step by Step"],
     "ULgEID9NLGQ": [168, "Reorder Point Formula: With Safety Stock, Worked Example"], "oO9xoxzPfWM": [111, "ERP Data Migration Checklist: Why Master Data Comes First (16,000 Products)"], "oHW1FsHAKV0": [122, "Why ERP Projects Stall: The 3 Boring Parts Nobody Owns (Animated Explainer)"], "Hb4ka20L8dE": [129, "Make.com Free Plan Limits 2026: What 1,000 Credits Really Get You (Animated Guide)"], "6SwDvQLBAmc": [111, "Xero Overdue Invoice Reminders, Automated at 7, 14 and 30 Days: 5 Steps (Make.com)"], "3IeY6Y-ihu0": [114, "WATI Free Trial (7 Days): What You Can Test Each Day and What Needs a Paid Plan"], "UJqAuxCqrRQ": [138, "WhatsApp Business API vs WhatsApp Business App: Which Do You Need? (Animated Guide)"], "_nHNlhrUkGM": [146, "WATI Pricing 2026 Explained: Plan Fee vs WhatsApp Message Charges (Singapore)"], "9NUsrlCRACI": [97, "WhatsApp Business API Pricing 2026 in Singapore: 300 Order Updates + 1 Promotion, Priced"], "yupSLVgpF7s": [122, "Jotform Work Order Form: Make One on the Free Plan"]};
   function videoBox() {
     var id = VIDEO_OF[path]; if (!id || SKIP || FRAMED || EMBED || $('gt-video-box') || !VIDEOS[id]) return;
@@ -467,7 +467,7 @@
     if (!stop) stop = $('gt-foot');
     if (stop && stop.parentNode && (stop.compareDocumentPosition(d) & 4)) stop.parentNode.insertBefore(d, stop);
   }
-  var VIDEO_AFTER = { 'year-end-stock-take-checklist': '.kt-steps' };
+  var VIDEO_AFTER = { 'year-end-stock-take-checklist': '.kt-steps', 'make-templates': '.mt-get + .disc' };
 
   function init() { if (EMBED) { embedMode(); return; } header(); trust(); reviewCard(); embedBox(); videoBox(); autoAttach(); pending(); tidy(); }
   window.GantryLadder = { render: render, trust: trust };
