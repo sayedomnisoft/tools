@@ -86,6 +86,10 @@ p, li { text-wrap: pretty; }
 .ico { width: 20px; height: 20px; flex: none; }
 
 /* ---------- top bar ---------- */
+.free-first { margin: 0; padding: 9px 0; background: var(--blue-wash, #eef2fd); font: 600 14.5px/1.4 var(--font); color: var(--ink); text-align: center; }
+.free-first[hidden] { display: none; }
+.free-first .wrap { display: block; }
+.free-first a { color: var(--blue); font-weight: 800; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
 .mark { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 800; font-size: 17px; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
 .mark svg { width: 24px; height: 24px; }
@@ -572,6 +576,7 @@ section.s { padding-top: 76px; padding-bottom: 76px; }
   </a>
   <a class="top-buy" href="#get" data-cta="top"><span>Autopilot Pack</span><b>S$17</b></a>
 </header>
+<p class="free-first" id="freeFirst" hidden><span class="wrap">Came for a free tool? <a href="https://tools.gantry.work/" data-cta="free-first">All the free tools are here</a></span></p>
 
 <main>
 <!-- ================= HERO ================= -->
@@ -1132,6 +1137,8 @@ var VIDEO_CAPTIONS = '';
   var src = (function () { try { var q = new URLSearchParams(location.search); return (q.get('utm_source') || q.get('from') || (document.referrer ? new URL(document.referrer).hostname : 'direct')).slice(0, 60); } catch (e) { return 'unknown'; } })();
   track('kit_page_view', { source: src });
 
+  // Profile visitors (link in bio) may have been promised a free tool in a post: show them the way first.
+  try { if (new URLSearchParams(location.search).get('utm_medium') === 'bio') document.getElementById('freeFirst').hidden = false; } catch (e) {}
   // The channel goes to Stripe as client_reference_id, so each order shows where the buyer came from (e.g. tiktok_bio_autopilot).
   var ref = (function () {
     var p = [];
