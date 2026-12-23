@@ -79,7 +79,9 @@
       '.gt-li-after{margin:14px 0 4px}.gt-li-after ~ .gt-li-after{display:none}' +
       '.gt-li-wrap{margin-top:24px;margin-bottom:32px}.gt-li-wrap .gt-li{max-width:760px;margin:0 auto}' +
       'a.gt-hc,a.gt-hc:visited{display:block;margin:12px 0 0;padding:6px 0;font-size:14.5px;line-height:1.45;font-weight:600;color:#1f3fbf;text-decoration:underline;text-underline-offset:3px}' +
-      'body:has(#bookedPanel:not([hidden])) .gt-li-wrap{display:none}@media print{.gt-li,a.gt-hc{display:none!important}}';
+      'a.gt-ap,a.gt-ap:visited{display:block;margin:14px 0 0;padding:12px 14px;border:1px solid #e3d36b;border-radius:12px;background:#fbf1b0;color:#141b3d;font:400 15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;text-align:left;text-decoration:none}' +
+      'a.gt-ap em{display:block;margin-top:4px;font-style:normal;font-weight:700;color:#1f3fbf}a.gt-ap:hover em{text-decoration:underline}' +
+      'body:has(#bookedPanel:not([hidden])) .gt-li-wrap{display:none}@media print{.gt-li,a.gt-hc,a.gt-ap{display:none!important}}';
     document.head.appendChild(st);
   }
   var IN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
@@ -93,6 +95,25 @@
     if (path === 'health-check') return '';
     return '<a class="gt-hc" data-k="health" href="/health-check/?utm_source=tools&amp;utm_medium=' + encodeURIComponent(path) + '&amp;utm_campaign=tool_ladder">Which process is leaking the most? Take the 60-second Health Check</a>';
   }
+  /* 23 Dec 2026: on the late-payment, payroll and stock tools this spot offers the paid Autopilot Pack (S$17) in place of the
+     Health Check link; utm_medium carries the tool, and the sales page passes it to Stripe with the order. */
+  var AP_TEXT = {
+    cash: ['Doing this again next month?', 'A Google Sheet can send the reminders at 9:00 every morning, until you tick Paid.'],
+    pay: ['Every person, every month?', 'A Google Sheet can work out CPF and overtime, then email each payslip.'],
+    leave: ['Tracking this for the whole team?', 'A Google Sheet can keep every leave balance and work out each payslip.'],
+    stock: ['Want to know before it runs out?', 'A Google Sheet can take each order off your stock and email you what is low.']
+  };
+  var AP_TOOLS = {
+    'invoice-chaser': 'cash', 'ar-aging-report': 'cash', 'dso-calculator': 'cash', 'invoice-due-date-calculator': 'cash', 'statement-of-account-generator': 'cash', 'invoice-generator': 'cash',
+    'payslip-generator-singapore': 'pay', 'overtime-calculator-singapore': 'pay', 'timesheet-calculator': 'pay', 'annual-leave-calculator-singapore': 'leave', 'sick-leave-calculator-singapore': 'leave',
+    'reorder-point-calculator': 'stock', 'stock-take-variance-calculator': 'stock', 'purchase-order-generator': 'stock'
+  };
+  function apLink() {
+    var t = AP_TEXT[AP_TOOLS[path]]; if (!t) return '';
+    liStyle();
+    return '<a class="gt-ap noprint" data-k="autopilot" href="/autopilot/?utm_source=tools&amp;utm_medium=' + encodeURIComponent(path) + '&amp;utm_campaign=autopilot"><b>' + t[0] + '</b> ' + t[1] + '<em>The Autopilot Pack, S$17 once &rarr;</em></a>';
+  }
+  function nextLink() { return apLink() || hcLink(); }
   /* the review pages: one card near the booking step, visible before anything is booked */
   var REVIEW_SPOT = { 'review': ['section[aria-labelledby="callH"]', 1], 'review-call': ['section.book-wrap', 1], 'review-video': ['section.zone-sec', 1], 'review-tools': ['section.tools-sec', 0] };
   function reviewCard() {
@@ -190,16 +211,16 @@
       '<a class="ls ls-call" data-k="call" href="' + curl + '">Book the free 20 minutes ' + ARROW + '</a>' +
       liCard('result') +
       '<div class="ls-alt"><button type="button" class="ls ls-email" data-k="email">' + MAIL + '<span>Email me this result + the 1-page fix plan</span></button>' +
-      '<a class="ls" data-k="video" href="' + vurl + '">' + PLAY + '<span>Get a 2-minute video on this number</span></a></div></div>' + hcLink() +
+      '<a class="ls" data-k="video" href="' + vurl + '">' + PLAY + '<span>Get a 2-minute video on this number</span></a></div></div>' + nextLink() +
       '<div class="ladder-form" hidden><iframe data-tally-src="' + tallySrc(result) + '" loading="lazy" title="Email me this result" style="width:100%;border:0;min-height:300px;background:#fff;border-radius:12px"></iframe>' +
       '<p class="ladder-thanks" hidden><b>Sent.</b> Your result and the one-page fix plan are on their way. If you would rather talk it through, the booking button above still works.</p></div>' +
-      '<p class="ladder-note">All free. Nothing you typed is sent; the email form carries only your address, your company and the headline result.</p>';
+      '<p class="ladder-note">' + (AP_TOOLS[path] ? 'All free except the Autopilot Pack. ' : 'All free. ') + 'Nothing you typed is sent; the email form carries only your address, your company and the headline result.</p>';
     var form = host.querySelector('.ladder-form'), frame = host.querySelector('iframe');
     host.querySelector('.ls-email').addEventListener('click', function () {
       var open = form.hidden; form.hidden = !open;
       if (open) { loadTally(frame); ev('result_email_open', { result_band: result.slice(0, 60) }); setTimeout(function () { try { form.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }, 150); }
     });
-    host.querySelectorAll('a.ls, a.gt-hc').forEach(function (a) { a.addEventListener('click', function () { ev('ladder_click', { step: a.getAttribute('data-k'), result_band: result.slice(0, 60) }); }); });
+    host.querySelectorAll('a.ls, a.gt-hc, a.gt-ap').forEach(function (a) { a.addEventListener('click', function () { ev('ladder_click', { step: a.getAttribute('data-k'), result_band: result.slice(0, 60) }); }); });
     track(host.querySelector('.ls-call'), 'tool_ladder');
     if (first) ev('ladder_shown', { result_band: result.slice(0, 60) });
     host._gantryResult = result;
@@ -214,9 +235,9 @@
     var toOwn = own ? '<a class="ls" data-k="kit" href="#' + (own.id || (own.id = 'gt-own-kit')) + '">' + MAIL + '<span>Get the free kit for this</span></a>' : '';
     var slot = fk && !own ? '<div class="kc-slot"></div>' : '';
     host.innerHTML = '<p class="ladder-fix">' + esc(o.fix) + '</p>' +
-      (high ? '<div class="ladder-steps">' + call + liCard('result') + '<div class="ls-alt">' + (toOwn || video) + (toOwn ? video : '') + '</div></div>' + hcLink() + (slot ? '<p class="ladder-or">Or start with the free kit</p>' + slot : '')
-            : slot + '<div class="ladder-steps ladder-after-kit"><div class="ls-alt">' + call + video + '</div>' + liCard('result') + toOwn + '</div>' + hcLink()) +
-      '<p class="ladder-note">All free. Nothing you typed is sent. The kit form carries only your name, work email, company and the headline result.</p>';
+      (high ? '<div class="ladder-steps">' + call + liCard('result') + '<div class="ls-alt">' + (toOwn || video) + (toOwn ? video : '') + '</div></div>' + nextLink() + (slot ? '<p class="ladder-or">Or start with the free kit</p>' + slot : '')
+            : slot + '<div class="ladder-steps ladder-after-kit"><div class="ls-alt">' + call + video + '</div>' + liCard('result') + toOwn + '</div>' + nextLink()) +
+      '<p class="ladder-note">' + (AP_TOOLS[path] ? 'All free except the Autopilot Pack. ' : 'All free. ') + 'Nothing you typed is sent. The kit form carries only your name, work email, company and the headline result.</p>';
     if (slot) {
       var s = host.querySelector('.kc-slot'), box = keep || kitBox(fk);
       box.setAttribute('data-result', String(result || '').slice(0, 120));
@@ -224,7 +245,7 @@
       ensureKits();
       offerShown(fk, 'ladder');
     }
-    host.querySelectorAll('a.ls, a.gt-hc').forEach(function (a) {
+    host.querySelectorAll('a.ls, a.gt-hc, a.gt-ap').forEach(function (a) {
       a.addEventListener('click', function (e) {
         var k = a.getAttribute('data-k');
         ev('ladder_click', { step: k, result_band: String(result).slice(0, 60) });
@@ -299,7 +320,7 @@
     var book = bookCard(); after.appendChild(book);
     /* 22 Dec 2026: a tool without a result ladder (reports, document makers, guides) gets the Connect card right after the booking card */
     if (!$('ladder') && !$('result') && !$('results')) {
-      var li = document.createElement('div'); li.className = 'gt-li-after noprint'; li.innerHTML = liCard('result') + hcLink(); after.appendChild(li);
+      var li = document.createElement('div'); li.className = 'gt-li-after noprint'; li.innerHTML = liCard('result') + nextLink(); after.appendChild(li);
       var who = book.querySelector('.gt-b-who'); if (who) who.parentNode.removeChild(who);   /* one photo of Sayed is enough */
     }
     var move = function (sel) { kids(card, sel).forEach(function (el) { after.appendChild(el); }); };
