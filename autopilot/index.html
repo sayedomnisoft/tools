@@ -1132,6 +1132,19 @@ var VIDEO_CAPTIONS = '';
   var src = (function () { try { var q = new URLSearchParams(location.search); return (q.get('utm_source') || q.get('from') || (document.referrer ? new URL(document.referrer).hostname : 'direct')).slice(0, 60); } catch (e) { return 'unknown'; } })();
   track('kit_page_view', { source: src });
 
+  // The channel goes to Stripe as client_reference_id, so each order shows where the buyer came from (e.g. tiktok_bio_autopilot).
+  var ref = (function () {
+    var p = [];
+    try {
+      if (localStorage.getItem('gantry_optout')) return 'direct';
+      var q = new URLSearchParams(location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (q.get(k)) p.push(q.get(k)); });
+      if (!p.length && document.referrer) { var r = new URL(document.referrer); p.push(r.hostname === location.hostname ? 'tools' + r.pathname.replace(/\.html$/, '') : r.hostname); }
+      if (!p.length || /^tools/.test(p[0])) { var o = JSON.parse(localStorage.getItem('gantry_src') || 'null'); if (o && o.s && Date.now() - o.t < 30 * 864e5) p.push('from-' + o.s); }
+    } catch (e) {}
+    return (p.join('_').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/-+(?=_|$)/g, '').slice(0, 150)) || 'direct';
+  })();
+
   /* ----- buy buttons ----- */
   var live = !!CHECKOUT_URL;
   var payhip = live && (CHECKOUT_URL.match(/payhip\.com\/b\/([A-Za-z0-9]+)/) || [])[1];
@@ -1140,7 +1153,7 @@ var VIDEO_CAPTIONS = '';
   Array.prototype.forEach.call(buys, function (a) {
     var label = a.querySelector('[data-label]');
     if (live) {
-      a.href = CHECKOUT_URL;
+      a.href = CHECKOUT_URL + (payhip ? '' : '?client_reference_id=' + ref);
       a.setAttribute('data-state', 'buy');
       if (label) label.textContent = a.getAttribute('data-buy') === 'sticky' ? 'Get the pack' : 'Get the Autopilot Pack';
       if (payhip) { a.classList.add('payhip-buy-button'); a.setAttribute('data-product', payhip); a.setAttribute('data-theme', 'none'); }
