@@ -78,6 +78,14 @@
   .re-aff-k { display: inline-block; margin-bottom: 6px; padding: 3px 8px; border-radius: 999px; background: var(--canary); color: #3a3420; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; }
   .re-aff a { font-weight: 700; white-space: nowrap; }
   p.re-aff-d { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+  a.ap-strip, a.ap-strip:visited { display: flex; align-items: center; justify-content: space-between; gap: 10px 22px; margin: 0 0 28px; padding: 14px 18px; border-radius: 14px; background: var(--canary); border: 1px solid var(--canary-line); color: var(--ink); text-decoration: none; font: 400 15.5px/1.45 var(--font); transition: transform .2s, box-shadow .2s; }
+  a.ap-strip b { display: block; font-size: 16.5px; font-weight: 800; }
+  a.ap-strip em { flex: none; font-style: normal; font-weight: 800; color: var(--blue); }
+  a.ap-strip:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -14px rgba(20,27,61,.45); }
+  .r-entry a.ap-strip { display: block; margin: 16px 0 0; }
+  .r-entry a.ap-strip em { display: block; margin-top: 6px; }
+  @media (max-width: 620px) { a.ap-strip, a.ap-strip:visited { display: block; margin-bottom: 24px; } a.ap-strip em { display: block; margin-top: 8px; } }
+  @media print { a.ap-strip { display: none !important; } }
   .re-share { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-3); }
   .re-share span { overflow-wrap: anywhere; }
   .re-copy { display: none; flex: none; min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font: 600 13.5px/1 var(--font); cursor: pointer; }
@@ -141,7 +149,7 @@
   <h2 class="r-h">The steps</h2>
   <ol class="re-ol"><li>The four habits WhatsApp lists: modified apps such as GB WhatsApp, bulk or automated messages, messaging people who asked you to stop, and broadcasts so frequent that people report you.</li><li>Already banned: tap Request review in the app.</li><li>WhatsApp says most reviews finish within 24 hours, and only WhatsApp can lift a ban.</li></ol><p class="re-src">Source: WhatsApp Help Center, checked November 2026.</p>
   <a class="re-tool" href="/wati-fit-check.html" data-r-tool="wati-fit-check"><span class="re-tool-k">Free tool</span><span class="re-tool-n">Shared WhatsApp Inbox Check</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  
+  <a class="ap-strip" href="/autopilot/?utm_source=tools&amp;utm_medium=r-23&amp;utm_campaign=autopilot" data-gtcta="autopilot_r"><span><b>Want it to run by itself?</b>Three Google Sheets chase late payers, work out payslips and watch your stock. S$17 once.</span><em>Start your automation journey&nbsp;&rarr;</em></a>
   <div class="re-share"><span>tools.gantry.work/r/23</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/23">Copy link</button></div>
   <nav class="r-nav" aria-label="More entries"><a href="/r/22/">&larr; No. 22</a><a href="/r/24/">No. 24 &rarr;</a></nav>
 </main>

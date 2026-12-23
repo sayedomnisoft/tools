@@ -78,6 +78,14 @@
   .re-aff-k { display: inline-block; margin-bottom: 6px; padding: 3px 8px; border-radius: 999px; background: var(--canary); color: #3a3420; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; }
   .re-aff a { font-weight: 700; white-space: nowrap; }
   p.re-aff-d { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+  a.ap-strip, a.ap-strip:visited { display: flex; align-items: center; justify-content: space-between; gap: 10px 22px; margin: 0 0 28px; padding: 14px 18px; border-radius: 14px; background: var(--canary); border: 1px solid var(--canary-line); color: var(--ink); text-decoration: none; font: 400 15.5px/1.45 var(--font); transition: transform .2s, box-shadow .2s; }
+  a.ap-strip b { display: block; font-size: 16.5px; font-weight: 800; }
+  a.ap-strip em { flex: none; font-style: normal; font-weight: 800; color: var(--blue); }
+  a.ap-strip:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -14px rgba(20,27,61,.45); }
+  .r-entry a.ap-strip { display: block; margin: 16px 0 0; }
+  .r-entry a.ap-strip em { display: block; margin-top: 6px; }
+  @media (max-width: 620px) { a.ap-strip, a.ap-strip:visited { display: block; margin-bottom: 24px; } a.ap-strip em { display: block; margin-top: 8px; } }
+  @media print { a.ap-strip { display: none !important; } }
   .re-share { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-3); }
   .re-share span { overflow-wrap: anywhere; }
   .re-copy { display: none; flex: none; min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font: 600 13.5px/1 var(--font); cursor: pointer; }
@@ -141,7 +149,7 @@
   <h2 class="r-h">The steps</h2>
   <ol class="re-ol"><li>Growth is S$119 a month, billed annually, for three users.</li><li>Pro is S$329 a month for five users. Extra users are S$35 each.</li><li>Template messages are charged on top, per message.</li></ol><p class="re-src">Source: wati.io/pricing and Meta, read 20 Nov 2026. Prices change: the calculator shows the date it was last checked.</p>
   <a class="re-tool" href="/wati-pricing-singapore.html" data-r-tool="wati-pricing-singapore"><span class="re-tool-k">Free tool</span><span class="re-tool-n">WATI Pricing Calculator (Singapore)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <p class="re-kit"><b>Kit:</b> The WATI 7-Day Trial Kit, offered on the tool page. Free, sent by email if you want it.</p><div class="re-aff"><span class="re-aff-k">Affiliate</span><p>WATI&#x27;s 7-day free trial runs on your own number. <a href="https://tools.gantry.work/go/?u=https%3A%2F%2Faffiliates.wati.io%2Fgantry-trial%3Fsid1%3Dtools-r-5" target="_blank" rel="sponsored noopener" data-r-aff="wati">See the 7-day trial on WATI&#x27;s site</a></p><p class="re-aff-d">Affiliate link: The Gantry may earn a commission if you sign up, at no extra cost to you.</p></div>
+  <p class="re-kit"><b>Kit:</b> The WATI 7-Day Trial Kit, offered on the tool page. Free, sent by email if you want it.</p><div class="re-aff"><span class="re-aff-k">Affiliate</span><p>WATI&#x27;s 7-day free trial runs on your own number. <a href="https://tools.gantry.work/go/?u=https%3A%2F%2Faffiliates.wati.io%2Fgantry-trial%3Fsid1%3Dtools-r-5" target="_blank" rel="sponsored noopener" data-r-aff="wati">See the 7-day trial on WATI&#x27;s site</a></p><p class="re-aff-d">Affiliate link: The Gantry may earn a commission if you sign up, at no extra cost to you.</p></div><a class="ap-strip" href="/autopilot/?utm_source=tools&amp;utm_medium=r-5&amp;utm_campaign=autopilot" data-gtcta="autopilot_r"><span><b>Want it to run by itself?</b>Three Google Sheets chase late payers, work out payslips and watch your stock. S$17 once.</span><em>Start your automation journey&nbsp;&rarr;</em></a>
   <div class="re-share"><span>tools.gantry.work/r/5</span><button type="button" class="re-copy" data-url="https://tools.gantry.work/r/5">Copy link</button></div>
   <nav class="r-nav" aria-label="More entries"><a href="/r/4/">&larr; No. 4</a><a href="/r/6/">No. 6 &rarr;</a></nav>
 </main>
