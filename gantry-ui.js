@@ -98,7 +98,7 @@
   /* 23 Dec 2026: on the late-payment, payroll and stock tools this spot offers the paid Autopilot Pack (S$17) in place of the
      Health Check link; utm_medium carries the tool, and the sales page passes it to Stripe with the order. */
   var AP_TEXT = {
-    cash: ['Doing this again next month?', 'A Google Sheet can send the reminders at 9:00 every morning, until you record the payment.'],
+    cash: ['Doing this again next month?', 'A Google Sheet can send the reminders every morning, until you record the payment.'],
     pay: ['Every person, every month?', 'A Google Sheet can work out CPF and overtime, then email each payslip.'],
     leave: ['Tracking this for the whole team?', 'A Google Sheet can keep every leave balance and work out each payslip.'],
     stock: ['Want to know before it runs out?', 'A Google Sheet can take each order off your stock and email you what is low.']
