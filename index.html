@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- 23 Dec 2026: the Instagram bio link can only be edited in the phone app, so its visitors are sent on to the Autopilot Pack here. Keep on rebuilds. -->
 <script>try{var q=new URLSearchParams(location.search);if(q.get('utm_source')==='instagram'&&q.get('utm_campaign')==='bio')location.replace('/autopilot/?utm_source=instagram&utm_medium=bio&utm_campaign=autopilot')}catch(e){}</script>
+<script>/* Pinterest shows one tappable link on a profile and it can only be this home page: send those visitors to the kit, once per visit. Pins carry their own address and are not touched. */
+try{var r=document.referrer,h=r?new URL(r).hostname:'',a=/\[Pinterest\//.test(navigator.userAgent);if(!location.search&&!location.hash&&(/(^|\.)pinterest\.[a-z.]+$/.test(h)||(a&&!r))&&!sessionStorage.getItem('pinfwd')){sessionStorage.setItem('pinfwd','1');location.replace('/autopilot/?utm_source=pinterest&utm_medium=bio&utm_campaign=autopilot')}}catch(e){}</script>
 <title>Free Business Tools and Calculators for Singapore SMEs | Gantry</title>
 <meta name="description" content="Free calculators, document generators and guides for Singapore SMEs: late payments, stock, job costs, margins, payroll, GST, grants, InvoiceNow and WhatsApp.">
 <meta property="og:title" content="Free Business Tools & Calculators for Small Businesses">
