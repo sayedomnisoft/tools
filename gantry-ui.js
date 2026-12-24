@@ -95,25 +95,13 @@
     if (path === 'health-check') return '';
     return '<a class="gt-hc" data-k="health" href="/health-check/?utm_source=tools&amp;utm_medium=' + encodeURIComponent(path) + '&amp;utm_campaign=tool_ladder">Which process is leaking the most? Take the 60-second Health Check</a>';
   }
-  /* 23 Dec 2026: on the late-payment, payroll and stock tools this spot offers the paid Autopilot Pack (S$17) in place of the
-     Health Check link; utm_medium carries the tool, and the sales page passes it to Stripe with the order. */
-  var AP_TEXT = {
-    cash: ['Doing this again next month?', 'A Google Sheet can send the reminders every morning, until you record the payment.'],
-    pay: ['Every person, every month?', 'A Google Sheet can work out CPF and overtime, then email each payslip.'],
-    leave: ['Tracking this for the whole team?', 'A Google Sheet can keep every leave balance and work out each payslip.'],
-    stock: ['Want to know before it runs out?', 'A Google Sheet can take each order off your stock and email you what is low.']
-  };
+  /* The tools whose next step is the paid Autopilot Pack (S$17): its card stands above the booking card there (section 7). */
   var AP_TOOLS = {
     'invoice-chaser': 'cash', 'ar-aging-report': 'cash', 'dso-calculator': 'cash', 'invoice-due-date-calculator': 'cash', 'statement-of-account-generator': 'cash', 'invoice-generator': 'cash',
     'payslip-generator-singapore': 'pay', 'overtime-calculator-singapore': 'pay', 'timesheet-calculator': 'pay', 'annual-leave-calculator-singapore': 'leave', 'sick-leave-calculator-singapore': 'leave',
     'reorder-point-calculator': 'stock', 'stock-take-variance-calculator': 'stock', 'purchase-order-generator': 'stock'
   };
-  function apLink() {
-    var t = AP_TEXT[AP_TOOLS[path]]; if (!t) return '';
-    liStyle();
-    return '<a class="gt-ap noprint" data-k="autopilot" href="/autopilot/?utm_source=tools&amp;utm_medium=' + encodeURIComponent(path) + '&amp;utm_campaign=autopilot"><b>' + t[0] + '</b> ' + t[1] + '<em>The Autopilot Pack, S$17 once &rarr;</em></a>';
-  }
-  function nextLink() { return apLink() || hcLink(); }
+  function nextLink() { return kitTheme() && AP_TOOLS[path] ? '' : hcLink(); }   /* 24 Dec 2026: the kit now has its own card right under the tool (section 7) */
   /* the review pages: one card near the booking step, visible before anything is booked */
   var REVIEW_SPOT = { 'review': ['section[aria-labelledby="callH"]', 1], 'review-call': ['section.book-wrap', 1], 'review-video': ['section.zone-sec', 1], 'review-tools': ['section.tools-sec', 0] };
   function reviewCard() {
@@ -214,7 +202,7 @@
       '<a class="ls" data-k="video" href="' + vurl + '">' + PLAY + '<span>Get a 2-minute video on this number</span></a></div></div>' + nextLink() +
       '<div class="ladder-form" hidden><iframe data-tally-src="' + tallySrc(result) + '" loading="lazy" title="Email me this result" style="width:100%;border:0;min-height:300px;background:#fff;border-radius:12px"></iframe>' +
       '<p class="ladder-thanks" hidden><b>Sent.</b> Your result and the one-page fix plan are on their way. If you would rather talk it through, the booking button above still works.</p></div>' +
-      '<p class="ladder-note">' + (AP_TOOLS[path] ? 'All free except the Autopilot Pack. ' : 'All free. ') + 'Nothing you typed is sent; the email form carries only your address, your company and the headline result.</p>';
+      '<p class="ladder-note">' + 'All free. ' + 'Nothing you typed is sent; the email form carries only your address, your company and the headline result.</p>';
     var form = host.querySelector('.ladder-form'), frame = host.querySelector('iframe');
     host.querySelector('.ls-email').addEventListener('click', function () {
       var open = form.hidden; form.hidden = !open;
@@ -237,7 +225,7 @@
     host.innerHTML = '<p class="ladder-fix">' + esc(o.fix) + '</p>' +
       (high ? '<div class="ladder-steps">' + call + liCard('result') + '<div class="ls-alt">' + (toOwn || video) + (toOwn ? video : '') + '</div></div>' + nextLink() + (slot ? '<p class="ladder-or">Or start with the free kit</p>' + slot : '')
             : slot + '<div class="ladder-steps ladder-after-kit"><div class="ls-alt">' + call + video + '</div>' + liCard('result') + toOwn + '</div>' + nextLink()) +
-      '<p class="ladder-note">' + (AP_TOOLS[path] ? 'All free except the Autopilot Pack. ' : 'All free. ') + 'Nothing you typed is sent. The kit form carries only your name, work email, company and the headline result.</p>';
+      '<p class="ladder-note">' + 'All free. ' + 'Nothing you typed is sent. The kit form carries only your name, work email, company and the headline result.</p>';
     if (slot) {
       var s = host.querySelector('.kc-slot'), box = keep || kitBox(fk);
       box.setAttribute('data-result', String(result || '').slice(0, 120));
@@ -412,6 +400,122 @@
   }
 
 
+  /* ---- 7. The Autopilot Pack: easy to find, never in the way (24 Dec 2026, asked for by Sayed) ----
+     a. a small yellow button in the header of every page, b. ONE card with an example sheet that does its job once when it scrolls
+     into view, c. on the home page a live example in the yellow strip and one line under the matching topics. No pop-up, no bar.
+     What may be said: growth2026/product_s17/kit_card/RULE_AND_FACTS.md. The sales page passes the utm words to Stripe with the order.
+     GA4: kit_offer_view, kit_offer_click {place: header | card | strip | topic, theme}. */
+  var KIT = {
+    cash: { h: 'Or let a sheet do the chasing', p: 'It checks every invoice each morning and emails the reminder from your own Gmail: friendly, then firm, then final. It stops when you record the payment.',
+      bar: ['Invoices', 'Every morning'], wait: 'Checking', rows: [['Kopi Corner', '3 days late'], ['Lim Renovation', '14 days late'], ['Tan Bros Trading', '30 days late']],
+      go: [[500, 0, 'Friendly email sent', 'f'], [1100, 1, 'Firm email sent', 'm'], [1700, 2, 'Final email sent', 'x'], [3700, 0, 'Paid, reminders stop', 'ok']] },
+    pay: { h: 'Or let a sheet do the payslips', p: 'It works out overtime, leave and CPF at the 2027 rates. You approve, and each person gets a PDF payslip by email. It is a calculation aid, so check CPF against the CPF Board\'s calculator.',
+      bar: ['January payroll', 'Approved by you'], wait: 'Ready', rows: [['Cook', '12 h overtime'], ['Cashier', '2 days of leave'], ['Driver', 'Basic pay']],
+      go: [[600, 0, 'Payslip emailed', 'ok'], [1200, 1, 'Payslip emailed', 'ok'], [1800, 2, 'Payslip emailed', 'ok']] },
+    stock: { h: 'Or let a sheet watch the shelf', p: 'Each order from your order form comes off your stock by itself. Every morning you get an email of what is low and how much to order. One click makes the purchase order.',
+      bar: ['Stock', 'Every morning'], wait: 'Checking', rows: [['Oat milk 1L', '4 left'], ['Paper cups 12oz', '150 left'], ['Arabica beans 1kg', '2 left']],
+      go: [[500, 0, 'Low, in your email', 'm'], [1100, 1, 'Low, in your email', 'm'], [1700, 2, 'Low, in your email', 'm'], [3500, 0, 'Order sent by you', 'ok']] },
+    wa: { h: 'Only chasing payments on WhatsApp?', p: 'A Google Sheet lists who is late and writes each message for you. You press send. The reminder emails go out by themselves.',
+      bar: ['Invoices', 'WhatsApp'], wait: 'Writing', rows: [['Kopi Corner', '3 days late'], ['Lim Renovation', '14 days late'], ['Tan Bros Trading', '30 days late']],
+      go: [[500, 0, 'Message ready', 'f'], [1100, 1, 'Message ready', 'f'], [1700, 2, 'Message ready', 'f'], [3300, 0, 'Sent by you', 'ok']] },
+    any: { h: 'Doing the same admin every month?', p: 'Three Google Sheets can take over the repeat jobs: chase late payers, work out payslips and watch your stock. They run on a free Gmail account.',
+      bar: ['Your three sheets', 'On autopilot'], wait: 'Checking', rows: [['Late payers', '3 invoices'], ['Payslips', '6 people'], ['Low stock', '3 items']],
+      go: [[600, 0, 'Reminders emailed', 'ok'], [1300, 1, 'Payslips emailed', 'ok'], [2000, 2, 'List emailed to you', 'ok']] }
+  };
+  KIT.leave = { h: 'Or let a sheet keep the leave', p: 'Staff ask for leave on a form and you press approve. The sheet keeps every balance and works out each payslip. It is a calculation aid, so check CPF against the CPF Board\'s calculator.', bar: KIT.pay.bar, wait: KIT.pay.wait, rows: KIT.pay.rows, go: KIT.pay.go };
+  KIT.erp = { h: 'Not ready for a new system yet?', p: 'Three Google Sheets can cover late payers, payslips and low stock in the meantime. They run on a free Gmail account, with no monthly fee.', bar: KIT.any.bar, wait: KIT.any.wait, rows: KIT.any.rows, go: KIT.any.go };
+  function kitTheme() {
+    if (AP_TOOLS[path]) return AP_TOOLS[path];
+    if (/^(receipt|quotation)-generator$|^get-paid-kit$|^statutory-demand|^13-week/.test(path)) return 'cash';
+    if (/^notice-period|^singapore-public-holidays|^cpf-/.test(path)) return 'pay';
+    if (/slow-moving|obsolete-stock|stock-take|goods-received|delivery-order|landed-cost|marketplace-payout|three-way-match|restaurant-margin/.test(path)) return 'stock';
+    if (/^wati|^whatsapp/.test(path)) return 'wa';
+    if (/erp|system|data-migration|edge-grant|inventory-software/.test(path)) return 'erp';
+    return 'any';
+  }
+  function kitUrl(place) { return '/autopilot/?utm_source=tools&utm_medium=' + encodeURIComponent(path === 'tools-home' ? 'home' : path) + '&utm_campaign=autopilot&utm_content=' + place; }
+  function kitClick(a, place, theme) { a.addEventListener('click', function () { ev('kit_offer_click', { place: place, theme: theme }); }); }
+  var CALM = false; try { CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var kitStyled = false;
+  function kitStyle() {
+    if (kitStyled) return; kitStyled = true;
+    var st = document.createElement('style'), F = 'var(--font,"Schibsted Grotesk",system-ui,sans-serif)', S = 'var(--serif,"Source Serif 4",Georgia,serif)';
+    st.textContent = '.gt-hr{display:inline-flex;align-items:center;gap:8px}' +
+      'a.gt-kbtn,a.gt-kbtn:visited{display:inline-flex;align-items:center;min-height:40px;padding:0 13px;box-sizing:border-box;border:1.5px solid #e3d36b;border-radius:10px;background:#fbf1b0;color:#141b3d;font:700 15px/1 ' + F + ';letter-spacing:-.01em;text-decoration:none;white-space:nowrap}' +
+      'a.gt-kbtn:hover{background:#ffe45c;color:#141b3d}a.gt-kbtn .gk-w{margin-right:6px}a.gt-kbtn .gk-n{display:none}' +
+      '@media(max-width:560px){a.gt-kbtn{padding:0 10px;font-size:14.5px}a.gt-kbtn .gk-w{display:none}a.gt-kbtn .gk-n{display:inline;margin-left:4px}}' +
+      '.gt-mark{white-space:nowrap}@media(max-width:560px){.gt-top{gap:10px}.gt-hr{gap:6px}a.gt-kbtn{padding:0 9px}.gt-hr a.gt-hbtn{padding:0 10px;font-size:14.5px}}' +
+      '@media(max-width:374px){.gt-mark,.gt-mark:visited{font-size:15px;gap:6px}.gt-mark svg{width:18px;height:18px}.gt-hr a.gt-hbtn,a.gt-kbtn{font-size:13.5px;padding:0 8px}}' +
+      '.gt-kit{display:flex;flex-wrap:wrap;gap:22px 26px;align-items:center;margin:40px 0 8px;padding:26px 24px;background:#fffdf0;border:1px solid #eadf9a;border-radius:16px;color:#141b3d;text-align:left}' +
+      '.gt-kit .gk-t{flex:1 1 250px;min-width:0}.gt-kit .gk-s{flex:1 1 250px;min-width:0}' +
+      '.gt-kit h2{margin:0 0 10px;font:800 clamp(1.35rem,1.2rem + .8vw,1.6rem)/1.14 ' + F + ';letter-spacing:-.03em;color:#141b3d;max-width:18ch}' +
+      '.gt-kit .gk-t p{margin:0 0 16px;font:400 16.5px/1.5 ' + S + ';color:#3a4263;max-width:44ch}' +
+      'a.gk-b,a.gk-b:visited{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;background:#141b3d;color:#fff;font:700 16px/1 ' + F + ';text-decoration:none}' +
+      'a.gk-b:hover{background:#1f3fbf;color:#fff}a.gk-b svg{width:18px;height:18px}' +
+      '.gt-kit .gk-t p.gk-f{margin:12px 0 0;font:500 14px/1.45 ' + F + ';color:#474f6e}' +
+      '.gk-s{border:1px solid #d5d9e4;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 16px 30px -22px rgba(20,27,61,.55);font-family:' + F + '}' +
+      '.gk-bar{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;background:#1f7a4d;color:#fff;font-size:13.5px;font-weight:700;line-height:1.3}.gk-bar span{font-weight:500}' +
+      '.gk-r{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 12px;border-top:1px solid #e6e8ef;box-sizing:border-box}' +
+      '.gk-r b{display:block;font-size:14.5px;line-height:1.25;color:#141b3d}.gk-r small{display:block;font-size:13px;line-height:1.3;color:#5a6280}' +
+      '.gk-c{flex:none;padding:5px 10px;border-radius:999px;background:#eef0f5;color:#5a6280;font-size:13px;font-weight:700;line-height:1.2;transition:background-color .35s,color .35s}' +
+      '.gk-c.f{background:#fbf1b0;color:#141b3d}.gk-c.m{background:#ffe0c7;color:#8a3405}.gk-c.x{background:#fbdcde;color:#9b1f2b}.gk-c.ok{background:#d9f2e3;color:#14613b}' +
+      '.gk-e{padding:7px 12px;border-top:1px solid #e6e8ef;background:#f8f9fc;font-size:12.5px;color:#5a6280}' +
+      '.ap-live{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:5px 11px;border-radius:999px;background:#fff;color:#141b3d;font-size:14px;line-height:1.35;transition:opacity .25s}.ap-live i{flex:none;width:8px;height:8px;border-radius:50%;background:#1f7a4d}.ap-live.off{opacity:0}' +
+      'a.ht-kit,a.ht-kit:visited{display:block;margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#fbf1b0;color:#141b3d;font:400 15.5px/1.45 ' + F + ';text-decoration:none}a.ht-kit b{color:#1f3fbf;white-space:nowrap}a.ht-kit:hover b{text-decoration:underline}' +
+      '@media(max-width:480px){.gt-kit{padding:20px 16px;gap:18px}a.gk-b{width:100%;justify-content:center;box-sizing:border-box}}' +
+      '@media(prefers-reduced-motion:reduce){.gk-c,.ap-live{transition:none}}@media print{.gt-kit,a.gt-kbtn,a.ht-kit{display:none!important}}';
+    document.head.appendChild(st);
+  }
+  function whenSeen(el, share, fn) {
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); fn(); } }); }, { threshold: share });
+    io.observe(el);
+  }
+  function kitHeader() {
+    var b = document.querySelector('.gt-top .gt-hbtn'); if (SKIP || FRAMED || !b || document.querySelector('.gt-kbtn')) return;
+    kitStyle();
+    var w = document.createElement('span'), a = document.createElement('a'); w.className = 'gt-hr'; a.className = 'gt-kbtn'; a.href = kitUrl('header');
+    a.setAttribute('aria-label', 'The Autopilot Pack: three Google Sheets, S$17 once');
+    a.innerHTML = '<span class="gk-w">Autopilot Pack</span>S$17<span class="gk-n">pack</span>';
+    b.parentNode.insertBefore(w, b); w.appendChild(a); w.appendChild(b); kitClick(a, 'header', kitTheme());
+  }
+  function kitCard() {
+    if (SKIP || FRAMED || path === 'tools-home' || $('gt-kit') || document.querySelector('a[href*="/autopilot/"]:not(.gt-kbtn)')) return;
+    var after = document.querySelector('.gt-after'), book = $('gt-book'); if (!after || !book || book.parentNode !== after) return;
+    kitStyle();
+    var th = kitTheme(), K = KIT[th], d = document.createElement('section');
+    d.id = 'gt-kit'; d.className = 'gt-kit noprint'; d.setAttribute('aria-labelledby', 'gtKitH');
+    d.innerHTML = '<div class="gk-t"><h2 id="gtKitH">' + esc(K.h) + '</h2><p>' + esc(K.p) + '</p><a class="gk-b" href="' + esc(kitUrl('card')) + '">See it work ' + ARROW + '</a>' +
+      '<p class="gk-f">The Autopilot Pack: 3 Google Sheets, S$17 once. Full refund within 14 days.</p></div>' +
+      '<div class="gk-s" aria-hidden="true"><div class="gk-bar">' + esc(K.bar[0]) + '<span>' + esc(K.bar[1]) + '</span></div>' +
+      K.rows.map(function (r) { return '<div class="gk-r"><div><b>' + esc(r[0]) + '</b><small>' + esc(r[1]) + '</small></div><span class="gk-c">' + esc(K.wait) + '</span></div>'; }).join('') + '<div class="gk-e">Example data</div></div>';
+    /* on the late payment, payroll and stock pages the card is the natural next step; elsewhere the free call comes first */
+    if (/^(cash|pay|leave|stock)$/.test(th)) after.insertBefore(d, book);
+    else { var li = kids(after, '.gt-li-after')[0] || book; after.insertBefore(d, li.nextSibling); }
+    kitClick(d.querySelector('.gk-b'), 'card', th);
+    var c = d.querySelectorAll('.gk-c'), set = function (g) { c[g[1]].textContent = g[2]; c[g[1]].className = 'gk-c ' + g[3]; };
+    whenSeen(d.querySelector('.gk-s'), 0.6, function () { K.go.forEach(function (g) { if (CALM) set(g); else setTimeout(function () { set(g); }, g[0]); }); });
+    whenSeen(d, 0.4, function () { ev('kit_offer_view', { place: 'card', theme: th }); });
+  }
+  function kitHome() {
+    if (path !== 'tools-home') return;
+    kitStyle();
+    var s = document.querySelector('a.ap-strip'), t = s && s.querySelector('span');
+    if (t && !s.querySelector('.ap-live')) {
+      s.href = kitUrl('strip'); kitClick(s, 'strip', 'any');
+      var L = ['Example: reminder sent to Kopi Corner', 'Example: 6 payslips emailed today', 'Example: oat milk is low, order today'];
+      var v = document.createElement('span'); v.className = 'ap-live'; v.innerHTML = '<i></i><span></span>'; v.lastChild.textContent = L[0]; t.appendChild(document.createElement('br')); t.appendChild(v);
+      if (!CALM) { var n = 0, tm = setInterval(function () { n++; v.classList.add('off'); setTimeout(function () { v.lastChild.textContent = L[n % 3]; v.classList.remove('off'); }, 260); if (n >= 6) clearInterval(tm); }, 3200); }
+    }
+    var T = { cash: ['Tired of chasing by hand? A sheet emails the reminders every morning, until you record the payment.', 'S$17 once &rarr;'],
+      stock: ['Want to know before it runs out? A sheet emails you every morning what is low and how much to order.', 'S$17 once &rarr;'],
+      docs: ['Payslips for the whole team? A sheet works them out and emails each person after you approve.', 'S$17 once &rarr;'] };
+    Object.keys(T).forEach(function (k) {
+      var p = $('ht-p-' + k); if (!p || p.querySelector('.ht-kit')) return;
+      var a = document.createElement('a'); a.className = 'ht-kit'; a.href = kitUrl('topic-' + k); a.innerHTML = T[k][0] + ' <b>' + T[k][1] + '</b>'; p.appendChild(a); kitClick(a, 'topic', k);
+    });
+  }
+
   /* ---- 6. Click-to-play video (16 Dec 2026, repair 10) ----
      One of our own long videos under the result. Nothing is requested from YouTube until the visitor clicks:
      the box is plain text on a styled background, then the privacy-enhanced player (youtube-nocookie.com) replaces it.
@@ -469,7 +573,7 @@
   }
   var VIDEO_AFTER = { 'year-end-stock-take-checklist': '.kt-steps', 'make-templates': '.mt-get + .disc' };
 
-  function init() { if (EMBED) { embedMode(); return; } header(); trust(); reviewCard(); embedBox(); videoBox(); autoAttach(); pending(); tidy(); }
+  function init() { if (EMBED) { embedMode(); return; } header(); trust(); reviewCard(); embedBox(); videoBox(); autoAttach(); pending(); tidy(); kitHeader(); kitCard(); kitHome(); }
   window.GantryLadder = { render: render, trust: trust };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
