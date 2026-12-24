@@ -1,0 +1,24 @@
+/* 24 Dec 2026: "pick a job" block (make-templates/). Static html works without JavaScript; make-jobs.js turns the panels into tabs and plays the record moving. */
+.mj { border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: var(--shadow); padding: 14px; margin: 0 0 20px; }
+.mj h2 { font-size: 19px; line-height: 1.25; margin: 2px 0 12px; }
+.mj-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mj-tabs button { min-height: 50px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--ink); font: 700 14.5px/1.25 var(--font); text-align: left; cursor: pointer; }
+.mj-tabs button:hover { border-color: var(--blue); }
+.mj-tabs button[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.mj button:focus-visible, .mj a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.mj-p { margin-top: 12px; } .mj:not(.on) .mj-p { border-top: 1px solid var(--rule); padding-top: 14px; } .mj.on .mj-p { display: none; } .mj.on .mj-p.sel { display: block; }
+.mj-flow { position: relative; display: flex; align-items: flex-start; justify-content: space-between; background: var(--blue-wash); border-radius: 14px; padding: 16px 12px 8px; min-height: 142px; }
+.mj-n { position: relative; z-index: 1; flex: 0 0 31%; text-align: center; font-size: 13.5px; line-height: 1.35; } .mj-flow.two .mj-n { flex-basis: 44%; }
+.mj-n i { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 7px; border-radius: 50%; background: var(--c); color: #fff; box-shadow: 0 10px 20px -12px rgba(20,27,61,.55); position: relative; }
+.mj-n i svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.mj-n b { display: block; font-size: 14px; } .mj-n span { display: block; color: var(--ink-2); min-height: 18px; transition: opacity .25s; }
+.mj-n i::after { content: "\2713"; position: absolute; right: -4px; bottom: -4px; width: 23px; height: 23px; border-radius: 50%; background: var(--green); color: #fff; font: 700 14px/23px var(--font); box-shadow: 0 0 0 3px var(--blue-wash); transition: transform .28s var(--ease); }
+.mj-l { position: absolute; top: 46px; left: 20%; right: 20%; height: 0; border-top: 4px dotted #a9b3d6; }
+.mj.on .mj-n.off span { opacity: 0; } .mj.on .mj-n.off i::after { transform: scale(0); }
+.mj-tag { position: absolute; z-index: 2; top: 31px; left: 0; max-width: 150px; padding: 6px 10px; border-radius: 7px; background: var(--canary); border: 1px solid var(--canary-line); color: var(--ink); font: 700 12.5px/1.25 var(--font); white-space: nowrap; box-shadow: 0 8px 18px -8px rgba(20,27,61,.5); opacity: 0; pointer-events: none; }
+.mj-p h3 { font-size: 18px; line-height: 1.3; margin: 14px 0 4px; } .mj-p p { margin: 0 0 8px; font-size: 15px; line-height: 1.55; } .mj-p p.h { color: var(--ink-2); }
+.mj-go { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 14px; }
+.mj-go a { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--blue); font: 700 16px/1.25 var(--font); text-align: center; text-decoration: none; background: #fff; color: var(--blue); }
+.mj-go a.p { background: var(--blue); color: #fff; box-shadow: var(--shadow-btn); } .mj-go a.p:hover { background: var(--blue-d); } .mj-go a.s:hover { background: var(--blue-wash); }
+.mj .fine { font-size: 13px; line-height: 1.5; color: var(--ink-3); margin: 0; } .mj .fine a { color: var(--ink-2); }
+@media (max-width: 620px) { .mj-tabs { grid-template-columns: 1fr 1fr; } .mj-tabs button { font-size: 14px; } .mj-go { grid-template-columns: 1fr; } .mj-n { font-size: 12.5px; } .mj-n i { width: 54px; height: 54px; } .mj-l { top: 42px; } .mj-tag { top: 28px; font-size: 12px; } }
