@@ -1,0 +1,114 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Gantry//tools.gantry.work//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Singapore school holidays 2027
+X-WR-TIMEZONE:Asia/Singapore
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:sgsch-20270209@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:No school: Day off for Chinese New Year
+DESCRIPTION:Source: Ministry of Education. https://tools.gantry.work/singa
+ pore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgsch-20270313@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270322
+SUMMARY:School holidays
+DESCRIPTION:March holidays. MOE kindergarten\, primary and secondary schoo
+ ls. Source: Ministry of Education. https://tools.gantry.work/singapore-pub
+ lic-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgsch-20270503@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:No school: Day off for Labour Day
+DESCRIPTION:Source: Ministry of Education. https://tools.gantry.work/singa
+ pore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgsch-20270529@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270628
+SUMMARY:School holidays
+DESCRIPTION:Mid-year holidays. MOE kindergarten\, primary and secondary sc
+ hools. Source: Ministry of Education. https://tools.gantry.work/singapore-
+ public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgsch-20270705@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:No school: Youth Day (Sunday 4 July)
+DESCRIPTION:Source: Ministry of Education. https://tools.gantry.work/singa
+ pore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgsch-20270810@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270811
+SUMMARY:No school: Day after National Day
+DESCRIPTION:Source: Ministry of Education. https://tools.gantry.work/singa
+ pore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgsch-20270903@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
+SUMMARY:No school: Teachers' Day
+DESCRIPTION:Source: Ministry of Education. https://tools.gantry.work/singa
+ pore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgsch-20270904@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270913
+SUMMARY:School holidays
+DESCRIPTION:September holidays. MOE kindergarten\, primary and secondary s
+ chools. Source: Ministry of Education. https://tools.gantry.work/singapore
+ -public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgsch-20271008@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271009
+SUMMARY:No school: Children's Day\, primary schools
+DESCRIPTION:Source: Ministry of Education. https://tools.gantry.work/singa
+ pore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgsch-20271120@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20280101
+SUMMARY:School holidays
+DESCRIPTION:Year-end holidays. MOE kindergarten\, primary and secondary sc
+ hools. Source: Ministry of Education. https://tools.gantry.work/singapore-
+ public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

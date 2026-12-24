@@ -1,0 +1,130 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Gantry//tools.gantry.work//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Singapore public holidays 2027
+X-WR-TIMEZONE:Asia/Singapore
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:sgph-20270101@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:New Year's Day
+DESCRIPTION:Singapore public holiday 2027. Source: Ministry of Manpower. h
+ ttps://tools.gantry.work/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgph-20270206@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Chinese New Year
+DESCRIPTION:Singapore public holiday 2027. Source: Ministry of Manpower. h
+ ttps://tools.gantry.work/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgph-20270207@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Chinese New Year\, second day
+DESCRIPTION:Singapore public holiday 2027. Source: Ministry of Manpower. h
+ ttps://tools.gantry.work/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgph-20270208@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:Public holiday (Chinese New Year\, 7 Feb is a Sunday)
+DESCRIPTION:Singapore public holiday 2027. Source: Ministry of Manpower. h
+ ttps://tools.gantry.work/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgph-20270310@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Hari Raya Puasa
+DESCRIPTION:Singapore public holiday 2027. Source: Ministry of Manpower. h
+ ttps://tools.gantry.work/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgph-20270326@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Good Friday
+DESCRIPTION:Singapore public holiday 2027. Source: Ministry of Manpower. h
+ ttps://tools.gantry.work/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgph-20270501@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Labour Day
+DESCRIPTION:Singapore public holiday 2027. Source: Ministry of Manpower. h
+ ttps://tools.gantry.work/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgph-20270517@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Hari Raya Haji
+DESCRIPTION:Singapore public holiday 2027. Source: Ministry of Manpower. h
+ ttps://tools.gantry.work/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgph-20270520@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Vesak Day
+DESCRIPTION:Singapore public holiday 2027. Source: Ministry of Manpower. h
+ ttps://tools.gantry.work/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgph-20270809@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:National Day
+DESCRIPTION:Singapore public holiday 2027. Source: Ministry of Manpower. h
+ ttps://tools.gantry.work/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgph-20271028@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271029
+SUMMARY:Deepavali
+DESCRIPTION:Singapore public holiday 2027. Source: Ministry of Manpower. h
+ ttps://tools.gantry.work/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sgph-20271225@tools.gantry.work
+DTSTAMP:20261224T060000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Christmas Day
+DESCRIPTION:Singapore public holiday 2027. Source: Ministry of Manpower. h
+ ttps://tools.gantry.work/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
