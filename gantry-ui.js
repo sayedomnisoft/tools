@@ -134,6 +134,7 @@
   var FAMILY_KIT = {
     'health-check': 'erp-select:start', 'singapore-sme-systems-checklist': 'erp-select:start', 'erp-readiness': 'erp-select:start', 'erp-roi': 'erp-select:start',
     'inventory-software-cost-calculator': 'erp-select:start', 'edge-grant-calculator': 'erp-select:grants',
+    'singapore-employer-changes-2027': 'payroll:hr',
     'invoice-chaser': 'paid:cash', 'ar-aging-report': 'paid:cash', 'dso-calculator': 'paid:cash', 'invoice-due-date-calculator': 'paid:cash',
     'statement-of-account-generator': 'paid:cash', 'invoice-generator': 'paid:cash', 'receipt-generator': 'paid:cash',
     'month-end-close': 'close5:cash', 'singapore-business-deadlines-2027': 'dates:cash',
@@ -280,7 +281,7 @@
   function bookCard() {
     var d = document.createElement('section'); d.id = 'gt-book'; d.className = 'gt-book noprint'; d.setAttribute('aria-labelledby', 'gtBookH');
     d.innerHTML = '<h2 id="gtBookH">Want a second pair of eyes on this?</h2>' +
-      '<p class="gt-b-l">Bring this number to a free 20-minute call. You leave with three fixes, ranked by payoff.</p>' +
+      '<p class="gt-b-l">' + (path === 'singapore-employer-changes-2027' ? 'Bring your list to a free 20-minute call. We go through what each change means for your payroll.' : 'Bring this number to a free 20-minute call. You leave with three fixes, ranked by payoff.') + '</p>' +
       '<a class="gt-b-btn" href="' + bookUrl('tool_card') + '">Book the free 20 minutes ' + ARROW + '</a>' +
       '<p class="gt-b-fine">Real examples, not slides.</p>' +
       '<div class="gt-b-who"><img src="/sayed-320.jpg" alt="Sayed Rashid" width="40" height="40" loading="lazy"><span><b>Sayed Rashid</b> · Ex-auditor · 38 systems live</span></div>';
@@ -427,7 +428,7 @@
   function kitTheme() {
     if (AP_TOOLS[path]) return AP_TOOLS[path];
     if (/^(receipt|quotation)-generator$|^get-paid-kit$|^statutory-demand|^13-week/.test(path)) return 'cash';
-    if (/^notice-period|^singapore-public-holidays|^cpf-/.test(path)) return 'pay';
+    if (/^notice-period|^singapore-public-holidays|^singapore-employer-changes|^cpf-/.test(path)) return 'pay';
     if (/slow-moving|obsolete-stock|stock-take|goods-received|delivery-order|landed-cost|marketplace-payout|three-way-match|restaurant-margin/.test(path)) return 'stock';
     if (/^wati|^whatsapp/.test(path)) return 'wa';
     if (/erp|system|data-migration|edge-grant|inventory-software/.test(path)) return 'erp';
