@@ -96,6 +96,7 @@ Updated 19 November 2026. Every page below is free to use and to cite.
 - [WATI Free Trial Test Plan](https://tools.gantry.work/wati-free-trial-plan.html): what the 7-day trial includes, what it cannot do and a day-by-day test.
 - [WATI Go-Live Checklist](https://tools.gantry.work/wati-go-live-checklist.html): eight things to have ready before connecting a business number.
 - [Shared WhatsApp Inbox Fit Check](https://tools.gantry.work/wati-fit-check.html): stay on the free WhatsApp Business app, fix the free things first, or move to a shared inbox.
+- [Free Make.com Templates](https://tools.gantry.work/make-templates/): nine templates for six small-business jobs (PDF invoices, Xero, web shop orders, leads, quotes, WhatsApp), with the credits each one uses and what to check first.
 - [Make.com Credit Calculator](https://tools.gantry.work/make-credit-calculator.html): credits a scenario uses each month and the plan it needs.
 - [Free n8n Blueprints](https://tools.gantry.work/blueprints/): five tested workflow files: overdue Xero invoices, supplier bills, a daily owner report, lead routing and WhatsApp orders.
 
