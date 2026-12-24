@@ -82,3 +82,32 @@ a.nextstep b { font-size: 16px; } a.nextstep span.ar { font-size: 20px; color: v
 .ics button.cta:hover { background: var(--blue-d); transform: translateY(-1px); }
 .ics button.cta:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .ics button.cta { transition: none; } .ics button.cta:hover { transform: none; } }
+/* 24 Dec 2026: first screen of the guide. Button row, then the "six customers" demo (wati-demo.js) */
+.wh { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+.wh a { flex: 1 1 230px; display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 8px 14px; border-radius: 12px; font: 700 16px/1.25 var(--font); text-align: center; text-decoration: none; border: 1.5px solid var(--blue); }
+.wh a.p { background: var(--blue); color: #fff; box-shadow: var(--shadow-btn); } .wh a.p:hover { background: var(--blue-d); }
+.wh a.s { background: #fff; color: var(--blue); } .wh a.s:hover { background: var(--blue-wash); }
+.wh a:focus-visible, .wd button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.whn { font-size: 13px; line-height: 1.45; color: var(--ink-3); margin: 0 0 18px; }
+.wd { border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: var(--shadow); padding: 14px; margin: 0 0 20px; }
+.wd-top { display: flex; align-items: center; gap: 12px; }
+.wd-seg { flex: 1; display: grid; grid-template-columns: 1fr 1fr; background: var(--blue-wash); border-radius: 11px; padding: 4px; }
+.wd-seg button { min-height: 44px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); font: 700 15px/1.2 var(--font); cursor: pointer; }
+.wd-seg button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(20,27,61,.18); }
+.wd-clock { font: 700 24px/1 var(--font); font-variant-numeric: tabular-nums; min-width: 64px; text-align: right; }
+.wd-rows { list-style: none; margin: 10px 0 0 !important; padding: 0; min-height: 294px; }
+.wd-rows li { display: flex; align-items: center; gap: 10px; height: 49px; margin: 0 !important; border-bottom: 1px solid var(--rule); }
+.wd-a { flex: 0 0 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 700 14px/1 var(--font); color: var(--ink); background: var(--canary); }
+.wd-a.a1 { background: #d9e2ff; } .wd-a.a2 { background: var(--pink); } .wd-a.a3 { background: #d6efe0; }
+.wd-t { flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; } .wd-t b, .wd-t span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .wd-t span { color: var(--ink-2); }
+.wd-s { flex: none; font: 600 13px/1.2 var(--font); font-variant-numeric: tabular-nums; padding: 6px 9px; border-radius: 8px; background: #eef0f5; color: var(--ink-2); }
+.wd-rows .w2 .wd-s { background: #fdebd8; color: #8a3d05; } .wd-rows .w3 .wd-s { background: var(--red); color: #fff; }
+.wd-rows .now .wd-s { background: var(--blue); color: #fff; } .wd-rows .done .wd-s { background: var(--green-wash); color: var(--green); } .wd-rows .slow .wd-s { background: #fdebd8; color: #8a3d05; } .wd-rows .late .wd-s { background: var(--red-wash); color: #a32730; }
+.wd-end { min-height: 92px; align-content: flex-start; margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 15px; line-height: 1.4; } .wd-end b { font-size: 17px; line-height: 1.3; }
+a.wd-next { text-decoration: none; display: inline-flex; align-items: center; }
+.wd-next { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--canary); color: var(--ink); font: 700 15px/1.2 var(--font); cursor: pointer; box-shadow: inset 0 0 0 1px var(--canary-line); }
+.wd-set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); }
+.wd-set div { font-size: 13px; line-height: 1.3; color: var(--ink-2); text-align: center; } .wd-set p { display: flex; align-items: center; justify-content: center; gap: 2px; margin: 4px 0 0; }
+.wd-set p b { min-width: 26px; font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.wd-set button { width: 38px; height: 44px; border: 0; border-radius: 9px; background: none; color: var(--blue); font: 700 22px/1 var(--font); cursor: pointer; } .wd-set button:hover { background: var(--blue-wash); }
+.wd .src { margin: 10px 0 0; text-align: center; }
