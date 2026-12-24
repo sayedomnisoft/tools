@@ -27,7 +27,12 @@
 <meta name="twitter:image" content="https://tools.gantry.work/autopilot/og.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","@id":"https://tools.gantry.work/autopilot/#pack","name":"The Gantry Autopilot Pack","description":"Three Google Sheets that run themselves on a free Gmail account: invoices with your PayNow QR and reminder emails, payslips at the 2027 CPF rates (a calculation aid), and stock that counts itself down.","image":["https://tools.gantry.work/autopilot/og.jpg"],"url":"https://tools.gantry.work/autopilot/","category":"Google Sheets templates","brand":{"@type":"Brand","name":"The Gantry"},"offers":{"@type":"Offer","url":"https://tools.gantry.work/autopilot/","price":"17.00","priceCurrency":"SGD","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"The Gantry","url":"https://www.gantry.work/"},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"SG","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"returnFees":"https://schema.org/FreeReturn"}}}</script>
 <link rel="preload" href="/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="poster.webp" as="image" type="image/webp">
+<link rel="preload" href="video/poster-tall.webp" as="image" type="image/webp" media="(max-width: 559px)">
+<link rel="preload" href="video/poster-wide.webp" as="image" type="image/webp" media="(min-width: 560px)">
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "The Gantry Autopilot Pack", "image": ["https://tools.gantry.work/autopilot/og.jpg"], "description": "Three Google Sheets that run themselves on a free Gmail account: invoices with PayNow QR and reminder emails, CPF 2027 payslips, and stock that counts itself down. With playbook, setup videos and a free setup call.", "brand": {"@type": "Brand", "name": "The Gantry"}, "offers": {"@type": "Offer", "url": "https://tools.gantry.work/autopilot/", "price": "17.00", "priceCurrency": "SGD", "availability": "https://schema.org/InStock", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "SG", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "returnFees": "https://schema.org/FreeReturn"}}}, {"@type": "VideoObject", "name": "The Gantry Autopilot Pack: late payers, payroll and stock on three Google Sheets", "description": "How three Google Sheets chase late payers every morning, work out CPF 2027 payslips and count stock down, on a free Gmail account.", "thumbnailUrl": ["https://tools.gantry.work/autopilot/video/poster-wide.jpg"], "uploadDate": "2026-12-24T09:00:00+08:00", "duration": "PT2M49S", "contentUrl": "https://tools.gantry.work/autopilot/video/sales-wide.mp4", "inLanguage": "en-SG"}]}
+</script>
 
 <!-- Analytics. Skipped for automated browsers, local hosts, any host that is not gantry.work, and our own visits
      (open the page once with ?internal=1 and this browser stays excluded). Same consent defaults as the tools site. -->
@@ -128,6 +133,26 @@ p, li { text-wrap: pretty; }
 .player-note[hidden] { display: none; }
 .player-note b { display: block; font-size: 17px; margin-bottom: 4px; }
 .player-note a { font-weight: 700; }
+
+.kit h3 { scroll-margin-top: 64px; }
+/* the film: a silent moving cover until the visitor taps, then the film with sound. Phones get the tall cut. */
+.player .teaser { opacity: 0; transition: opacity .5s var(--ease); pointer-events: none; }
+.player .teaser.on { opacity: 1; }
+.player.playing picture, .player.playing .teaser { visibility: hidden; }
+.player.playing .teaser { display: none; }
+.play.film { align-items: flex-end; justify-content: center; padding: 0 0 2.8%; }
+.play.film span { gap: 14px; padding: 9px 26px 9px 9px; font-size: clamp(16px, .6vw + 12px, 20px); white-space: nowrap; box-shadow: 0 0 0 3px #fff, 0 18px 44px -8px rgba(0,0,0,.65); }
+.play.film span i { width: clamp(44px, 1.2vw + 36px, 52px); height: clamp(44px, 1.2vw + 36px, 52px); }
+.play.film span i::before { border-left: 19px solid var(--blue); border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 5px; }
+.play.film small { font-size: .82em; font-weight: 700; opacity: .88; }
+.vend { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; color: #fff; background: rgba(13,16,36,.93); }
+.vend[hidden] { display: none; }
+.vend-h { font-size: clamp(1.35rem, 1rem + 2vw, 2.1rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; max-width: 17em; }
+.vend-h em { font: italic 700 1.08em/1 var(--serif, 'Source Serif 4', Georgia, serif); color: #ffe45c; }
+.vend .btn { white-space: nowrap; }
+.vend-n { font-size: 15px; color: #d6daea; }
+.vend-a { min-height: 44px; padding: 0 14px; border: 0; background: none; color: #fff; font: 700 15px/1 var(--font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.player-tag { margin: 10px auto 0; max-width: 760px; font-size: 13.5px; line-height: 1.45; color: var(--ink-3, #5b6280); }
 
 /* buy block */
 .buy-row { margin-top: 26px; display: grid; gap: 14px; align-items: center; }
@@ -484,6 +509,21 @@ section.s { padding-top: 76px; padding-bottom: 76px; }
   .k3-wrap .mail-card { padding-bottom: 80px; }
   .k1 .stamp { bottom: -44px; }
   .k1 { padding-bottom: 30px; }
+  /* phones: headline, film, button, then the details */
+  .hero.has-video { padding-top: 6px; }
+  .hero.has-video > .wrap { display: flex; flex-direction: column; }
+  .hero.has-video .hero-copy { display: contents; }
+  .hero.has-video h1 { order: 1; font-size: clamp(1.9rem, 1.1rem + 3.7vw, 2.15rem); }
+  .hero.has-video .player { order: 2; width: 100%; margin-top: 16px; aspect-ratio: 4 / 5; border-radius: 16px; }
+  /* the tall cover: the button stands between his chin and the 91%, never on his face */
+  .hero.has-video .play.film { align-items: flex-start; padding: 0; }
+  .hero.has-video .play.film span { margin-top: calc(67.5% - 32px); }
+  .hero.has-video .buy-row { order: 3; margin-top: 14px; }
+  .hero.has-video .player-tag { order: 4; margin: 12px 0 0; }
+  .hero.has-video .lede { order: 5; margin-top: 24px; }
+  .hero.has-video .facts { order: 6; }
+  .vend .btn { font-size: 17px; padding-left: 16px; padding-right: 16px; }
+  .vend .btn svg { display: none; }
   .hero .facts { display: grid; gap: 8px; }
   .hero .facts li { background: none; border: 0; padding: 0; font-size: 14.5px; }
 }
@@ -511,7 +551,8 @@ section.s { padding-top: 76px; padding-bottom: 76px; }
   .hero-copy { text-align: center; }
   .hero h1 { font-size: clamp(3rem, 1.2rem + 3.4vw, 4.25rem); max-width: 15.5em; margin: 0 auto; }
   .hero .lede { margin: 16px auto 0; max-width: 72ch; }
-  .player { margin: 26px auto 0; max-width: 720px; border-radius: 16px; }
+  .player { margin: 26px auto 0; max-width: 760px; border-radius: 16px; }
+  .player-tag { text-align: center; }
   .hero .buy-row { margin: 24px auto 0; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 14px; max-width: 640px; }
   .hero .buy-stack { justify-items: center; }
   .hero .pay-note { justify-content: center; }
@@ -584,21 +625,51 @@ section.s { padding-top: 76px; padding-bottom: 76px; }
 
 <main>
 <!-- ================= HERO ================= -->
-<section class="hero" aria-labelledby="h1">
+<section class="hero has-video" aria-labelledby="h1">
   <div class="wrap">
     <div class="hero-copy">
       <h1 id="h1">Late payers? Tomorrow at&nbsp;9, your sheet <span class="hl">chases</span> them.</h1>
       <p class="lede"><b>The Gantry Autopilot Pack:</b> three Google Sheets that run themselves on a free Gmail account. Set up the first in about an hour, and every morning between 9 and 10 the reminders go out on their own, friendly, then firm, then final, until you record the payment.</p>
+      <script>
+      /* The headline follows the topic: our links carry it in utm_medium, utm_campaign or utm_content. Without a topic nothing changes. */
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search), w = ['k', 'utm_medium', 'utm_campaign', 'utm_content'].map(function (n) { return q.get(n) || ''; }).join(' ').toLowerCase(), t = '';
+          if (/payroll|payslip|cpf|overtime|timesheet|leave-calculator|compliance-calendar|employer-of-record|yck3|kit2|kitfilm2|pin-ap2|pin-kw0[489]|^pay\b/.test(w)) t = 'pay';
+          else if (/stock|inventory|reorder|purchase-order|goods-received|cut-off-31|order-form|yck4|kit3|kitfilm3|pin-ap[34]|pin-kw0[356]|pin-kw11/.test(w)) t = 'stock';
+          if (!t) return;
+          var H = { pay: 'Payday? You approve. Your sheet <span class="hl">emails</span> the payslips.', stock: 'Running low? Tomorrow morning, your sheet <span class="hl">tells</span> you.' };
+          var L = { pay: 'Kit 2 turns clock-ins into overtime, 2027 CPF and a payslip PDF for each person, emailed on payday once you approve. It is a calculation aid: check it against the CPF Board\'s calculator. <a class="after-link" href="#k2h">See Kit 2</a>',
+                    stock: 'Kit 3 takes every order off your stock, emails you each morning what is low and how much to order, and writes the purchase order when you click. <a class="after-link" href="#k3h">See Kit 3</a>' };
+          document.getElementById('h1').innerHTML = H[t];
+          document.querySelector('.hero .lede').innerHTML = '<b>The Gantry Autopilot Pack:</b> three Google Sheets that run themselves on a free Gmail account. ' + L[t];
+          document.documentElement.setAttribute('data-topic', t);
+        } catch (e) {}
+      })();
+      </script>
     </div>
 
     <div class="player" id="player">
       <picture>
-        <source srcset="poster.webp" type="image/webp">
-        <img src="poster.jpg" alt="Video cover: Paid late. Again? Three reminder emails at 9:00, friendly, firm and final, and a green PAID stamp. Example data." width="1920" height="1080" fetchpriority="high">
+        <source media="(max-width: 559px)" srcset="video/poster-tall.webp" type="image/webp">
+        <source media="(max-width: 559px)" srcset="video/poster-tall.jpg">
+        <source srcset="video/poster-wide.webp" type="image/webp">
+        <img src="video/poster-wide.jpg" alt="Video cover: the AI avatar of Sayed in a closed coffee shop at night. 91% of small businesses say late payments have affected them (Xero, Singapore 2025)." width="1920" height="1080" fetchpriority="high">
       </picture>
-      <video id="vsl" hidden playsinline preload="none" poster="poster.webp" controls></video>
-      <button class="play" id="play" type="button" aria-label="See how it works, step by step"><span><i aria-hidden="true"></i><b>See how it works</b></span></button>
+      <video class="teaser" id="teaser" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <video id="vsl" hidden playsinline preload="none" controls aria-label="How the Autopilot Pack works"></video>
+      <button class="play film" id="play" type="button" aria-label="Play the video with sound, 3 min"><span><i aria-hidden="true"></i><b>Play with sound</b><small>3 min</small></span></button>
+      <div class="vend" id="vend" hidden>
+        <p class="vend-h">Tonight, one hour. Tomorrow at 9, the sheet <em>chases</em>.</p>
+        <a class="btn" data-buy="video" href="https://buy.stripe.com/28EdR1gJ6eoC8j0ffH4ow00">
+          <span data-label>Get the Autopilot Pack</span><span class="price">S$17</span>
+          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <p class="vend-n">Once, no subscription. Full refund within 14 days.</p>
+        <button class="vend-a" id="again" type="button">Watch it again</button>
+      </div>
     </div>
+    <p class="player-tag">You are watching my AI avatar, and the shop owners are AI-made too. The numbers in the sheets are example data.</p>
 
     <div class="buy-row" data-buybox>
       <div class="buy-stack">
@@ -1128,9 +1199,12 @@ section.s { padding-top: 76px; padding-bottom: 76px; }
 // The four data-buy links in the HTML also carry the Stripe link, so buying works with JavaScript off. Going back to waitlist mode? Set those hrefs to NOTIFY_URL too.
 var CHECKOUT_URL = 'https://buy.stripe.com/28EdR1gJ6eoC8j0ffH4ow00';
 var NOTIFY_URL = 'https://www.gantry.work/subscribe';
-// VIDEO_SRC: the mp4 (H.264) for the player. VIDEO_CAPTIONS: a WebVTT file (English). Paths relative to this page.
-var VIDEO_SRC = '';
-var VIDEO_CAPTIONS = '';
+// VIDEO: the film (H.264) and its silent moving cover, wide for computers, tall (4:5) for phones. Captions are part of the picture; the VTT file is there for anyone who wants them as text.
+var VIDEO = {
+  wide: { src: 'video/sales-wide.mp4', teaser: 'video/teaser-wide.mp4' },
+  tall: { src: 'video/sales-tall.mp4', teaser: 'video/teaser-tall.mp4' },
+  captions: 'video/sales.vtt'
+};
 
 (function () {
   'use strict';
@@ -1183,22 +1257,49 @@ var VIDEO_CAPTIONS = '';
   });
 
   /* ----- video ----- */
-  var play = document.getElementById('play'), vid = document.getElementById('vsl');
-  var started = false;
-  if (VIDEO_SRC) { play.querySelector('b').textContent = 'Watch how it works'; play.setAttribute('aria-label', 'Play the video: how the Autopilot Pack works'); }
-  else play.classList.add('no-video');   // until the video is up, the cover leads to the written walkthrough
-  play.addEventListener('click', function () {
-    if (!VIDEO_SRC) { document.getElementById('first-hour').scrollIntoView({ behavior: 'smooth', block: 'start' }); track('kit_video_play', { state: 'steps' }); return; }
-    if (!vid.querySelector('source')) {
-      var s = document.createElement('source'); s.src = VIDEO_SRC; s.type = 'video/mp4'; vid.appendChild(s);
-      if (VIDEO_CAPTIONS) { var t = document.createElement('track'); t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.src = VIDEO_CAPTIONS; t.default = true; vid.appendChild(t); }
-      vid.load();
+  var box = document.getElementById('player'), play = document.getElementById('play'), vid = document.getElementById('vsl');
+  var tease = document.getElementById('teaser'), vend = document.getElementById('vend');
+  var cut = matchMedia('(max-width: 559px)').matches ? 'tall' : 'wide', film = VIDEO[cut];
+  var started = false, seen = {}, broken = false;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+  function moving(on) { if (started || !tease.src) return; if (on) { var p = tease.play(); if (p && p.catch) p.catch(function () {}); } else tease.pause(); }
+  function cover() {   // the silent moving cover: only after the page itself has loaded
+    if (calm || started) return;
+    tease.muted = true; tease.src = film.teaser;
+    tease.addEventListener('playing', function () { tease.classList.add('on'); }, { once: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { moving(e[0].isIntersecting); }).observe(box); else moving(true);
+  }
+  if (document.readyState === 'complete') cover(); else window.addEventListener('load', cover);
+  function start() {
+    if (broken) { document.getElementById('first-hour').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (!vid.src) {
+      vid.src = film.src;
+      var t = document.createElement('track'); t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.src = VIDEO.captions; vid.appendChild(t);
     }
-    vid.hidden = false; play.hidden = true;
+    started = true; tease.pause(); box.classList.add('playing');
+    vid.hidden = false; play.hidden = true; vend.hidden = true; vid.muted = false;
+    try { vid.currentTime = 0; } catch (e) {}
     var p = vid.play(); if (p && p.catch) p.catch(function () {});
+    try { vid.focus({ preventScroll: true }); } catch (e) {}
+  }
+  play.addEventListener('click', start);
+  document.getElementById('again').addEventListener('click', function () { track('kit_video_again', { cut: cut }); start(); });
+  vid.addEventListener('playing', function () { if (!seen.play) { seen.play = 1; track('kit_video_play', { state: 'playing', cut: cut }); } });
+  vid.addEventListener('timeupdate', function () {
+    var pc = vid.duration ? vid.currentTime / vid.duration * 100 : 0;
+    [10, 25, 50, 75, 95].forEach(function (m) { if (pc >= m && !seen[m]) { seen[m] = 1; track('kit_video_progress', { percent: m, cut: cut }); } });
   });
-  vid.addEventListener('play', function () { if (!started) { started = true; track('kit_video_play', { state: 'playing' }); } });
-  vid.addEventListener('ended', function () { track('kit_video_complete', {}); });
+  vid.addEventListener('ended', function () {
+    try { if (vid.webkitDisplayingFullscreen) vid.webkitExitFullscreen(); else if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+    track('kit_video_complete', { cut: cut });
+    vid.hidden = true; vend.hidden = false;
+  });
+  vid.addEventListener('error', function () {   // the film does not load: back to the cover, which then leads to the written steps
+    if (!vid.src || broken) return; broken = true; started = false;
+    box.classList.remove('playing'); vid.hidden = true; play.hidden = false; play.querySelector('b').textContent = 'See how it works'; play.querySelector('small').textContent = '';
+    track('kit_video_error', { cut: cut });
+  });
+  window.addEventListener('pagehide', function () { if (seen.play && !vid.ended) track('kit_video_left', { second: Math.round(vid.currentTime), cut: cut }); });
 
   /* ----- sticky bar: shows once the hero button is out of view, hides at the final call to action ----- */
   var sticky = document.getElementById('sticky');
