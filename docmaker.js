@@ -4,6 +4,25 @@ const T = window.DOC_TYPE;
 const PAGES = { invoice: 'invoice-generator.html', quotation: 'quotation-generator.html', receipt: 'receipt-generator.html', po: 'purchase-order-generator.html', do: 'delivery-order-generator.html', grn: 'goods-received-note-generator.html' };
 const NAMES = { invoice: 'Invoice', quotation: 'Quotation', receipt: 'Receipt', po: 'Purchase order', do: 'Delivery order', grn: 'Goods received note' };
 const CONV = { quotation: ['invoice', 'do'], invoice: ['receipt', 'do'], do: ['invoice'], po: ['grn'], receipt: [] };
+/* 28 Dec 2026: visitors outside Singapore start with their own currency, tax word, date format, paper and examples (found by the time zone); everything can be changed. Singapore is unchanged. */
+const R = (() => {
+  let z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  const t = re => re.test(z), base = { cur: '', tax: 'Tax', low: 'tax', rate: '', loc: 'en-GB', reg: 'Company no.', no: 'Tax no.', bank: 'Bank, account name&#10;and account number', paper: 'A4', how: ['Bank transfer', 'Card', 'Cash', 'Cheque', 'Other'], chq: 'cheque', ti: false, warn: false,
+    biz: { name: 'Bright Line Studio', addr: '7 Harbor Way\nPortland', uen: '', email: 'hello@example.com', phone: '555 0142', pay: 'Example Bank\nBright Line Studio\nAccount 000 123 456' }, cust: 'Oak Street Kitchen\n42 Mill Road\nAttn: Accounts payable', sup: 'Example Supplies\n8 Supplier Lane\nAttn: Sales' };
+  const o = !z || z === 'Asia/Singapore' ? { sg: true, cur: 'S$', tax: 'GST', low: 'GST', rate: '9', loc: 'en-SG', reg: 'UEN / company no.', regOut: 'UEN', no: 'GST reg. no.', bank: 'PayNow UEN 201234567K&#10;or Example Bank 123-456789-0', how: ['PayNow', 'Bank transfer', 'Cash', 'Card', 'Cheque', 'Other'], ti: true, warn: true,
+      biz: { name: 'Example Trading Pte Ltd', addr: '10 Example Road, #01-01\nSingapore 123456', uen: '201912345K', email: 'accounts@example.com', phone: '+65 6123 4567', pay: 'PayNow UEN 201912345K\nor Example Bank 123-456789-0' }, cust: 'Example Customer Pte Ltd\n20 Sample Street, #05-02\nSingapore 654321', sup: 'Example Supplies Pte Ltd\n8 Supplier Lane\nSingapore 456789\nAttn: Sales' }
+    : t(/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton)$/) ? { cur: '$', tax: 'GST/HST', low: 'GST/HST', loc: 'en-CA', reg: 'Business no.', no: 'GST/HST no.', paper: 'Letter' }
+    : t(/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana|Kentucky|North_Dakota|Juneau|Adak)|Pacific\/Honolulu|US\/)/) || z === 'UTC' ? { cur: '$', tax: 'Sales tax', low: 'sales tax', loc: 'en-US', reg: 'Tax ID', no: '', paper: 'Letter', how: ['Card', 'Cash', 'Check', 'Bank transfer', 'Online payment', 'Other'], chq: 'check', biz: Object.assign({}, base.biz, { addr: '7 Harbor Way\nPortland, ME 04101' }), cust: 'Oak Street Kitchen\n42 Mill Road\nSpringfield 01103\nAttn: Accounts payable' }
+    : t(/^America\//) ? { cur: '$', paper: 'Letter' }
+    : t(/^Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$/) ? { cur: '£', tax: 'VAT', low: 'VAT', rate: '20', no: 'VAT no.', bank: 'Account name, sort code&#10;and account number' }
+    : t(/^Europe\//) ? { cur: t(/^Europe\/Zurich$/) ? 'CHF' : t(/^Europe\/(Warsaw|Prague|Budapest|Stockholm|Oslo|Copenhagen|Istanbul|Moscow|Kiev|Kyiv|Bucharest|Belgrade)$/) ? '' : '€', tax: 'VAT', low: 'VAT', no: 'VAT no.', bank: 'Account name, IBAN and BIC' }
+    : t(/^Australia\//) ? { cur: '$', tax: 'GST', low: 'GST', rate: '10', loc: 'en-AU', reg: 'ABN', no: '', bank: 'Account name, BSB&#10;and account number', ti: true }
+    : t(/^Pacific\/(Auckland|Chatham)$/) ? { cur: '$', tax: 'GST', low: 'GST', rate: '15', loc: 'en-NZ', reg: 'NZBN', no: 'GST no.' }
+    : t(/^Asia\/(Kolkata|Calcutta)$/) ? { cur: '₹', tax: 'GST', low: 'GST', rate: '18', loc: 'en-IN', reg: 'PAN', no: 'GSTIN', how: ['UPI', 'Bank transfer', 'Card', 'Cash', 'Cheque', 'Other'], ti: true }
+    : { cur: t(/^Asia\/(Kuala_Lumpur|Kuching)$/) ? 'RM' : z === 'Asia/Manila' ? '₱' : z === 'Asia/Hong_Kong' ? 'HK$' : z === 'Africa/Johannesburg' ? 'R' : t(/^Asia\/(Jakarta|Makassar|Pontianak|Jayapura)$/) ? 'Rp' : '' };
+  return Object.assign({}, base, o);
+})();
+const TODAY = new Date().toLocaleDateString(R.loc, { day: 'numeric', month: 'long', year: 'numeric' }), MONTH = new Date().toLocaleDateString(R.loc, { month: 'long', year: 'numeric' });
 const CFGS = {
   invoice: { name: 'Invoice', prefix: 'INV-', party: 'Bill to', prices: true, pay: true,
     extra: [{ k: 'due', label: 'Due date', type: 'date', def: d => addDays(d.date, 30) }, { k: 'poref', label: 'Your PO no.', type: 'text', ph: 'optional' }],
@@ -12,8 +31,9 @@ const CFGS = {
     extra: [{ k: 'valid', label: 'Valid until', type: 'date', def: d => addDays(d.date, 30) }],
     notes: 'Prices are valid until the date above. 50% deposit on confirmation, balance on completion.', sign: ['Accepted by (name and signature)', 'Date'] },
   receipt: { name: 'Receipt', prefix: 'RCT-', party: 'Received from', prices: true,
-    extra: [{ k: 'method', label: 'Paid by', type: 'select', opts: ['PayNow', 'Bank transfer', 'Cash', 'Card', 'Cheque', 'Other'] }, { k: 'payref', label: 'Payment reference', type: 'text', ph: 'e.g. transfer ref or cheque no.' }],
-    notes: 'Thank you for your payment.', stamp: 'PAID' },
+    extra: [{ k: 'method', label: 'Paid by', type: 'select', opts: R.how }, { k: 'payref', label: 'Payment reference', type: 'text', ph: 'e.g. transfer ref or ' + R.chq + ' no.' }],
+    notes: 'Thank you for your payment.', stamp: 'PAID',
+    kinds: [['cash', 'Cash sale', '[what you sold]', 'Thank you for your payment.', 'Cash'], ['service', 'Service', '[the work you did], ' + TODAY, 'Thank you for your payment.'], ['rent', 'Rent', 'Rent for ' + MONTH + ', [address]', 'This receipt covers the rent for ' + MONTH + ' only.'], ['deposit', 'Deposit', 'Deposit for [job or order]', 'Balance still to pay: [amount] by [date]. The deposit comes off the final invoice.']] },
   po: { name: 'Purchase Order', prefix: 'PO-', party: 'Supplier', prices: true,
     extra: [{ k: 'deliv', label: 'Delivery date', type: 'date', def: d => addDays(d.date, 7) }, { k: 'shipto', label: 'Deliver to', type: 'textarea', ph: 'Delivery address, if different from ours', meta: false }],
     notes: 'Please quote this PO number on your delivery order and invoice. Goods are subject to inspection on receipt.', sign: ['Authorised by (name and signature)', 'Date'] },
@@ -39,8 +59,8 @@ const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
 const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(n) ? n : 0; };
 function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function addDays(s, n) { const d = new Date((s || iso(new Date())) + 'T00:00:00'); if (isNaN(d)) return ''; d.setDate(d.getDate() + n); return iso(d); }
-const fdate = s => { if (!s) return ''; const d = new Date(s + 'T00:00:00'); return isNaN(d) ? s : d.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' }); };
-const money = x => { const c = (D.cur || '').trim(); const a = Math.abs(x).toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return (x < 0 ? '−' : '') + (c ? (/[$€£¥₹]$/.test(c) ? c : c + ' ') : '') + a; };
+const fdate = s => { if (!s) return ''; const d = new Date(s + 'T00:00:00'); return isNaN(d) ? s : d.toLocaleDateString(R.loc, { day: 'numeric', month: 'short', year: 'numeric' }); };
+const money = x => { const c = (D.cur || '').trim(); const a = Math.abs(x).toLocaleString(R.loc === 'en-IN' ? 'en-IN' : 'en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return (x < 0 ? '−' : '') + (c ? (/[$€£¥₹]$/.test(c) ? c : c + ' ') : '') + a; };
 const firstLine = s => String(s || '').split('\n')[0].trim();
 
 function nextNo() {
@@ -50,7 +70,7 @@ function nextNo() {
   return C.prefix + '0001';
 }
 function blank() {
-  const d = { no: nextNo(), date: iso(new Date()), party: '', cur: store.get('dm_cur', 'S$'), tax: store.get('dm_tax', 'none'), rate: store.get('dm_rate', '9'), discount: '', notes: C.notes, made: true, x: {}, items: [{ d: '', q: '1', u: '', p: '' }] };
+  const d = { no: nextNo(), date: iso(new Date()), party: '', cur: store.get('dm_cur', R.cur), tax: store.get('dm_tax', 'none'), rate: store.get('dm_rate', R.rate), discount: '', notes: C.notes, made: true, x: {}, items: [{ d: '', q: '1', u: '', p: '' }] };
   C.extra.forEach(f => { d.x[f.k] = f.def ? f.def(d) : (f.opts ? f.opts[0] : ''); });
   return d;
 }
@@ -88,16 +108,16 @@ const lname = C.name.toLowerCase();
 $('app').innerHTML = `
 <nav class="dm-tabs" aria-label="Document types">${Object.keys(PAGES).map(k => `<a href="${PAGES[k]}"${k === T ? ' class="on" aria-current="page"' : ''}>${NAMES[k]}</a>`).join('')}</nav>
 <div class="dm">
- <div class="dm-form">
+ <div class="dm-form">${C.kinds ? `<div class="dm-k"><b>What is the receipt for?</b>${C.kinds.map(k => `<button type="button" id="${k[0]}" data-kind>${k[1]}</button>`).join('')}<small>Fills in the words. You change what stands in [ ].</small></div>` : ''}
   <details id="bizBox"><summary>Your business <small>saved in this browser, used on every document</small></summary>
    <div class="g2">
-    <div class="f wide"><label for="b_name">Business name</label><input type="text" id="b_name" data-b="name" placeholder="Example Trading Pte Ltd"></div>
-    <div class="f wide"><label for="b_addr">Address</label><textarea id="b_addr" data-b="addr" rows="2" placeholder="10 Example Road, #01-01&#10;Singapore 123456"></textarea></div>
-    <div class="f"><label for="b_uen">UEN / company no.</label><input type="text" id="b_uen" data-b="uen"></div>
-    <div class="f"><label for="b_gst">GST reg. no. <small>blank if not registered</small></label><input type="text" id="b_gst" data-b="gst"></div>
-    <div class="f"><label for="b_email">Email</label><input type="text" id="b_email" data-b="email"></div>
+    <div class="f wide"><label for="b_name">Business name</label><input type="text" id="b_name" data-b="name" placeholder="${esc(R.biz.name)}"></div>
+    <div class="f wide"><label for="b_addr">Address</label><textarea id="b_addr" data-b="addr" rows="2" placeholder="${esc(R.biz.addr).replace(/\n/g, '&#10;')}"></textarea></div>
+    <div class="f"><label for="b_uen">${R.reg}${R.sg ? '' : ' <small>optional</small>'}</label><input type="text" id="b_uen" data-b="uen"></div>
+${R.no ? `    <div class="f"><label for="b_gst">${R.no} <small>blank if not registered</small></label><input type="text" id="b_gst" data-b="gst"></div>
+` : ''}    <div class="f"><label for="b_email">Email</label><input type="text" id="b_email" data-b="email"></div>
     <div class="f"><label for="b_phone">Phone</label><input type="text" id="b_phone" data-b="phone"></div>
-    ${C.pay ? '<div class="f wide"><label for="b_pay">Payment details</label><textarea id="b_pay" data-b="pay" rows="2" placeholder="PayNow UEN 201234567K&#10;or Example Bank 123-456789-0"></textarea></div>' : ''}
+    ${C.pay ? '<div class="f wide"><label for="b_pay">Payment details</label><textarea id="b_pay" data-b="pay" rows="2" placeholder="' + R.bank + '"></textarea></div>' : ''}
     <div class="f wide"><label for="logoIn">Logo <small>PNG or JPG; stays in your browser</small></label><input type="file" id="logoIn" accept="image/png,image/jpeg,image/webp"> <button type="button" id="logoRm" class="mini">Remove logo</button></div>
    </div>
   </details>
@@ -112,8 +132,8 @@ $('app').innerHTML = `
     <div class="ihead${C.prices ? '' : ' nop'}"><span>Description</span><span>Qty</span><span>${C.prices ? 'Unit price' : 'Unit'}</span><span></span></div>
     <div id="items"></div><button type="button" id="addLine" class="mini">+ Add line</button></div>
   ${C.prices ? `<div class="sec"><div class="g2">
-    <div class="f"><label for="d_tax">GST</label><select id="d_tax" data-d="tax"><option value="none">No GST</option><option value="add">Add GST to prices</option><option value="incl">Prices include GST</option></select></div>
-    <div class="f"><label for="d_rate">GST rate %</label><input type="number" id="d_rate" data-d="rate" step="0.01" min="0"></div>
+    <div class="f"><label for="d_tax">${R.tax}</label><select id="d_tax" data-d="tax"><option value="none">No ${R.low}</option><option value="add">Add ${R.low} to prices</option><option value="incl">Prices include ${R.low}</option></select></div>
+    <div class="f"><label for="d_rate">${R.tax} rate %</label><input type="number" id="d_rate" data-d="rate" step="0.01" min="0"${R.rate ? '' : ' placeholder="0"'}></div>
     <div class="f"><label for="d_disc">Discount (amount)</label><input type="number" id="d_disc" data-d="discount" step="0.01" min="0" placeholder="0.00"></div>
   </div><small id="gstWarn" class="warn hidden">Only GST-registered businesses may charge GST. Add your GST registration number under "Your business".</small></div>` : ''}
   <div class="sec"><div class="f wide"><label for="d_notes">Notes and terms</label><textarea id="d_notes" data-d="notes" rows="3"></textarea></div>
@@ -130,6 +150,7 @@ $('app').innerHTML = `
  <div class="dm-prev"><div class="paper" id="paper"></div>
   <p class="hint">Live preview. "Download PDF" opens your browser's print window: choose <b>Save as PDF</b>. Everything stays in this browser; nothing is uploaded.</p></div>
 </div>`;
+if (R.paper !== 'A4') { const st = document.createElement('style'); st.textContent = '@page { size: ' + R.paper + '; margin: 14mm; }'; document.head.appendChild(st); }
 const pr = document.createElement('div'); pr.id = 'printroot'; document.body.appendChild(pr);
 const toastEl = document.createElement('div'); toastEl.className = 'toast hidden'; document.body.appendChild(toastEl);
 const toast = m => { toastEl.textContent = m; toastEl.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.add('hidden'), 2200); };
@@ -172,6 +193,22 @@ $('items').addEventListener('click', e => {
 });
 $('addLine').onclick = () => { D.items.push({ d: '', q: '1', u: '', p: '' }); drawItems(); save(); render(); const ins = $('items').querySelectorAll('input[data-k="d"]'); ins[ins.length - 1].focus(); };
 
+// Receipt kinds: ready words for the first free line; own text is never overwritten
+if (C.kinds) {
+  const words = C.kinds.map(k => k[2]), notes = C.kinds.map(k => k[3]).concat('');
+  const pick = id => {
+    const k = C.kinds.find(x => x[0] === id); if (!k) return;
+    let i = D.items.findIndex(it => !String(it.d).trim() || words.includes(it.d)); if (i < 0) { D.items.push({ d: '', q: '1', u: '', p: '' }); i = D.items.length - 1; }
+    D.items[i].d = k[2]; if (notes.includes(D.notes)) D.notes = k[3];
+    if (k[4]) D.x.method = k[4]; else if (D.x.method === 'Cash' && D.x._cash) D.x.method = R.how[0]; D.x._cash = !!k[4];
+    save(); fill(); document.querySelectorAll('[data-kind]').forEach(b => b.setAttribute('aria-pressed', b.id === id));
+    const f = $('items').querySelector(`input[data-i="${i}"][data-k="d"]`), a = f.value.indexOf('['), z = f.value.indexOf(']'); f.focus({ preventScroll: true }); if (a >= 0) f.setSelectionRange(a, z + 1);
+    f.closest('.sec').scrollIntoView({ block: 'nearest' }); ev('dm_kind', { kind: id });
+  };
+  document.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => pick(b.id));
+  const go = () => pick(location.hash.slice(1)); window.addEventListener('hashchange', go); if (location.hash) setTimeout(go, 60);
+}
+
 $('logoIn').onchange = e => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
   const rd = new FileReader();
@@ -194,19 +231,20 @@ function totals() {
   else if (D.tax === 'incl') { gst = r2(net * rate / (100 + rate)); excl = r2(net - gst); }
   return { sub, disc, net, gst, total, excl, rate };
 }
-const docTitle = () => (T === 'invoice' && C.prices && D.tax !== 'none') ? 'Tax Invoice' : C.name;
+const docTitle = () => (T === 'invoice' && C.prices && D.tax !== 'none') ? (R.ti ? 'Tax Invoice' : C.name) : C.name;
 function paperHTML() {
+  const nx = s => C.kinds ? nl(s).replace(/\[[^\]\[]*\]/g, '<mark>$&</mark>') : nl(s);
   const ph = (v, p) => v ? nl(v) : `<span class="ph">${esc(p)}</span>`;
   const lines = D.items.filter(it => String(it.d).trim() || num(it.p) || (!C.prices && num(it.q)));
   const meta = [[C.name + ' no.', D.no], ['Date', fdate(D.date)]].concat(C.extra.filter(f => f.meta !== false && D.x[f.k]).map(f => [f.label, f.type === 'date' ? fdate(D.x[f.k]) : D.x[f.k]]));
-  const from = [biz.addr && nl(biz.addr), biz.uen && 'UEN: ' + esc(biz.uen), biz.gst && 'GST reg. no.: ' + esc(biz.gst), [biz.email, biz.phone].filter(Boolean).map(esc).join(' · ')].filter(Boolean).join('<br>');
-  let h = `<div class="pp-top"><div class="pp-from">${biz.logo ? `<img src="${biz.logo}" alt="">` : ''}<b>${ph(biz.name, 'Your business name')}</b><br>${from || '<span class="ph">Address, UEN, email</span>'}</div>
+  const from = [biz.addr && nl(biz.addr), biz.uen && (R.regOut || R.reg) + ': ' + esc(biz.uen), biz.gst && R.no && R.no + ': ' + esc(biz.gst), [biz.email, biz.phone].filter(Boolean).map(esc).join(' · ')].filter(Boolean).join('<br>');
+  let h = `<div class="pp-top"><div class="pp-from">${biz.logo ? `<img src="${biz.logo}" alt="">` : ''}<b>${ph(biz.name, 'Your business name')}</b><br>${from || '<span class="ph">Address, ' + (R.sg ? 'UEN, ' : '') + 'email' + (R.sg ? '' : ', phone') + '</span>'}</div>
     <div class="pp-title"><h2>${esc(docTitle().toUpperCase())}</h2><table class="pp-meta">${meta.map(m => `<tr><td>${esc(m[0])}</td><td>${esc(m[1])}</td></tr>`).join('')}</table></div></div>`;
   h += `<div class="pp-parties"><div class="pp-party"><div class="pp-lbl">${esc(C.party)}</div>${ph(D.party, 'Name and address')}</div>`;
   if (T === 'po') h += `<div class="pp-party"><div class="pp-lbl">Deliver to</div>${D.x.shipto ? nl(D.x.shipto) : (biz.addr ? nl(biz.addr) : '<span class="ph">Our address</span>')}</div>`;
   h += '</div>';
   h += `<table class="pi"><thead><tr><th style="width:26px">#</th><th>Description</th><th class="r">Qty</th>${C.prices ? '<th class="r">Unit price</th><th class="r">Amount</th>' : '<th>Unit</th>'}</tr></thead><tbody>`;
-  h += lines.length ? lines.map((it, i) => `<tr><td>${i + 1}</td><td>${nl(it.d)}</td><td class="r">${esc(it.q)}</td>${C.prices ? `<td class="r">${money(num(it.p))}</td><td class="r">${money(r2(num(it.q) * num(it.p)))}</td>` : `<td>${esc(it.u)}</td>`}</tr>`).join('')
+  h += lines.length ? lines.map((it, i) => `<tr><td>${i + 1}</td><td>${nx(it.d)}</td><td class="r">${esc(it.q)}</td>${C.prices ? `<td class="r">${money(num(it.p))}</td><td class="r">${money(r2(num(it.q) * num(it.p)))}</td>` : `<td>${esc(it.u)}</td>`}</tr>`).join('')
     : `<tr><td>1</td><td><span class="ph">Item description</span></td><td class="r"><span class="ph">1</span></td>${C.prices ? '<td class="r"><span class="ph">0.00</span></td><td class="r"><span class="ph">0.00</span></td>' : '<td></td>'}</tr>`;
   h += '</tbody></table>';
   if (C.prices) {
@@ -214,21 +252,21 @@ function paperHTML() {
     h += '<div class="pp-tot">';
     if (t.disc > 0 || D.tax === 'add') h += `<div><span>Subtotal</span><span>${money(t.sub)}</span></div>`;
     if (t.disc > 0) h += `<div><span>Discount</span><span>−${money(t.disc)}</span></div>`;
-    if (D.tax === 'add') { if (t.disc > 0) h += `<div><span>Total before GST</span><span>${money(t.net)}</span></div>`; h += `<div><span>GST ${rl}</span><span>${money(t.gst)}</span></div>`; }
-    h += `<div class="grand"><span>${T === 'receipt' ? 'Amount received' : 'Total'}${D.tax !== 'none' ? ' (incl. GST)' : ''}</span><span>${money(t.total)}</span></div>`;
-    if (D.tax === 'incl') h += `<div class="sm"><span>Total excl. GST</span><span>${money(t.excl)}</span></div><div class="sm"><span>GST ${rl} included</span><span>${money(t.gst)}</span></div>`;
+    if (D.tax === 'add') { if (t.disc > 0) h += `<div><span>Total before ${R.low}</span><span>${money(t.net)}</span></div>`; h += `<div><span>${R.tax} ${rl}</span><span>${money(t.gst)}</span></div>`; }
+    h += `<div class="grand"><span>${T === 'receipt' ? 'Amount received' : 'Total'}${D.tax !== 'none' ? ' (incl. ' + R.low + ')' : ''}</span><span>${money(t.total)}</span></div>`;
+    if (D.tax === 'incl') h += `<div class="sm"><span>Total excl. ${R.low}</span><span>${money(t.excl)}</span></div><div class="sm"><span>${R.tax} ${rl} included</span><span>${money(t.gst)}</span></div>`;
     h += '</div>';
   }
   if (T === 'receipt') h += `<div class="pp-block"><b>Paid by:</b> ${esc(D.x.method || '')}${D.x.payref ? ' · <b>Ref:</b> ' + esc(D.x.payref) : ''}<br><span class="pp-stamp">PAID</span></div>`;
   if (C.pay && biz.pay) h += `<div class="pp-block"><div class="pp-lbl">Payment details</div>${nl(biz.pay)}</div>`;
-  if (D.notes) h += `<div class="pp-block"><div class="pp-lbl">${T === 'receipt' ? 'Note' : 'Notes and terms'}</div>${nl(D.notes)}</div>`;
+  if (D.notes) h += `<div class="pp-block"><div class="pp-lbl">${T === 'receipt' ? 'Note' : 'Notes and terms'}</div>${nx(D.notes)}</div>`;
   if (C.sign) h += `<div class="pp-sign"><div>${esc(C.sign[0])}</div><div style="flex:0 0 32%">${esc(C.sign[1])}</div></div>`;
   if (D.made !== false) h += `<div class="pp-made">Made with the free ${esc(lname)} generator at tools.gantry.work</div>`;
   return h;
 }
 function render() {
   $('paper').innerHTML = paperHTML();
-  const w = $('gstWarn'); if (w) w.classList.toggle('hidden', !(T !== 'po' && D.tax !== 'none' && !String(biz.gst || '').trim()));
+  const w = $('gstWarn'); if (w) w.classList.toggle('hidden', !(R.warn && T !== 'po' && D.tax !== 'none' && !String(biz.gst || '').trim()));
 }
 
 // ---------- recent documents ----------
@@ -274,21 +312,21 @@ $('copyBtn').onclick = async () => {
   C.extra.forEach(f => { if (f.meta !== false && D.x[f.k]) out.push(f.label + ': ' + (f.type === 'date' ? fdate(D.x[f.k]) : D.x[f.k])); });
   out.push('');
   D.items.filter(it => String(it.d).trim()).forEach((it, i) => out.push((i + 1) + '. ' + it.d + ' — ' + it.q + (C.prices ? ' × ' + money(num(it.p)) + ' = ' + money(r2(num(it.q) * num(it.p))) : ' ' + (it.u || ''))));
-  if (C.prices) { const t = totals(); out.push(''); if (t.disc > 0) out.push('Discount: −' + money(t.disc)); if (D.tax === 'add') out.push('GST: ' + money(t.gst)); out.push('Total: ' + money(t.total) + (D.tax !== 'none' ? ' (incl. GST)' : '')); }
+  if (C.prices) { const t = totals(); out.push(''); if (t.disc > 0) out.push('Discount: −' + money(t.disc)); if (D.tax === 'add') out.push(R.tax + ': ' + money(t.gst)); out.push('Total: ' + money(t.total) + (D.tax !== 'none' ? ' (incl. ' + R.low + ')' : '')); }
   if (C.pay && biz.pay) out.push('', 'Payment: ' + biz.pay.replace(/\n/g, ' / '));
   const txt = out.join('\n');
   try { await navigator.clipboard.writeText(txt); toast('Copied. Paste into email or WhatsApp.'); } catch (e) { prompt('Copy this text:', txt); }
   ev('dm_copy');
 };
 const EX = {
-  invoice: { party: 'Example Customer Pte Ltd\n20 Sample Street, #05-02\nSingapore 654321\nAttn: Accounts Payable', items: [['Office chairs, model C-200', '6', '185'], ['Delivery and assembly', '1', '120']] },
-  quotation: { party: 'Example Customer Pte Ltd\n20 Sample Street, #05-02\nSingapore 654321\nAttn: Ms Tan', items: [['Supply and install LED panel lights', '24', '68'], ['Dismantle and dispose of old fittings', '1', '280'], ['Labour, after office hours', '1', '450']] },
-  receipt: { party: 'Example Customer Pte Ltd', items: [['Payment for invoice INV-0042', '1', '1230']] },
-  po: { party: 'Example Supplies Pte Ltd\n8 Supplier Lane\nSingapore 456789\nAttn: Sales', items: [['A4 copier paper, 80gsm (box of 5 reams)', '20', '24.50'], ['Toner cartridge, black', '4', '96']] },
-  do: { party: 'Example Customer Pte Ltd\n20 Sample Street, #05-02\nSingapore 654321\nAttn: Store receiving', items: [['Office chairs, model C-200', '6', 'pcs'], ['Assembly hardware kit', '6', 'sets']] }
+  invoice: { party: R.sg ? R.cust + '\nAttn: Accounts Payable' : R.cust, items: [['Office chairs, model C-200', '6', '185'], ['Delivery and assembly', '1', '120']] },
+  quotation: { party: R.sg ? R.cust + '\nAttn: Ms Tan' : R.cust, items: [['Supply and install LED panel lights', '24', '68'], ['Dismantle and dispose of old fittings', '1', '280'], [(R.loc === 'en-US' ? 'Labor' : 'Labour') + ', after office hours', '1', '450']] },
+  receipt: { party: firstLine(R.cust), items: [['Payment for invoice INV-0042', '1', '1230']] },
+  po: { party: R.sup, items: [['A4 copier paper, 80gsm (box of 5 reams)', '20', '24.50'], ['Toner cartridge, black', '4', '96']] },
+  do: { party: R.sg ? R.cust + '\nAttn: Store receiving' : R.cust, items: [['Office chairs, model C-200', '6', 'pcs'], ['Assembly hardware kit', '6', 'sets']] }
 };
 $('exBtn').onclick = () => {
-  if (!biz.name) biz = Object.assign(biz, { name: 'Example Trading Pte Ltd', addr: '10 Example Road, #01-01\nSingapore 123456', uen: '201912345K', email: 'accounts@example.com', phone: '+65 6123 4567', pay: biz.pay || 'PayNow UEN 201912345K\nor Example Bank 123-456789-0' });
+  if (!biz.name) biz = Object.assign(biz, R.biz, { pay: biz.pay || R.biz.pay });
   const e = EX[T]; D.party = e.party;
   D.items = e.items.map(r => C.prices ? { d: r[0], q: r[1], u: '', p: r[2] } : { d: r[0], q: r[1], u: r[2], p: '' });
   save(); fill(); ev('dm_example');
