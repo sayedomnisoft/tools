@@ -14,6 +14,10 @@ const store = {
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const num = v => { const s = String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''); if (s === '' || s === '-' || s === '.') return NaN; const n = parseFloat(s); return isFinite(n) ? n : NaN; };
 const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+/* 28 Dec 2026: visitors outside Singapore start with their own currency and no tax; everybody can change both */
+const ZONE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
+const SG = !ZONE || ZONE === 'Asia/Singapore', TAX = SG ? 'GST' : 'tax';
+const CUR0 = SG ? 'S$' : ZONE === 'Europe/London' ? '£' : /^Europe\/(Zurich|Warsaw|Prague|Budapest|Stockholm|Oslo|Copenhagen|Istanbul|Moscow|Kiev|Kyiv|Bucharest)$/.test(ZONE) ? '' : /^Europe\//.test(ZONE) ? '€' : /^Asia\/(Kolkata|Calcutta)$/.test(ZONE) ? '₹' : /^Asia\/(Kuala_Lumpur|Kuching)$/.test(ZONE) ? 'RM' : ZONE === 'Asia/Manila' ? '₱' : /^Asia\/(Jakarta|Makassar|Jayapura|Pontianak)$/.test(ZONE) ? 'Rp' : '$';
 const cur = () => ($('cur') && $('cur').value || '').trim();
 const money = x => { if (!isFinite(x)) return '—'; const c = cur(); return (x < 0 ? '−' : '') + c + Math.abs(x).toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
 const pct = x => isFinite(x) ? (Math.round(x * 10000) / 100).toLocaleString('en-SG', { maximumFractionDigits: 2 }) + '%' : '—';
@@ -26,18 +30,18 @@ $('app').innerHTML = `
 <div class="pc">
  <div class="box">
   <h2>Quick calculator</h2>
-  <p class="hint">Fill in any two of cost, selling price and ${PCT.toLowerCase()}; the third is worked out (highlighted). Use prices excluding GST.</p>
+  <p class="hint">Fill in any two of cost, selling price and ${PCT.toLowerCase()}; the third is worked out (highlighted). Use prices without ${SG ? 'GST' : 'sales tax or VAT'}.</p>
   <div class="g4">
    <div class="f"><label for="c">Cost</label><input type="text" inputmode="decimal" id="c" data-q="c" placeholder="e.g. 35.00"></div>
    <div class="f"><label for="p">Selling price</label><input type="text" inputmode="decimal" id="p" data-q="p" placeholder="e.g. 50.00"></div>
    <div class="f"><label for="x">${PCT} %</label><input type="text" inputmode="decimal" id="x" data-q="x" placeholder="${MODE === 'margin' ? 'e.g. 30' : 'e.g. 40'}"></div>
-   <div class="f"><label for="cur">Currency</label><input type="text" id="cur" maxlength="5" value="S$"></div>
+   <div class="f"><label for="cur">Currency</label><input type="text" id="cur" maxlength="5" value="${CUR0}"></div>
   </div>
   <div class="tiles">
    <div class="tile"><b id="tProfit">—</b><span>Profit per unit</span></div>
    <div class="tile"><b id="tMargin">—</b><span>Gross margin</span></div>
    <div class="tile"><b id="tMarkup">—</b><span>Markup</span></div>
-   <div class="tile"><b id="tGst">—</b><span>Price incl. <input type="text" inputmode="decimal" id="gst" value="9" aria-label="GST rate" style="width:52px;padding:2px 6px;font-size:16px;display:inline-block">% GST</span></div>
+   <div class="tile"><b id="tGst">—</b><span>Price incl. <input type="text" inputmode="decimal" id="gst" value="${SG ? 9 : 0}" aria-label="${SG ? 'GST' : 'Tax'} rate" style="width:52px;padding:2px 6px;font-size:16px;display:inline-block">% ${TAX}</span></div>
   </div>
   <div class="msg" id="qMsg"></div>
   <div class="g3" style="margin-top:14px">
@@ -54,7 +58,7 @@ $('app').innerHTML = `
    <div class="f"><label for="tgt">Target ${PCT.toLowerCase()} %</label><input type="text" inputmode="decimal" id="tgt" value="${MODE === 'margin' ? '35' : '50'}"></div>
    <div class="f"><label for="rnd">Round prices up to</label><select id="rnd"><option value="none">No rounding</option><option value="0.05">Nearest 5 cents</option><option value="0.90">.90 endings</option><option value="0.99">.99 endings</option><option value="1">Whole dollars</option></select></div>
    <div class="f"><label for="csvIn">Or upload CSV</label><input type="file" id="csvIn" accept=".csv,text/csv,text/plain"></div>
-   <div class="f"><label class="chk" style="margin-top:2px"><input type="checkbox" id="keep" checked> Never lower a current price</label><label class="chk" style="margin-top:8px"><input type="checkbox" id="incl"> Show prices incl. GST</label></div>
+   <div class="f"><label class="chk" style="margin-top:2px"><input type="checkbox" id="keep" checked> Never lower a current price</label><label class="chk" style="margin-top:8px"><input type="checkbox" id="incl"> Show prices incl. ${TAX}</label></div>
   </div>
   <div class="row-acts">
    <button class="b1" id="runBtn">Calculate prices</button>
@@ -72,7 +76,10 @@ const toast = m => { toastEl.textContent = m; toastEl.classList.remove('hidden')
 // ---------- quick calculator ----------
 const S = store.getJ('pc_state', {});
 let order = Array.isArray(S.order) ? S.order.filter(k => ['c', 'p', 'x'].includes(k)).slice(-2) : [];
+const FRESH = !['c', 'p', 'x'].some(k => S[k]);   // first visit: an example instead of four dashes; typing a margin then changes the price
 ['c', 'p', 'x', 'cur', 'gst', 'fixed', 'tgt', 'rnd'].forEach(k => { if (S[k] !== undefined && $(k)) $(k).value = S[k]; });
+if (FRESH) { $('c').value = '35'; $('p').value = '50'; order = ['p', 'c']; }
+document.querySelectorAll('[data-q]').forEach(el => el.addEventListener('focus', () => el.select()));
 if (S.list) $('list').value = S.list;
 if (S.incl) $('incl').checked = true;
 if (S.keep === false) $('keep').checked = false;
@@ -195,7 +202,7 @@ function runList(user) {
   const raise = items.filter(x => !x.kept && isFinite(x.p) && x.sug > x.p).length;
   if (withP.length) s += ` <b>${raise}</b> price${raise === 1 ? '' : 's'} to raise${keep ? '; prices already above target are kept' : ''}.`;
   if (skipped) s += ` ${skipped} row${skipped > 1 ? 's' : ''} without a cost skipped.`;
-  if (incl) s += ' Prices shown include GST.';
+  if (incl) s += ` Prices shown include ${TAX}.`;
   s += '</div>';
   s += `<div class="tw"><table class="pt"><thead><tr><th>Item</th><th>Cost</th><th>Current price</th><th>Current ${PCT.toLowerCase()}</th><th>Suggested price</th><th>New ${PCT.toLowerCase()}</th><th>Change</th></tr></thead><tbody>`;
   s += items.map(x => `<tr class="${x.low ? 'low' : ''}"><td>${esc(x.name)}</td><td>${money(x.c)}</td><td>${isFinite(x.p) ? showP(x.p) : '—'}</td><td class="${x.low ? 'bad' : (isFinite(x.curM) ? 'good' : '')}">${isFinite(x.curM) ? fmtPct(x.curM) : '—'}</td><td class="${x.kept ? '' : 'new'}">${showP(x.sug)}</td><td>${fmtPct(x.newM)}</td><td>${x.kept ? 'keep' : isFinite(x.p) ? (x.sug - x.p >= 0 ? '+' : '') + money(r2((x.sug - x.p) * (incl ? gf : 1))) : '—'}</td></tr>`).join('');
@@ -211,7 +218,7 @@ function tableRows() {
   if (!lastRows) return null;
   const { items, incl, gf } = lastRows, P = v => isFinite(v) ? r2(incl ? v * gf : v).toFixed(2) : '';
   const conv = f => isFinite(f) ? (Math.round((MODE === 'margin' ? f : m2k(f)) * 10000) / 100).toFixed(2) : '';
-  const head = ['Item', 'Cost', 'Current price' + (incl ? ' incl GST' : ''), 'Current ' + PCT.toLowerCase() + ' %', 'Suggested price' + (incl ? ' incl GST' : ''), 'New ' + PCT.toLowerCase() + ' %', 'Below target', 'Action'];
+  const head = ['Item', 'Cost', 'Current price' + (incl ? ' incl ' + TAX : ''), 'Current ' + PCT.toLowerCase() + ' %', 'Suggested price' + (incl ? ' incl ' + TAX : ''), 'New ' + PCT.toLowerCase() + ' %', 'Below target', 'Action'];
   return [head].concat(items.map(x => [x.name, x.c.toFixed(2), P(x.p), conv(x.curM), P(x.sug), conv(x.newM), x.low ? 'yes' : '', x.kept ? 'keep price' : (isFinite(x.p) ? (x.sug > x.p ? 'raise' : 'lower') : 'new price')]));
 }
 $('runBtn').onclick = () => runList(true);
