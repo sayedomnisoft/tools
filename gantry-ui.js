@@ -597,7 +597,36 @@
   }
   var VIDEO_AFTER = { 'year-end-stock-take-checklist': '.kt-steps', 'make-templates': '.mt-get + .disc' };
 
-  function init() { if (EMBED) { embedMode(); return; } header(); trust(); reviewCard(); embedBox(); videoBox(); autoAttach(); pending(); tidy(); kitHeader(); kitCard(); kitHome(); kitAfterDownload(); }
+  /* ---- 8. "Meet Sayed" band at the end of every page (28 Dec 2026) ----
+     Sayed, 28 Dec 2026: "make them easily connect with me or subscribe to substack". Two clear choices, once per page, right above the footer. */
+  function meetBand() {
+    if (SKIP || FRAMED || $('gt-meet') || /^(autopilot|about-sayed|health-check|embeds?)(\/|$)/.test(path)) return;
+    var foot = $('gt-foot') || $('baseFooter') || document.querySelector('body > footer, .wrap > footer, main > footer, footer'); if (!foot || !foot.parentNode) return;
+    var st = document.createElement('style');
+    st.textContent = '#gt-meet{box-sizing:border-box;display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 18px;align-items:center;max-width:760px;margin:36px auto 24px;padding:22px;border-radius:18px;background:#eef1fb;color:#141b3d;text-align:left}' +
+      '#gt-meet img{grid-row:1 / span 2;width:76px;height:76px;margin:0;border-radius:50%;object-fit:cover;background:#fff}' +
+      '#gt-meet h2{margin:0;padding:0;border:0;font:800 22px/1.2 "Schibsted Grotesk",system-ui,-apple-system,Segoe UI,sans-serif;color:#141b3d;text-align:left}' +
+      '#gt-meet p{margin:0;padding:0;max-width:none;font:400 16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#2b335c;text-align:left}' +
+      '#gt-meet div{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}' +
+      '#gt-meet a,#gt-meet a:visited{flex:1 1 220px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 18px;box-sizing:border-box;border-radius:12px;border:2px solid #0a66c2;background:#0a66c2;color:#fff;font:700 16.5px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none}' +
+      '#gt-meet a:hover{background:#084e96;border-color:#084e96}#gt-meet a svg{flex:none;width:20px;height:20px;fill:currentColor}' +
+      '#gt-meet a.gt-meet-l,#gt-meet a.gt-meet-l:visited{background:#fff;border-color:#141b3d;color:#141b3d}#gt-meet a.gt-meet-l:hover{background:#fbf1b0}' +
+      '#gt-meet a:focus-visible{outline:3px solid #ffe45c;outline-offset:2px}' +
+      '@media(max-width:479px){#gt-meet{grid-template-columns:60px minmax(0,1fr);gap:8px 14px;padding:18px 16px;margin:28px 12px 20px;border-radius:16px}#gt-meet img{grid-row:1;width:60px;height:60px}#gt-meet p{grid-column:1 / -1}#gt-meet div{margin-top:8px}}@media print{#gt-meet{display:none!important}}';
+    document.head.appendChild(st);
+    var d = document.createElement('section'); d.id = 'gt-meet'; d.className = 'noprint'; d.setAttribute('aria-label', 'Meet Sayed');
+    d.innerHTML = '<img src="/sayed-160.jpg" alt="Sayed Rashid" width="76" height="76" loading="lazy"><h2>Hi, I\'m Sayed.</h2>' +
+      '<p>I set up systems for Singapore businesses. Stuck on something? Ask me on LinkedIn. Once a week there is also a free letter: what worked, what broke, and the numbers.</p>' +
+      '<div><a class="gt-meet-c" href="https://www.linkedin.com/in/sayedomni/" target="_blank" rel="noopener">' + IN + 'Connect on LinkedIn</a>' +
+      '<a class="gt-meet-l" href="https://www.gantry.work/subscribe?utm_source=tools&amp;utm_medium=' + encodeURIComponent(path) + '&amp;utm_campaign=meet">' + MAIL + 'Get the free letter</a></div>';
+    foot.parentNode.insertBefore(d, foot);
+    /* the older one-line version of the same invitation, right above: one is enough */
+    Array.prototype.forEach.call(document.querySelectorAll('.byline'), function (b) { if (b.querySelector('a[href*="linkedin.com/in/"]')) b.style.display = 'none'; });
+    d.querySelector('.gt-meet-c').addEventListener('click', function () { ev('meet_click', { cta: 'linkedin' }); });
+    d.querySelector('.gt-meet-l').addEventListener('click', function () { ev('meet_click', { cta: 'letter' }); });
+  }
+
+  function init() { if (EMBED) { embedMode(); return; } header(); trust(); reviewCard(); embedBox(); videoBox(); autoAttach(); pending(); tidy(); kitHeader(); kitCard(); kitHome(); kitAfterDownload(); meetBand(); }
   window.GantryLadder = { render: render, trust: trust };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
