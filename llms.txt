@@ -55,6 +55,7 @@ Updated 19 November 2026. Every page below is free to use and to cite.
 - [Markup Calculator](https://tools.gantry.work/markup-calculator.html): markup to margin and back, with GST and break-even.
 - [Break-Even Calculator](https://tools.gantry.work/break-even-calculator.html): break-even units = fixed costs ÷ (price − variable cost per unit), plus margin of safety.
 - [Gross Profit Calculator](https://tools.gantry.work/gross-profit-calculator.html): gross and net margin, with a cost of goods sold helper from stock counts.
+- [Discount Calculator](https://tools.gantry.work/discount-calculator.html): sale price from a price and a percentage, what is left of the profit, and how many more customers a discount needs (20% off with a 40% margin needs 200 customers instead of 100). Tables and spreadsheet formulas.
 - [Price Increase Calculator](https://tools.gantry.work/price-increase-calculator.html): the % change between two prices and the price that keeps your margin when costs rise.
 - [Restaurant Margin Checklist](https://tools.gantry.work/restaurant-margin-checklist.html): a weekly 15-minute check of delivery app fees, food cost and wastage for Singapore F&B.
 - [Shopee and Lazada Payout Reconciliation](https://tools.gantry.work/marketplace-payout-reconciliation-singapore.html): rebuild each payout from gross sales less vouchers, commission, fees, shipping and refunds; book sales at gross; GST on fees needs a valid tax invoice (IRAS).
