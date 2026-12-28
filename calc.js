@@ -446,7 +446,7 @@ const CALCS = {
     calc() {
       const F = parseInt($('fye').value, 10), g = $('gst').value, giro = $('giro').value === 'yes', emp = $('emp').value === 'yes', agm = $('agm').value === 'hold', ar8 = $('obr').value === 'yes';
       const L = [], add = (d, title, src, note) => { if (d.getFullYear() === 2027) L.push({ date: iso(d), title, src, note: (note ? note + ' ' : '') + 'Source: ' + src }); };
-      const S = { gst: 'IRAS GST filing due dates', cpf: 'CPF Board due date for CPF contributions', ais: 'IRAS Auto-Inclusion Scheme', cit: 'IRAS basic guide to corporate income tax', cs: 'IRAS Form C-S/C-S (Lite)/C guidance', ar: 'ACRA annual return deadlines', agm: 'ACRA AGM due dates' };
+      const S = { gst: 'IRAS GST filing due dates', reg: 'IRAS Do I need to register for GST', cpf: 'CPF Board due date for CPF contributions', ais: 'IRAS Auto-Inclusion Scheme', cit: 'IRAS basic guide to corporate income tax', cs: 'IRAS Form C-S/C-S (Lite)/C guidance', ar: 'ACRA annual return deadlines', agm: 'ACRA AGM due dates' };
       const fyl = y => `${eom(y, F).getDate()} ${MON[F - 1]} ${y}`;
       [2025, 2026, 2027].forEach(y => {
         add(eom(y, F + 3), `ECI for the year ended ${fyl(y)}`, S.cit, 'Within 3 months of the year end, unless the company qualifies for the ECI filing waiver.');
@@ -463,7 +463,7 @@ const CALCS = {
           add(due, `GST return${giro ? '' : ' and payment'} for ${per}`, S.gst, 'One month after the end of the accounting period.' + wk);
           if (giro) add(nextWorking(new Date(due.getFullYear(), due.getMonth() + 1, 15)), `GST GIRO deduction for ${per}`, S.gst, 'IRAS deducts on the 15th of the month after the due date, or the next working day.');
         }));
-      }
+      } else add(new Date(2027, 0, 30), 'Apply for GST registration, if your sales passed S$1 million in 2026', S.reg, 'From 1 to 30 January. 30 January falls on a weekend: apply before it.');
       if (emp) {
         for (let m = 0; m < 12; m++) { const forM = new Date(2026, 11 + m, 1), raw = new Date(2027, m, 14), d = nextWorking(raw);
           add(d, `CPF contributions for ${MON[forM.getMonth()]} ${forM.getFullYear()}`, S.cpf, iso(d) === iso(raw) ? 'Pay by the 14th of the following month.' : `The 14th is a ${DAYS[raw.getDay()] === 'Saturday' || DAYS[raw.getDay()] === 'Sunday' ? DAYS[raw.getDay()] : 'public holiday'}, so the deadline moves to the next working day.`); }

@@ -98,7 +98,7 @@
   /* The tools whose next step is the paid Autopilot Pack (S$17): its card stands above the booking card there (section 7). */
   var AP_TOOLS = {
     'invoice-chaser': 'cash', 'ar-aging-report': 'cash', 'dso-calculator': 'cash', 'invoice-due-date-calculator': 'cash', 'statement-of-account-generator': 'cash', 'invoice-generator': 'cash',
-    'cpf-contribution-rates-2027': 'pay', 'payslip-generator-singapore': 'pay', 'overtime-calculator-singapore': 'pay', 'timesheet-calculator': 'pay', 'annual-leave-calculator-singapore': 'leave', 'sick-leave-calculator-singapore': 'leave',
+    'gst-registration-calculator-singapore': 'cash', 'cpf-contribution-rates-2027': 'pay', 'payslip-generator-singapore': 'pay', 'overtime-calculator-singapore': 'pay', 'timesheet-calculator': 'pay', 'annual-leave-calculator-singapore': 'leave', 'sick-leave-calculator-singapore': 'leave',
     'reorder-point-calculator': 'stock', 'stock-take-variance-calculator': 'stock', 'purchase-order-generator': 'stock'
   };
   function nextLink() { return kitTheme() && AP_TOOLS[path] ? '' : hcLink(); }   /* 24 Dec 2026: the kit now has its own card right under the tool (section 7) */
@@ -138,7 +138,7 @@
     'cpf-contribution-rates-2027': 'payroll:hr',
     'invoice-chaser': 'paid:cash', 'ar-aging-report': 'paid:cash', 'dso-calculator': 'paid:cash', 'invoice-due-date-calculator': 'paid:cash',
     'statement-of-account-generator': 'paid:cash', 'invoice-generator': 'paid:cash', 'receipt-generator': 'paid:cash',
-    'month-end-close': 'close5:cash', 'singapore-business-deadlines-2027': 'dates:cash',
+    'month-end-close': 'close5:cash', 'singapore-business-deadlines-2027': 'dates:cash', 'gst-registration-calculator-singapore': 'dates:cash',
     'stock-take-variance-calculator': 'count:stock', 'reorder-point-calculator': 'count:stock', 'slow-moving-stock-calculator': 'count:stock',
     'landed-cost-calculator': 'margin:stock',
     'job-costing-calculator': 'claim:jobs', 'progress-claim-calculator': 'claim:jobs', 'quotation-generator': 'claim:jobs',
@@ -282,7 +282,7 @@
   function bookCard() {
     var d = document.createElement('section'); d.id = 'gt-book'; d.className = 'gt-book noprint'; d.setAttribute('aria-labelledby', 'gtBookH');
     d.innerHTML = '<h2 id="gtBookH">Want a second pair of eyes on this?</h2>' +
-      '<p class="gt-b-l">' + (path === 'cpf-contribution-rates-2027' ? 'Bring one payslip to a free 20-minute call. We check the 2027 figures together and look at how your payroll runs.' : path === 'singapore-employer-changes-2027' ? 'Bring your list to a free 20-minute call. We go through what each change means for your payroll.' : path === 'singapore-corporate-cheques-end-2026' ? 'Bring your list of cheques to a free 20-minute call. We go through how you pay and get paid without them.' : path === 'invoicenow-providers' ? 'Bring the name of your software to a free 20-minute call. We go through the list and what to ask the firm.' : 'Bring this number to a free 20-minute call. You leave with three fixes, ranked by payoff.') + '</p>' +
+      '<p class="gt-b-l">' + (path === 'cpf-contribution-rates-2027' ? 'Bring one payslip to a free 20-minute call. We check the 2027 figures together and look at how your payroll runs.' : path === 'singapore-employer-changes-2027' ? 'Bring your list to a free 20-minute call. We go through what each change means for your payroll.' : path === 'singapore-corporate-cheques-end-2026' ? 'Bring your list of cheques to a free 20-minute call. We go through how you pay and get paid without them.' : path === 'gst-registration-calculator-singapore' ? 'Bring your two numbers to a free 20-minute call. We go through what has to change in your invoices, prices and stock list before GST starts.' : path === 'invoicenow-providers' ? 'Bring the name of your software to a free 20-minute call. We go through the list and what to ask the firm.' : 'Bring this number to a free 20-minute call. You leave with three fixes, ranked by payoff.') + '</p>' +
       '<a class="gt-b-btn" href="' + bookUrl('tool_card') + '">Book the free 20 minutes ' + ARROW + '</a>' +
       '<p class="gt-b-fine">Real examples, not slides.</p>' +
       '<div class="gt-b-who"><img src="/sayed-320.jpg" alt="Sayed Rashid" width="40" height="40" loading="lazy"><span><b>Sayed Rashid</b> · Ex-auditor · 38 systems live</span></div>';

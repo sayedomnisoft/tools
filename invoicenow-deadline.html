@@ -289,7 +289,7 @@ function calculate() {
     document.getElementById('rLabel').textContent = 'YOUR POSITION';
     document.getElementById('rDate').textContent = 'Not yet';
     document.getElementById('rBand').textContent = 'The requirement follows GST registration';
-    document.getElementById('rVerdict').innerHTML = 'The GST InvoiceNow Requirement applies to GST-registered businesses. If you are not registered and have no plans to be, no date applies to you today. <strong>Two things would change that:</strong> registering voluntarily (which puts you in scope immediately) or crossing the S$1 million taxable turnover threshold, which makes registration compulsory. If either is on your horizon, come back and check again.';
+    document.getElementById('rVerdict').innerHTML = 'The GST InvoiceNow Requirement applies to GST-registered businesses. If you are not registered and have no plans to be, no date applies to you today. <strong>Two things would change that:</strong> registering voluntarily (which puts you in scope immediately) or crossing the S$1 million taxable turnover threshold, which makes registration compulsory (<a href="/gst-registration-calculator-singapore.html">check if you are over it, and by when you must apply</a>). If either is on your horizon, come back and check again.';
     renderTimeline(null);
     bump(); show('result'); return;
   }
