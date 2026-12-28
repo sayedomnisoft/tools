@@ -281,7 +281,7 @@
   function bookCard() {
     var d = document.createElement('section'); d.id = 'gt-book'; d.className = 'gt-book noprint'; d.setAttribute('aria-labelledby', 'gtBookH');
     d.innerHTML = '<h2 id="gtBookH">Want a second pair of eyes on this?</h2>' +
-      '<p class="gt-b-l">' + (path === 'singapore-employer-changes-2027' ? 'Bring your list to a free 20-minute call. We go through what each change means for your payroll.' : 'Bring this number to a free 20-minute call. You leave with three fixes, ranked by payoff.') + '</p>' +
+      '<p class="gt-b-l">' + (path === 'singapore-employer-changes-2027' ? 'Bring your list to a free 20-minute call. We go through what each change means for your payroll.' : path === 'singapore-corporate-cheques-end-2026' ? 'Bring your list of cheques to a free 20-minute call. We go through how you pay and get paid without them.' : 'Bring this number to a free 20-minute call. You leave with three fixes, ranked by payoff.') + '</p>' +
       '<a class="gt-b-btn" href="' + bookUrl('tool_card') + '">Book the free 20 minutes ' + ARROW + '</a>' +
       '<p class="gt-b-fine">Real examples, not slides.</p>' +
       '<div class="gt-b-who"><img src="/sayed-320.jpg" alt="Sayed Rashid" width="40" height="40" loading="lazy"><span><b>Sayed Rashid</b> · Ex-auditor · 38 systems live</span></div>';
@@ -427,7 +427,7 @@
   KIT.erp = { h: 'Not ready for a new system yet?', p: 'Three Google Sheets can cover late payers, payslips and low stock in the meantime. They run on a free Gmail account, with no monthly fee.', bar: KIT.any.bar, wait: KIT.any.wait, rows: KIT.any.rows, go: KIT.any.go };
   function kitTheme() {
     if (AP_TOOLS[path]) return AP_TOOLS[path];
-    if (/^(receipt|quotation)-generator$|^get-paid-kit$|^statutory-demand|^13-week/.test(path)) return 'cash';
+    if (/^(receipt|quotation)-generator$|^get-paid-kit$|^statutory-demand|^13-week|^singapore-corporate-cheques/.test(path)) return 'cash';
     if (/^notice-period|^singapore-public-holidays|^singapore-employer-changes|^cpf-/.test(path)) return 'pay';
     if (/slow-moving|obsolete-stock|stock-take|goods-received|delivery-order|landed-cost|marketplace-payout|three-way-match|restaurant-margin/.test(path)) return 'stock';
     if (/^wati|^whatsapp/.test(path)) return 'wa';
