@@ -18,7 +18,7 @@ Updated 19 November 2026. Every page below is free to use and to cite.
 - [How InvoiceNow Works](https://tools.gantry.work/invoicenow-explained.html): one invoice followed through five stops, from the seller's system to the customer and IRAS; Peppol ID, dates, costs and grants.
 - [Free InvoiceNow Solutions](https://tools.gantry.work/invoicenow-free.html): the free-of-charge packages on the official IRAS list, what each covers and their expiry dates.
 - [InvoiceNow Grants](https://tools.gantry.work/invoicenow-grants.html): IMDA's fixed payouts (S$1,000, S$5,000 for own-ERP integration, S$25,000 Queen Bee) and who qualifies.
-- [InvoiceNow Providers vs Access Points](https://tools.gantry.work/invoicenow-providers.html): what an InvoiceNow-Ready Solution Provider does versus an Access Point Provider, checked against IMDA's list.
+- [InvoiceNow IRSP List, searchable](https://tools.gantry.work/invoicenow-providers.html): all 87 InvoiceNow-Ready Solution Providers, 317 resellers and 52 access point providers on IMDA's lists of December 2026; Xero, QuickBooks Online, ABSS and AutoCount are on it, NetSuite and Zoho are not, OCBC stops on 15 March 2027. CSV: https://tools.gantry.work/data/singapore-invoicenow-provider-list-2026-12.csv
 - [Is My Accounting Software InvoiceNow-Ready?](https://tools.gantry.work/invoicenow-software.html): Xero, QuickBooks, Odoo, SAP, NetSuite, Sage, Dynamics, ABSS, AutoCount and Zoho against IMDA's accredited list.
 - [EDGE Grant Calculator for ERP](https://tools.gantry.work/edge-grant-calculator.html): up to 50% for SMEs and 30% for non-SMEs; the Integrated ERP activity caps qualifying cost at S$60,000, so an SME gets at most S$30,000.
 
