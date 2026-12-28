@@ -98,7 +98,7 @@
   /* The tools whose next step is the paid Autopilot Pack (S$17): its card stands above the booking card there (section 7). */
   var AP_TOOLS = {
     'invoice-chaser': 'cash', 'ar-aging-report': 'cash', 'dso-calculator': 'cash', 'invoice-due-date-calculator': 'cash', 'statement-of-account-generator': 'cash', 'invoice-generator': 'cash',
-    'gst-registration-calculator-singapore': 'cash', 'cpf-contribution-rates-2027': 'pay', 'payslip-generator-singapore': 'pay', 'overtime-calculator-singapore': 'pay', 'timesheet-calculator': 'pay', 'annual-leave-calculator-singapore': 'leave', 'sick-leave-calculator-singapore': 'leave',
+    'gst-registration-calculator-singapore': 'cash', 'cpf-contribution-rates-2027': 'pay', 'cpf-calculator-excel': 'pay', 'payslip-generator-singapore': 'pay', 'overtime-calculator-singapore': 'pay', 'timesheet-calculator': 'pay', 'annual-leave-calculator-singapore': 'leave', 'sick-leave-calculator-singapore': 'leave',
     'reorder-point-calculator': 'stock', 'stock-take-variance-calculator': 'stock', 'purchase-order-generator': 'stock'
   };
   function nextLink() { return kitTheme() && AP_TOOLS[path] ? '' : hcLink(); }   /* 24 Dec 2026: the kit now has its own card right under the tool (section 7) */
@@ -135,7 +135,7 @@
     'health-check': 'erp-select:start', 'singapore-sme-systems-checklist': 'erp-select:start', 'erp-readiness': 'erp-select:start', 'erp-roi': 'erp-select:start',
     'inventory-software-cost-calculator': 'erp-select:start', 'edge-grant-calculator': 'erp-select:grants',
     'singapore-employer-changes-2027': 'payroll:hr',
-    'cpf-contribution-rates-2027': 'payroll:hr',
+    'cpf-contribution-rates-2027': 'payroll:hr', 'cpf-calculator-excel': 'payroll:hr',
     'invoice-chaser': 'paid:cash', 'ar-aging-report': 'paid:cash', 'dso-calculator': 'paid:cash', 'invoice-due-date-calculator': 'paid:cash',
     'statement-of-account-generator': 'paid:cash', 'invoice-generator': 'paid:cash', 'receipt-generator': 'paid:cash',
     'month-end-close': 'close5:cash', 'singapore-business-deadlines-2027': 'dates:cash', 'gst-registration-calculator-singapore': 'dates:cash',
@@ -282,7 +282,7 @@
   function bookCard() {
     var d = document.createElement('section'); d.id = 'gt-book'; d.className = 'gt-book noprint'; d.setAttribute('aria-labelledby', 'gtBookH');
     d.innerHTML = '<h2 id="gtBookH">Want a second pair of eyes on this?</h2>' +
-      '<p class="gt-b-l">' + (path === 'cpf-contribution-rates-2027' ? 'Bring one payslip to a free 20-minute call. We check the 2027 figures together and look at how your payroll runs.' : path === 'singapore-employer-changes-2027' ? 'Bring your list to a free 20-minute call. We go through what each change means for your payroll.' : path === 'singapore-corporate-cheques-end-2026' ? 'Bring your list of cheques to a free 20-minute call. We go through how you pay and get paid without them.' : path === 'gst-registration-calculator-singapore' ? 'Bring your two numbers to a free 20-minute call. We go through what has to change in your invoices, prices and stock list before GST starts.' : path === 'invoicenow-providers' ? 'Bring the name of your software to a free 20-minute call. We go through the list and what to ask the firm.' : 'Bring this number to a free 20-minute call. You leave with three fixes, ranked by payoff.') + '</p>' +
+      '<p class="gt-b-l">' + (path === 'cpf-contribution-rates-2027' || path === 'cpf-calculator-excel' ? 'Bring one payslip to a free 20-minute call. We check the 2027 figures together and look at how your payroll runs.' : path === 'singapore-employer-changes-2027' ? 'Bring your list to a free 20-minute call. We go through what each change means for your payroll.' : path === 'singapore-corporate-cheques-end-2026' ? 'Bring your list of cheques to a free 20-minute call. We go through how you pay and get paid without them.' : path === 'gst-registration-calculator-singapore' ? 'Bring your two numbers to a free 20-minute call. We go through what has to change in your invoices, prices and stock list before GST starts.' : path === 'invoicenow-providers' ? 'Bring the name of your software to a free 20-minute call. We go through the list and what to ask the firm.' : 'Bring this number to a free 20-minute call. You leave with three fixes, ranked by payoff.') + '</p>' +
       '<a class="gt-b-btn" href="' + bookUrl('tool_card') + '">Book the free 20 minutes ' + ARROW + '</a>' +
       '<p class="gt-b-fine">Real examples, not slides.</p>' +
       '<div class="gt-b-who"><img src="/sayed-320.jpg" alt="Sayed Rashid" width="40" height="40" loading="lazy"><span><b>Sayed Rashid</b> · Ex-auditor · 38 systems live</span></div>';
@@ -406,7 +406,8 @@
      a. a small yellow button in the header of every page, b. ONE card with an example sheet that does its job once when it scrolls
      into view, c. on the home page a live example in the yellow strip and one line under the matching topics. No pop-up, no bar.
      What may be said: growth2026/product_s17/kit_card/RULE_AND_FACTS.md. The sales page passes the utm words to Stripe with the order.
-     GA4: kit_offer_view, kit_offer_click {place: header | card | strip | topic, theme}. */
+     d. after somebody downloads a free file (28 Dec 2026): one quiet box under the button says what the file leaves to them.
+     GA4: kit_offer_view, kit_offer_click {place: header | card | strip | topic | after-download, theme}. */
   var KIT = {
     cash: { h: 'Or let a sheet do the chasing', p: 'It checks every invoice each morning and emails the reminder from your own Gmail: friendly, then firm, then final. It stops when you record the payment.',
       bar: ['Invoices', 'Every morning'], wait: 'Checking', rows: [['Kopi Corner', '3 days late'], ['Lim Renovation', '14 days late'], ['Tan Bros Trading', '30 days late']],
@@ -462,10 +463,11 @@
       '.gk-c{flex:none;padding:5px 10px;border-radius:999px;background:#eef0f5;color:#5a6280;font-size:13px;font-weight:700;line-height:1.2;transition:background-color .35s,color .35s}' +
       '.gk-c.f{background:#fbf1b0;color:#141b3d}.gk-c.m{background:#ffe0c7;color:#8a3405}.gk-c.x{background:#fbdcde;color:#9b1f2b}.gk-c.ok{background:#d9f2e3;color:#14613b}' +
       '.gk-e{padding:7px 12px;border-top:1px solid #e6e8ef;background:#f8f9fc;font-size:12.5px;color:#5a6280}' +
+      '.gt-dl{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:16px 0 6px;padding:16px 18px 17px;border-radius:14px;background:#fbf1b0;color:#141b3d;text-align:left}.gt-dl p{flex:1 1 260px;margin:0!important;font:450 16px/1.5 ' + F + ';color:#141b3d;max-width:60ch}.gt-dl b{font-weight:750}' +
       '.ap-live{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:5px 11px;border-radius:999px;background:#fff;color:#141b3d;font-size:14px;line-height:1.35;transition:opacity .25s}.ap-live i{flex:none;width:8px;height:8px;border-radius:50%;background:#1f7a4d}.ap-live.off{opacity:0}' +
       'a.ht-kit,a.ht-kit:visited{display:block;margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#fbf1b0;color:#141b3d;font:400 15.5px/1.45 ' + F + ';text-decoration:none}a.ht-kit b{color:#1f3fbf;white-space:nowrap}a.ht-kit:hover b{text-decoration:underline}' +
       '@media(max-width:480px){.gt-kit{padding:20px 16px;gap:18px}a.gk-b{width:100%;justify-content:center;box-sizing:border-box}}' +
-      '@media(prefers-reduced-motion:reduce){.gk-c,.ap-live{transition:none}}@media print{.gt-kit,a.gt-kbtn,a.ht-kit{display:none!important}}';
+      '@media(prefers-reduced-motion:reduce){.gk-c,.ap-live{transition:none}}@media print{.gt-kit,a.gt-kbtn,a.ht-kit,.gt-dl{display:none!important}}';
     document.head.appendChild(st);
   }
   function whenSeen(el, share, fn) {
@@ -498,6 +500,26 @@
     var c = d.querySelectorAll('.gk-c'), set = function (g) { c[g[1]].textContent = g[2]; c[g[1]].className = 'gk-c ' + g[3]; };
     whenSeen(d.querySelector('.gk-s'), 0.6, function () { K.go.forEach(function (g) { if (CALM) set(g); else setTimeout(function () { set(g); }, g[0]); }); });
     whenSeen(d, 0.4, function () { ev('kit_offer_view', { place: 'card', theme: th }); });
+  }
+  var AFTER = {
+    cpf: 'It works out CPF, but it does not write payslips. A second sheet can: it makes each payslip as a PDF and emails it after you approve the month.',
+    pay: 'This one is filled in by hand, one person at a time. A second sheet does the whole team: it works out overtime, leave and CPF, and emails each payslip after you approve the month.',
+    leave: 'You type every day of leave yourself. In a second sheet your staff ask on a form, you press approve, and the balance changes by itself.',
+    stock: 'This one is filled in by hand. A second sheet watches your stock: orders from your order form come off by themselves, and every morning an email tells you what is low.',
+    cash: 'This one shows the money that should come in. A second sheet chases what is late: friendly at 3 days, firm at 14, final at 30. It stops when you record the payment.',
+    any: 'Three other sheets take over the monthly jobs: chase late payers, work out payslips and watch your stock.'
+  };
+  function kitAfterDownload() {
+    if (SKIP || FRAMED || EMBED || $('cxNext')) return;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[download][href*="/templates/"], a[download][href*="/kits/"]'); if (!a) return;
+      var f = a.getAttribute('href'), th = /payslip|cpf/i.test(f) ? 'pay' : /leave-tracker/i.test(f) ? 'leave' : /stock|purchase-order|goods-received/i.test(f) ? 'stock' : /cash|paid/i.test(f) ? 'cash' : 'any';
+      var box = $('gt-dl'), host = a.closest('.tpl') || a.closest('.xl-box') || a.closest('section, p, div') || a.parentNode; if (box) { if (box.getAttribute('data-t') === th && host.contains(box)) return; box.remove(); }
+      kitStyle(); box = document.createElement('div'); box.id = 'gt-dl'; box.className = 'gt-dl noprint'; box.setAttribute('data-t', th);
+      box.innerHTML = '<p><b>Your file is in your downloads.</b> ' + esc(/cpf/i.test(f) ? AFTER.cpf : AFTER[th]) + '</p><a class="gk-b" href="' + esc(kitUrl('after-download')) + '">See the S$17 pack ' + ARROW + '</a>';
+      if (host.matches('p')) host.parentNode.insertBefore(box, host.nextSibling); else if (host.matches('.xl-box')) host.parentNode.insertBefore(box, host.nextSibling); else host.appendChild(box);
+      kitClick(box.querySelector('.gk-b'), 'after-download', th); ev('kit_offer_view', { place: 'after-download', theme: th });
+    });
   }
   function kitHome() {
     if (path !== 'tools-home') return;
@@ -575,7 +597,7 @@
   }
   var VIDEO_AFTER = { 'year-end-stock-take-checklist': '.kt-steps', 'make-templates': '.mt-get + .disc' };
 
-  function init() { if (EMBED) { embedMode(); return; } header(); trust(); reviewCard(); embedBox(); videoBox(); autoAttach(); pending(); tidy(); kitHeader(); kitCard(); kitHome(); }
+  function init() { if (EMBED) { embedMode(); return; } header(); trust(); reviewCard(); embedBox(); videoBox(); autoAttach(); pending(); tidy(); kitHeader(); kitCard(); kitHome(); kitAfterDownload(); }
   window.GantryLadder = { render: render, trust: trust };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
