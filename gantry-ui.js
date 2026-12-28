@@ -307,7 +307,7 @@
     if (fk && !pageKit() && !$('ladder') && !$('result') && !$('results')) { after.appendChild(kitBox(fk)); ensureKits(); offerShown(fk, 'page'); }
     /* the printable PDFs on the open guide pages go behind the same short form (kitclaim.js) */
     if (document.querySelector('a[href*="kits/"][href$=".pdf"]')) ensureKits();
-    var book = bookCard(); after.appendChild(book);
+    var book = bookCard(); if (!document.querySelector('meta[name="gantry-book"][content="no"]')) after.appendChild(book);   /* 28 Dec 2026: pages for workers and shops abroad (time card) do not offer a call in Singapore */
     /* 22 Dec 2026: a tool without a result ladder (reports, document makers, guides) gets the Connect card right after the booking card */
     if (!$('ladder') && !$('result') && !$('results')) {
       var li = document.createElement('div'); li.className = 'gt-li-after noprint'; li.innerHTML = (hasMeet() ? '' : liCard('result')) + nextLink(); after.appendChild(li);   /* 28 Dec 2026: one LinkedIn box a page is enough, the big one stands at the foot */
