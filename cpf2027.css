@@ -85,7 +85,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .cp-b span, .cp-age button { transition: none; } }
 @media print {
-  body.cp > *:not(#cpPrint) { display: none !important; }
+  body.cp:has(> #cpPrint) > *:not(#cpPrint) { display: none !important; }
   @page { size: A4; margin: 9mm 13mm 8mm; }
   body.cp > #cpPrint { display: block !important; }   /* jan2027.css hides everything but its own sheet */
   #cpPrint { color: #141b3d; font: 400 9.5pt/1.35 var(--font); }

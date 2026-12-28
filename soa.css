@@ -54,7 +54,7 @@ table.pp-age td { padding:7px 6px; border:1px solid #e3e5ef; text-align:center; 
 }
 @media print {
   body { background:#fff !important; padding:0 !important; display:block !important; min-height:0 !important; }
-  body > *:not(#printroot) { display:none !important; }
+  body:has(> #printroot > *) > *:not(#printroot) { display:none !important; }   /* only when a statement is ready: before that the page itself prints */
   #printroot { display:block !important; }
   #printroot .paper { box-shadow:none; border-radius:0; padding:0; font-size:11.5px; }
   #printroot .paper + .paper { break-before:page; page-break-before:always; }

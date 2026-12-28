@@ -160,9 +160,9 @@
 }
 @media (prefers-reduced-motion: reduce) { .jn-list button, .jn-bx, .jn-bx::after { transition: none; } }
 @media print {
-  body > *:not(#jnPrint) { display: none !important; }
-  @page { size: A4; margin: 14mm 15mm; }
-  #jnPrint { display: block; color: #141b3d; font: 400 10.5pt/1.4 var(--font); }
+  body:has(> #jnPrint) > *:not(#jnPrint) { display: none !important; }   /* only where this sheet exists: 13 pages load this file */
+  @page jn { size: A4; margin: 14mm 15mm; }
+  #jnPrint { page: jn; display: block; color: #141b3d; font: 400 10.5pt/1.4 var(--font); }
   #jnPrint h1 { font: 850 25pt/1.05 var(--font); letter-spacing: -.045em; margin: 0 0 3mm; } #jnPrint h2 { font: 800 13pt/1.2 var(--font); letter-spacing: -.02em; margin: 6mm 0 1.5mm; }
   #jnPrint p { margin: 0 0 2mm; font: 400 10pt/1.4 var(--font); }
   #jnPrint table { width: 100%; border-collapse: collapse; } #jnPrint td, #jnPrint th { text-align: left; padding: 1.7mm 3mm 1.7mm 0; border-bottom: .3mm solid #cfd4e2; vertical-align: top; font: 500 10pt/1.35 var(--font); } #jnPrint th { font-weight: 700; border-bottom: .6mm solid #141b3d; }
