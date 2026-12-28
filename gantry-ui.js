@@ -99,7 +99,7 @@
   var AP_TOOLS = {
     'invoice-chaser': 'cash', 'ar-aging-report': 'cash', 'dso-calculator': 'cash', 'invoice-due-date-calculator': 'cash', 'statement-of-account-generator': 'cash', 'invoice-generator': 'cash',
     'invoice-tracker-template': 'cash', 'gst-registration-calculator-singapore': 'cash', 'cpf-contribution-rates-2027': 'pay', 'cpf-calculator-excel': 'pay', 'payslip-generator-singapore': 'pay', 'overtime-calculator-singapore': 'pay', 'timesheet-calculator': 'pay', 'annual-leave-calculator-singapore': 'leave', 'sick-leave-calculator-singapore': 'leave',
-    'reorder-point-calculator': 'stock', 'stock-take-variance-calculator': 'stock', 'purchase-order-generator': 'stock'
+    'inventory-tracker-template': 'stock', 'reorder-point-calculator': 'stock', 'stock-take-variance-calculator': 'stock', 'purchase-order-generator': 'stock'
   };
   function nextLink() { return kitTheme() && AP_TOOLS[path] ? '' : hcLink(); }   /* 24 Dec 2026: the kit now has its own card right under the tool (section 7) */
   /* the review pages: one card near the booking step, visible before anything is booked */
@@ -139,7 +139,7 @@
     'invoice-tracker-template': 'paid:cash', 'invoice-chaser': 'paid:cash', 'ar-aging-report': 'paid:cash', 'dso-calculator': 'paid:cash', 'invoice-due-date-calculator': 'paid:cash',
     'statement-of-account-generator': 'paid:cash', 'invoice-generator': 'paid:cash', 'receipt-generator': 'paid:cash',
     'month-end-close': 'close5:cash', 'singapore-business-deadlines-2027': 'dates:cash', 'gst-registration-calculator-singapore': 'dates:cash',
-    'stock-take-variance-calculator': 'count:stock', 'reorder-point-calculator': 'count:stock', 'slow-moving-stock-calculator': 'count:stock',
+    'inventory-tracker-template': 'count:stock', 'stock-take-variance-calculator': 'count:stock', 'reorder-point-calculator': 'count:stock', 'slow-moving-stock-calculator': 'count:stock',
     'landed-cost-calculator': 'margin:stock',
     'job-costing-calculator': 'claim:jobs', 'progress-claim-calculator': 'claim:jobs', 'quotation-generator': 'claim:jobs',
     'profit-margin-calculator': 'margin:margin', 'markup-calculator': 'margin:margin', 'gross-profit-calculator': 'margin:margin',
@@ -282,7 +282,7 @@
   function bookCard() {
     var d = document.createElement('section'); d.id = 'gt-book'; d.className = 'gt-book noprint'; d.setAttribute('aria-labelledby', 'gtBookH');
     d.innerHTML = '<h2 id="gtBookH">Want a second pair of eyes on this?</h2>' +
-      '<p class="gt-b-l">' + (path === 'invoice-tracker-template' ? 'Bring your list of late invoices to a free 20-minute call. We look at who pays late, why, and what to change.' : path === 'cpf-contribution-rates-2027' || path === 'cpf-calculator-excel' ? 'Bring one payslip to a free 20-minute call. We check the 2027 figures together and look at how your payroll runs.' : path === 'singapore-employer-changes-2027' ? 'Bring your list to a free 20-minute call. We go through what each change means for your payroll.' : path === 'singapore-corporate-cheques-end-2026' ? 'Bring your list of cheques to a free 20-minute call. We go through how you pay and get paid without them.' : path === 'gst-registration-calculator-singapore' ? 'Bring your two numbers to a free 20-minute call. We go through what has to change in your invoices, prices and stock list before GST starts.' : path === 'ocbc-invoicenow-ending' ? 'Bring the name of your accounting software to a free 20-minute call. We go through which provider fits and how your invoices get into the books.' : path === 'invoicenow-providers' ? 'Bring the name of your software to a free 20-minute call. We go through the list and what to ask the firm.' : 'Bring this number to a free 20-minute call. You leave with three fixes, ranked by payoff.') + '</p>' +
+      '<p class="gt-b-l">' + (path === 'inventory-tracker-template' ? 'Bring your stock list to a free 20-minute call. We look at what runs out, what stands still, and at which numbers to order again.' : path === 'invoice-tracker-template' ? 'Bring your list of late invoices to a free 20-minute call. We look at who pays late, why, and what to change.' : path === 'cpf-contribution-rates-2027' || path === 'cpf-calculator-excel' ? 'Bring one payslip to a free 20-minute call. We check the 2027 figures together and look at how your payroll runs.' : path === 'singapore-employer-changes-2027' ? 'Bring your list to a free 20-minute call. We go through what each change means for your payroll.' : path === 'singapore-corporate-cheques-end-2026' ? 'Bring your list of cheques to a free 20-minute call. We go through how you pay and get paid without them.' : path === 'gst-registration-calculator-singapore' ? 'Bring your two numbers to a free 20-minute call. We go through what has to change in your invoices, prices and stock list before GST starts.' : path === 'ocbc-invoicenow-ending' ? 'Bring the name of your accounting software to a free 20-minute call. We go through which provider fits and how your invoices get into the books.' : path === 'invoicenow-providers' ? 'Bring the name of your software to a free 20-minute call. We go through the list and what to ask the firm.' : 'Bring this number to a free 20-minute call. You leave with three fixes, ranked by payoff.') + '</p>' +
       '<a class="gt-b-btn" href="' + bookUrl('tool_card') + '">Book the free 20 minutes ' + ARROW + '</a>' +
       '<p class="gt-b-fine">Real examples, not slides.</p>' +
       '<div class="gt-b-who"><img src="/sayed-320.jpg" alt="Sayed Rashid" width="40" height="40" loading="lazy"><span><b>Sayed Rashid</b> · Ex-auditor · 38 systems live</span></div>';
@@ -310,7 +310,7 @@
     var book = bookCard(); after.appendChild(book);
     /* 22 Dec 2026: a tool without a result ladder (reports, document makers, guides) gets the Connect card right after the booking card */
     if (!$('ladder') && !$('result') && !$('results')) {
-      var li = document.createElement('div'); li.className = 'gt-li-after noprint'; li.innerHTML = liCard('result') + nextLink(); after.appendChild(li);
+      var li = document.createElement('div'); li.className = 'gt-li-after noprint'; li.innerHTML = (hasMeet() ? '' : liCard('result')) + nextLink(); after.appendChild(li);   /* 28 Dec 2026: one LinkedIn box a page is enough, the big one stands at the foot */
       var who = book.querySelector('.gt-b-who'); if (who) who.parentNode.removeChild(who);   /* one photo of Sayed is enough */
     }
     var move = function (sel) { kids(card, sel).forEach(function (el) { after.appendChild(el); }); };
@@ -599,8 +599,9 @@
 
   /* ---- 8. "Meet Sayed" band at the end of every page (28 Dec 2026) ----
      Sayed, 28 Dec 2026: "make them easily connect with me or subscribe to substack". Two clear choices, once per page, right above the footer. */
+  function hasMeet() { return !(SKIP || FRAMED || /^(autopilot|about-sayed|health-check|embeds?)(\/|$)/.test(path)); }
   function meetBand() {
-    if (SKIP || FRAMED || $('gt-meet') || /^(autopilot|about-sayed|health-check|embeds?)(\/|$)/.test(path)) return;
+    if (!hasMeet() || $('gt-meet')) return;
     var foot = $('gt-foot') || $('baseFooter') || document.querySelector('body > footer, .wrap > footer, main > footer, footer'); if (!foot || !foot.parentNode) return;
     var st = document.createElement('style');
     st.textContent = '#gt-meet{box-sizing:border-box;display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 18px;align-items:center;max-width:760px;margin:36px auto 24px;padding:22px;border-radius:18px;background:#eef1fb;color:#141b3d;text-align:left}' +
