@@ -508,17 +508,19 @@
     stock: 'This one is filled in by hand. A second sheet watches your stock: orders from your order form come off by themselves, and every morning an email tells you what is low.',
     cash: 'This one shows the money that should come in. A second sheet chases what is late: friendly at 3 days, firm at 14, final at 30. It stops when you record the payment.',
     inv: 'An invoice asks once. A second sheet asks again: friendly at 3 days late, firm at 14, final at 30. It stops when you record the payment.',
+    time: 'This one is typed by hand. A second sheet takes the clocked shifts, works out overtime, leave and CPF, and emails each payslip after you approve the month.',
     any: 'Three other sheets take over the monthly jobs: chase late payers, work out payslips and watch your stock.'
   };
   function kitAfterDownload() {
     if (SKIP || FRAMED || EMBED || $('cxNext')) return;
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[download][href*="/templates/"], a[download][href*="/kits/"]'); if (!a) return;
-      var f = a.getAttribute('href'), th = /payslip|cpf/i.test(f) ? 'pay' : /leave-tracker/i.test(f) ? 'leave' : /stock|purchase-order|goods-received/i.test(f) ? 'stock' : /cash|paid|invoice-template/i.test(f) ? 'cash' : 'any', inv = /invoice-template/i.test(f), home = true; try { home = /^Asia\/(Singapore|Kuala_Lumpur|Kuching)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (x) {}
+      var f = a.getAttribute('href'), th = /payslip|cpf|timesheet-template/i.test(f) ? 'pay' : /leave-tracker/i.test(f) ? 'leave' : /stock|purchase-order|goods-received/i.test(f) ? 'stock' : /cash|paid|invoice-template/i.test(f) ? 'cash' : 'any', inv = /invoice-template/i.test(f), time = /timesheet-template/i.test(f), home = true; try { home = /^Asia\/(Singapore|Kuala_Lumpur|Kuching)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (x) {}
       var box = $('gt-dl'), host = a.closest('.tpl') || a.closest('.xl-box') || a.closest('section, p, div') || a.parentNode; if (box) { if (box.getAttribute('data-t') === th && host.contains(box)) return; box.remove(); }
       kitStyle(); box = document.createElement('div'); box.id = 'gt-dl'; box.className = 'gt-dl noprint'; box.setAttribute('data-t', th);
       if (inv && !home) { box.innerHTML = '<p><b>Your file is in your downloads.</b> An invoice asks once. The free invoice tracker shows who has not paid yet, and which message to send.</p><a class="gk-b" href="/invoice-tracker-template.html">Get the free tracker ' + ARROW + '</a>'; host.appendChild(box); ev('next_offer_view', { place: 'after-download', what: 'invoice-tracker' }); return; }   /* the pack is made for Singapore */
-      box.innerHTML = '<p><b>Your file is in your downloads.</b> ' + esc(/cpf/i.test(f) ? AFTER.cpf : inv ? AFTER.inv : AFTER[th]) + '</p><a class="gk-b" href="' + esc(kitUrl('after-download')) + '">See the S$17 pack ' + ARROW + '</a>';
+      if (time && !home) { box.innerHTML = '<p><b>Your file is in your downloads.</b> Do you send your hours to a customer? The free hourly invoice has a line for each date, with hours and rate.</p><a class="gk-b" href="/free-invoice-template.html#hours">Get the hourly invoice ' + ARROW + '</a>'; host.appendChild(box); ev('next_offer_view', { place: 'after-download', what: 'hourly-invoice' }); return; }
+      box.innerHTML = '<p><b>Your file is in your downloads.</b> ' + esc(/cpf/i.test(f) ? AFTER.cpf : inv ? AFTER.inv : time ? AFTER.time : AFTER[th]) + '</p><a class="gk-b" href="' + esc(kitUrl('after-download')) + '">See the S$17 pack ' + ARROW + '</a>';
       if (host.matches('p')) host.parentNode.insertBefore(box, host.nextSibling); else if (host.matches('.xl-box')) host.parentNode.insertBefore(box, host.nextSibling); else host.appendChild(box);
       kitClick(box.querySelector('.gk-b'), 'after-download', th); ev('kit_offer_view', { place: 'after-download', theme: th });
     });
