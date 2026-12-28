@@ -98,7 +98,7 @@
   /* The tools whose next step is the paid Autopilot Pack (S$17): its card stands above the booking card there (section 7). */
   var AP_TOOLS = {
     'invoice-chaser': 'cash', 'ar-aging-report': 'cash', 'dso-calculator': 'cash', 'invoice-due-date-calculator': 'cash', 'statement-of-account-generator': 'cash', 'invoice-generator': 'cash',
-    'invoice-tracker-template': 'cash', 'gst-registration-calculator-singapore': 'cash', 'cpf-contribution-rates-2027': 'pay', 'cpf-calculator-excel': 'pay', 'payslip-generator-singapore': 'pay', 'overtime-calculator-singapore': 'pay', 'timesheet-calculator': 'pay', 'annual-leave-calculator-singapore': 'leave', 'sick-leave-calculator-singapore': 'leave',
+    'invoice-tracker-template': 'cash', 'free-invoice-template': 'cash', 'gst-registration-calculator-singapore': 'cash', 'cpf-contribution-rates-2027': 'pay', 'cpf-calculator-excel': 'pay', 'payslip-generator-singapore': 'pay', 'overtime-calculator-singapore': 'pay', 'timesheet-calculator': 'pay', 'annual-leave-calculator-singapore': 'leave', 'sick-leave-calculator-singapore': 'leave',
     'inventory-tracker-template': 'stock', 'reorder-point-calculator': 'stock', 'stock-take-variance-calculator': 'stock', 'purchase-order-generator': 'stock'
   };
   function nextLink() { return kitTheme() && AP_TOOLS[path] ? '' : hcLink(); }   /* 24 Dec 2026: the kit now has its own card right under the tool (section 7) */
@@ -136,7 +136,7 @@
     'inventory-software-cost-calculator': 'erp-select:start', 'edge-grant-calculator': 'erp-select:grants',
     'singapore-employer-changes-2027': 'payroll:hr',
     'cpf-contribution-rates-2027': 'payroll:hr', 'cpf-calculator-excel': 'payroll:hr',
-    'invoice-tracker-template': 'paid:cash', 'invoice-chaser': 'paid:cash', 'ar-aging-report': 'paid:cash', 'dso-calculator': 'paid:cash', 'invoice-due-date-calculator': 'paid:cash',
+    'invoice-tracker-template': 'paid:cash', 'free-invoice-template': 'paid:cash', 'invoice-chaser': 'paid:cash', 'ar-aging-report': 'paid:cash', 'dso-calculator': 'paid:cash', 'invoice-due-date-calculator': 'paid:cash',
     'statement-of-account-generator': 'paid:cash', 'invoice-generator': 'paid:cash', 'receipt-generator': 'paid:cash',
     'month-end-close': 'close5:cash', 'singapore-business-deadlines-2027': 'dates:cash', 'gst-registration-calculator-singapore': 'dates:cash',
     'inventory-tracker-template': 'count:stock', 'stock-take-variance-calculator': 'count:stock', 'reorder-point-calculator': 'count:stock', 'slow-moving-stock-calculator': 'count:stock',
@@ -507,16 +507,18 @@
     leave: 'You type every day of leave yourself. In a second sheet your staff ask on a form, you press approve, and the balance changes by itself.',
     stock: 'This one is filled in by hand. A second sheet watches your stock: orders from your order form come off by themselves, and every morning an email tells you what is low.',
     cash: 'This one shows the money that should come in. A second sheet chases what is late: friendly at 3 days, firm at 14, final at 30. It stops when you record the payment.',
+    inv: 'An invoice asks once. A second sheet asks again: friendly at 3 days late, firm at 14, final at 30. It stops when you record the payment.',
     any: 'Three other sheets take over the monthly jobs: chase late payers, work out payslips and watch your stock.'
   };
   function kitAfterDownload() {
     if (SKIP || FRAMED || EMBED || $('cxNext')) return;
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[download][href*="/templates/"], a[download][href*="/kits/"]'); if (!a) return;
-      var f = a.getAttribute('href'), th = /payslip|cpf/i.test(f) ? 'pay' : /leave-tracker/i.test(f) ? 'leave' : /stock|purchase-order|goods-received/i.test(f) ? 'stock' : /cash|paid/i.test(f) ? 'cash' : 'any';
+      var f = a.getAttribute('href'), th = /payslip|cpf/i.test(f) ? 'pay' : /leave-tracker/i.test(f) ? 'leave' : /stock|purchase-order|goods-received/i.test(f) ? 'stock' : /cash|paid|invoice-template/i.test(f) ? 'cash' : 'any', inv = /invoice-template/i.test(f), home = true; try { home = /^Asia\/(Singapore|Kuala_Lumpur|Kuching)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (x) {}
       var box = $('gt-dl'), host = a.closest('.tpl') || a.closest('.xl-box') || a.closest('section, p, div') || a.parentNode; if (box) { if (box.getAttribute('data-t') === th && host.contains(box)) return; box.remove(); }
       kitStyle(); box = document.createElement('div'); box.id = 'gt-dl'; box.className = 'gt-dl noprint'; box.setAttribute('data-t', th);
-      box.innerHTML = '<p><b>Your file is in your downloads.</b> ' + esc(/cpf/i.test(f) ? AFTER.cpf : AFTER[th]) + '</p><a class="gk-b" href="' + esc(kitUrl('after-download')) + '">See the S$17 pack ' + ARROW + '</a>';
+      if (inv && !home) { box.innerHTML = '<p><b>Your file is in your downloads.</b> An invoice asks once. The free invoice tracker shows who has not paid yet, and which message to send.</p><a class="gk-b" href="/invoice-tracker-template.html">Get the free tracker ' + ARROW + '</a>'; host.appendChild(box); ev('next_offer_view', { place: 'after-download', what: 'invoice-tracker' }); return; }   /* the pack is made for Singapore */
+      box.innerHTML = '<p><b>Your file is in your downloads.</b> ' + esc(/cpf/i.test(f) ? AFTER.cpf : inv ? AFTER.inv : AFTER[th]) + '</p><a class="gk-b" href="' + esc(kitUrl('after-download')) + '">See the S$17 pack ' + ARROW + '</a>';
       if (host.matches('p')) host.parentNode.insertBefore(box, host.nextSibling); else if (host.matches('.xl-box')) host.parentNode.insertBefore(box, host.nextSibling); else host.appendChild(box);
       kitClick(box.querySelector('.gk-b'), 'after-download', th); ev('kit_offer_view', { place: 'after-download', theme: th });
     });

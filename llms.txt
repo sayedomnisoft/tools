@@ -33,6 +33,7 @@ Updated 19 November 2026. Every page below is free to use and to cite.
 - [Statutory Demand for an Unpaid Invoice in Singapore](https://tools.gantry.work/statutory-demand-unpaid-invoice-singapore.html): IRDA section 125 (more than S$15,000 due, served at the registered office, 3 weeks), Small Claims up to S$20,000 or S$30,000 with consent, a dated collection ladder.
 
 ## Documents (free PDF generators)
+- [Free Invoice Template](https://tools.gantry.work/free-invoice-template.html): invoice templates for Word, Excel, Google Sheets and PDF in four kinds (any business, by the hour, products with shipping, contractor with labor, materials and deposit). The visitor types business name, address, bank details, tax rate and terms once and the downloaded file already has them; US Letter or A4; Excel works out amounts, tax, total and due date. Also: five things that get an invoice paid, payment terms (due on receipt, net 7, net 14, net 30), and what official pages in the US, UK, Australia and Singapore say must be on an invoice.
 - [Invoice Generator](https://tools.gantry.work/invoice-generator.html): PDF invoices and Singapore GST tax invoices with logo, numbering and payment details.
 - [Quotation Generator](https://tools.gantry.work/quotation-generator.html): quotes with GST and a validity date that turn into an invoice in one click.
 - [Receipt Generator](https://tools.gantry.work/receipt-generator.html): payment receipts for cash, PayNow, bank transfer or card.
