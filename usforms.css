@@ -1,0 +1,32 @@
+/* Printable US forms (28 Dec 2026), written by build_usforms.py. Every class starts with uf-. The form is typed into on the page and printed from it. */
+.uf-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 12px}
+.uf-bar button,.flag a.uf-dl{font:inherit;font-size:15px;font-weight:700;min-height:46px;padding:10px 16px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.uf-bar button.uf-main{background:var(--blue);border-color:var(--blue);color:#fff}
+.uf-bar button:focus-visible,.flag a.uf-dl:focus-visible,.uf input:focus-visible,.uf textarea:focus-visible,.uf-bar select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.uf-bar label{font-size:14px;color:var(--ink-2);display:inline-flex;gap:6px;align-items:center}.uf-bar select{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:4px 8px;color:var(--ink)}
+.uf{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 22px;box-shadow:0 10px 30px -18px rgba(20,27,61,.35);color:#141b3d}
+.uf-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;border-bottom:3px solid #141b3d;padding-bottom:10px;margin-bottom:12px}
+.uf-h .uf-t{font-size:26px;font-weight:850;letter-spacing:-.02em;line-height:1.05}.uf-biz{flex:0 1 300px}.uf-h input{text-align:right;font-weight:700}
+.uf input,.uf textarea{font:inherit;font-size:16px;color:#1b3fa8;background:#f7f9ff;border:0;border-bottom:1.5px solid #aab3cf;border-radius:4px 4px 0 0;width:100%;padding:6px 7px;min-height:38px;box-sizing:border-box}
+.uf textarea{border:1.5px solid #c3cadf;border-radius:7px;resize:vertical;line-height:1.4}
+.uf-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px 14px}.uf-g>label{font-size:12.5px;font-weight:700;color:#474f6e;display:block}.uf-g>label>span{display:block;margin-bottom:1px}
+.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}.w6{grid-column:span 6}
+.uf-s{font-size:14px;font-weight:800;margin:16px 0 6px;color:#141b3d}
+.uf-scroll{overflow-x:auto}.uf table{width:100%;border-collapse:collapse;margin:0}.uf th{background:#141b3d;color:#fff;font-size:12.5px;font-weight:700;text-align:left;padding:7px 8px;white-space:nowrap}
+.uf td{border:1px solid #cfd5e6;padding:0;vertical-align:middle;background:#fff}.uf td input{border:0;border-radius:0;background:transparent;min-height:40px}.uf td.c{padding:6px 8px;font-weight:700;white-space:nowrap;text-align:right;min-width:74px;font-size:15px}.uf td.n input,.uf th.n{text-align:right}.uf td.flag1{color:#b3261e}
+.uf-add{font:inherit;font-size:13.5px;font-weight:700;border:1px dashed #aab3cf;background:#fff;color:#1f3fbf;border-radius:8px;padding:8px 12px;margin-top:8px;min-height:40px;cursor:pointer}
+.uf-sum{margin:12px 0 0 auto;width:min(100%,340px)}.uf-sum div{display:grid;grid-template-columns:1fr 130px;align-items:center;gap:10px;border-bottom:1px solid #dfe3ef;font-size:14.5px;min-height:38px}.uf-sum b{text-align:right;padding:0 8px;font-size:16px}.uf-sum input{text-align:right}.uf-sum .big{border-bottom:3px solid #141b3d;font-weight:800}.uf-sum .big b{font-size:20px}
+.uf-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}.uf-c label{display:flex;gap:9px;align-items:center;font-size:15px;min-height:36px}.uf-c input{width:20px;height:20px;min-height:0;flex:none;accent-color:#1f3fbf}
+.uf-sig{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px}.uf-sig div{border-top:1.5px solid #141b3d;font-size:12.5px;color:#474f6e;padding-top:4px}
+.uf-f{font-size:11px;color:#6a7190;margin-top:16px;text-align:center}
+.uf-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:10px 0 0;padding:0}.flag .uf-more a{display:block;border:1px solid var(--line);border-radius:11px;padding:12px 14px;text-decoration:none;font-weight:700;color:var(--ink);background:#fff}
+@media(max-width:600px){.uf{padding:18px 13px}.uf-g{grid-template-columns:repeat(2,minmax(0,1fr))}.w2{grid-column:span 1}.w3,.w4,.w6{grid-column:span 2}.uf-h{flex-direction:column;align-items:stretch}.uf-biz{flex:none}.uf-h input{text-align:left}.uf-c,.uf-more{grid-template-columns:1fr}.uf table{min-width:560px}}
+@media print{
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  body>*:not(.card){display:none!important}.card.flag{box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;max-width:none!important}
+  .card.flag>*:not(.uf){display:none!important}.uf{border:0;box-shadow:none;padding:0;border-radius:0}
+  .uf{zoom:.86}.uf-h{margin-bottom:8px}.uf-s{margin:11px 0 4px}.uf-g{gap:6px 14px!important}.uf-f{margin-top:10px}
+  .uf input,.uf textarea{background:#fff;color:#141b3d;font-size:13px;min-height:27px;padding:3px 5px}.uf ::placeholder{color:transparent}
+  .uf-g{grid-template-columns:repeat(6,minmax(0,1fr))}.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}.w6{grid-column:span 6}.uf-h{flex-direction:row;align-items:flex-end}.uf-biz{flex:0 1 300px}.uf-c{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .uf td input{min-height:26px}.uf th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.uf-add{display:none}.uf-scroll{overflow:visible}.uf table{min-width:0}.uf-c label{min-height:26px;font-size:13px}.uf-sum,.uf-sig,.uf tr{break-inside:avoid}.uf-sum div{min-height:27px}.uf-sig{margin-top:34px}
+}

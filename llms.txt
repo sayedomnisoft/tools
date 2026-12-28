@@ -39,6 +39,16 @@ Updated 19 November 2026. Every page below is free to use and to cite.
 - [Goods Received Note (GRN) Generator](https://tools.gantry.work/goods-received-note-generator.html): the buyer's record of what arrived, with ordered, delivered, accepted and rejected quantities, as PDF or CSV.
 - [Purchase Order Generator](https://tools.gantry.work/purchase-order-generator.html): numbered purchase orders with supplier, delivery date and terms.
 
+## Printable forms (US Letter and A4, any country)
+- [Bakery order form template](https://tools.gantry.work/bakery-order-form-template.html): Free bakery order form template.
+- [Cake order form template](https://tools.gantry.work/cake-order-form-template.html): Free printable cake order form: size, flavor, filling, frosting, message, deposit and balance due.
+- [Catering order form template](https://tools.gantry.work/catering-order-form-template.html): Free catering order form with guest count, menu, price per guest, tax, deposit and balance.
+- [Valentine order form template](https://tools.gantry.work/valentine-order-form-template.html): Free Valentine order form for florists and bakers: recipient, delivery window, card message, deposit and balance.
+- [Inventory sheet template](https://tools.gantry.work/inventory-sheet-template.html): Free printable inventory sheet for small business.
+- [Construction daily report template](https://tools.gantry.work/construction-daily-report-template.html): Free construction daily report template: crew hours, work done, deliveries, delays and safety.
+- [Construction estimate template](https://tools.gantry.work/construction-estimate-template.html): Free construction estimate template with labor, materials, markup, tax and total.
+- [Work order template](https://tools.gantry.work/work-order-template.html): Free printable work order template: problem, tasks, parts, labor hours and total.
+
 ## Margins, pricing and profit
 - [Profit Margin Calculator](https://tools.gantry.work/profit-margin-calculator.html): any two of cost, price and margin give the third; reprice a whole list to a target margin.
 - [Markup Calculator](https://tools.gantry.work/markup-calculator.html): markup to margin and back, with GST and break-even.
