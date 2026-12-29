@@ -35,10 +35,14 @@ Updated 19 November 2026. Every page below is free to use and to cite.
 ## Documents (free PDF generators)
 - [Free Invoice Template](https://tools.gantry.work/free-invoice-template.html): invoice templates for Word, Excel, Google Sheets and PDF in four kinds (any business, by the hour, products with shipping, contractor with labor, materials and deposit). The visitor types business name, address, bank details, tax rate and terms once and the downloaded file already has them; US Letter or A4; Excel works out amounts, tax, total and due date. Also: five things that get an invoice paid, payment terms (due on receipt, net 7, net 14, net 30), and what official pages in the US, UK, Australia and Singapore say must be on an invoice.
 - [Free Invoice Generator](https://tools.gantry.work/invoice-generator.html): PDF invoices with logo, numbering, due date and payment details; sales tax, VAT or GST by country, and Singapore GST tax invoices.
-- [Quotation Generator](https://tools.gantry.work/quotation-generator.html): quotes with GST and a validity date that turn into an invoice in one click.
+- [Quote Template and Quotation Generator](https://tools.gantry.work/quotation-generator.html): quotation template in Excel, Word and PDF, or make one online and turn it into an invoice.
+- [Estimate Template](https://tools.gantry.work/estimate-template.html): job estimate with labor, materials, markup, tax and a low to high range; online maker, Word, Excel and blank PDF, no sign-up.
 - [Free Receipt Maker](https://tools.gantry.work/receipt-generator.html): receipt template with a PAID stamp as PDF; ready words for cash, service, rent and deposit receipts; how long to keep receipts in the US, UK and Singapore.
 - [Delivery Order Generator](https://tools.gantry.work/delivery-order-generator.html): delivery orders with a receiver signature block and no prices.
 - [Packing List and Packing Slip Template](https://tools.gantry.work/packing-list-template.html): slip without prices, list with cartons, weights and volume; online maker, Excel, Word and blank PDF, no sign-up.
+- [Bill of Lading Template](https://tools.gantry.work/bill-of-lading-template.html): straight short form BOL for truck loads; online maker, blank PDF, Excel and Word, no sign-up.
+- [Profit and Loss Statement Template](https://tools.gantry.work/profit-and-loss-template.html): income statement maker with one or two periods, Excel with a 12 month sheet, blank PDF, worked example from profit to cash, no sign-up.
+- [Balance Sheet Template](https://tools.gantry.work/balance-sheet-template.html): checks itself, two dates side by side, current ratio and debt to equity, Excel and blank PDF, no sign-up.
 - [Goods Received Note (GRN) Generator](https://tools.gantry.work/goods-received-note-generator.html): the buyer's record of what arrived, with ordered, delivered, accepted and rejected quantities, as PDF or CSV.
 - [Purchase Order Template](https://tools.gantry.work/purchase-order-generator.html): free purchase order form in Excel (with PO list and supplier list, works in Google Sheets), Word and fillable PDF, plus an online maker; what a PO must show, worked example, PO numbering.
 
