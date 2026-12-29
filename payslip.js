@@ -42,6 +42,15 @@ $('psapp').innerHTML = `<div class="pc"><div class="box">
   <div class="g4" style="margin-top:6px">
     <div class="f"><label for="ercpf">Employer CPF (optional, for information)</label><input type="text" inputmode="decimal" id="ercpf" value="466"></div>
   </div>
+  <h3 class="ps-h">Leave balance (optional)</h3>
+  <label class="pt-check"><input type="checkbox" id="lvOn"> <span>Show leave balance on the payslip</span></label>
+  <div id="lvBox" class="pt-lv" hidden>
+    ${[['al', 'Annual leave', '14', '6'], ['sl', 'Sick leave', '14', '2']].map(([k, t, e, u]) => `<div class="pt-lvrow"><b>${t}</b>
+      <div class="f"><label for="${k}E">Entitled this year</label><input type="text" inputmode="decimal" id="${k}E" value="${e}" aria-label="${t}: entitled this year"></div>
+      <div class="f"><label for="${k}T">Taken so far</label><input type="text" inputmode="decimal" id="${k}T" value="${u}" aria-label="${t}: taken so far"></div>
+      <div class="f"><label for="${k}L">Left</label><input type="text" id="${k}L" readonly aria-label="${t}: left"></div></div>`).join('')}
+    <p class="ps-note" id="lvNote"></p>
+  </div>
   <div class="row-acts" style="margin-top:16px"><button id="printBtn" class="primary">Print or save as PDF</button><button id="csvBtn">Download for Excel (CSV)</button><button id="resetBtn">Reset example</button></div>
   <div class="msg" id="msg"></div>
 </div>
@@ -51,9 +60,20 @@ const DEF = $('psapp').innerHTML;
 function rows(g) { return [...document.querySelectorAll(`#g_${g} .ps-row`)].map(r => ({ d: r.querySelector('[data-k=d]').value.trim(), a: num(r.querySelector('[data-k=a]').value) })).filter(r => r.a); }
 function otAuto() {
   const b = $('basis').value, B = num($('basic').value), H = num($('oth').value);
-  if (b === 'month' && B > 0 && H > 0) { const hr = 12 * B / (52 * 44); return { pay: Math.round(hr * 1.5 * H * 100) / 100, txt: `MOM formula: 12 × ${money(B)} ÷ (52 × 44) = ${money(hr)} an hour × 1.5 × ${H} hours = ${money(hr * 1.5 * H)}. Type over it if your contract pays more.` }; }
+  if (b === 'month' && B > 0 && H > 0) { const hr = 12 * B / (52 * 44); return { pay: Math.round(hr * 1.5 * H * 100) / 100, txt: `MOM formula: 12 × ${money(B)} ÷ (52 × 44) = ${money(hr)} an hour × 1.5 × ${H} hours = ${money(hr * 1.5 * H)}. Type over it if your contract pays more.${B > 2600 ? ' MOM\'s overtime rules cover non-workmen up to S$2,600 and workmen up to S$4,500 basic a month, not managers or executives: check your contract.' : ''}` }; }
   if (b === 'hour' && B > 0 && H > 0) return { pay: Math.round(B * 1.5 * H * 100) / 100, txt: `${money(B)} an hour × 1.5 × ${H} hours.` };
   return { pay: 0, txt: H > 0 ? 'Enter the overtime pay: for daily or piece rates, the hourly basic rate is the day or week pay divided by the hours worked.' : '' };
+}
+const days = x => (Math.round(x * 100) / 100).toLocaleString('en-SG', { maximumFractionDigits: 2 });
+function leave() {
+  const on = $('lvOn').checked; $('lvBox').hidden = !on;
+  const L = [['al', 'Annual leave'], ['sl', 'Sick leave']].map(([k, t]) => {
+    const has = $(k + 'E').value.trim() !== '', e = num($(k + 'E').value), u = num($(k + 'T').value);
+    $(k + 'L').value = has ? days(e - u) : '';
+    return { t, e: has ? days(e) : '', u: days(u), left: has ? days(e - u) : '', over: has && u > e };
+  });
+  $('lvNote').textContent = L.some(r => r.over) ? 'More leave taken than entitled: check the days.' : 'Useful for staff, but not one of the items MOM requires.';
+  return on ? L : null;
 }
 function data() {
   const b = $('basis').value, B = num($('basic').value), U = num($('units').value);
@@ -65,7 +85,7 @@ function data() {
   const A = rows('allow'), X = rows('addl'), D = rows('ded');
   const sum = a => a.reduce((s, r) => s + r.a, 0);
   const gross = basicPay + sum(A) + sum(X) + otPay, net = gross - sum(D);
-  return { er: $('er').value.trim(), ee: $('ee').value.trim(), role: $('role').value.trim(), paid: $('paid').value, ps: $('ps').value, pe: $('pe').value, b, B, U, basicPay, A, X, D, oth: num($('oth').value), otPay, ops: $('ops').value, ope: $('ope').value, ercpf: num($('ercpf').value), gross, net };
+  return { er: $('er').value.trim(), ee: $('ee').value.trim(), role: $('role').value.trim(), paid: $('paid').value, ps: $('ps').value, pe: $('pe').value, b, B, U, basicPay, A, X, D, oth: num($('oth').value), otPay, ops: $('ops').value, ope: $('ope').value, ercpf: num($('ercpf').value), gross, net, lv: leave() };
 }
 function render() {
   const d = data(), unit = { hour: 'hour', day: 'day', piece: 'piece' }[d.b];
@@ -79,6 +99,7 @@ function render() {
   h += line('', '<b>Gross pay</b>', `<b>${money(d.gross)}</b>`, 'pp-sub') + list(8, 'Deductions', d.D, true);
   h += line(12, '<b>Net salary paid</b>', `<b>${money(d.net)}</b>`, 'pp-net') + '</tbody></table>';
   if (d.ercpf) h += `<p class="pp-foot">Employer CPF contribution (not deducted from pay): ${money(d.ercpf)}</p>`;
+  if (d.lv) h += '<table class="pp-tab pp-lv"><thead><tr><th>Leave balance (days)</th><th class="pa">Entitled</th><th class="pa">Taken</th><th class="pa">Left</th></tr></thead><tbody>' + d.lv.map(r => `<tr><td>${r.t}</td><td class="pa">${r.e}</td><td class="pa">${r.u}</td><td class="pa"><b>${r.left}</b></td></tr>`).join('') + '</tbody></table>';
   h += `<p class="pp-foot">Items 1 to 3 and 5 (employer, employee, payment date, salary period) are in the header. Keep payroll records for 2 years (MOM).</p>`;
   $('paper').innerHTML = h;
   $('msg').textContent = d.net < 0 ? 'Deductions are larger than gross pay: check the amounts.' : '';
@@ -91,6 +112,7 @@ function csv(d) {
   d.A.forEach(r => L.push([6, r.d || 'Allowance', r.a.toFixed(2)])); d.X.forEach(r => L.push([7, r.d || 'Additional payment', r.a.toFixed(2)])); d.D.forEach(r => L.push([8, r.d || 'Deduction', (-r.a).toFixed(2)]));
   L.push([9, 'Overtime hours', d.oth], [10, 'Overtime pay', d.otPay.toFixed(2)]); if (d.ops || d.ope) L.push([11, 'Overtime period', `${d.ops} to ${d.ope}`]);
   L.push([12, 'Net salary paid', d.net.toFixed(2)]);
+  if (d.lv) d.lv.forEach(r => L.push(['', `${r.t} (days): entitled, taken, left`, `${r.e}, ${r.u}, ${r.left}`]));
   return L.map(r => r.map(q).join(',')).join('\r\n');
 }
 function wire() {

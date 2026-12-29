@@ -1,0 +1,40 @@
+/* 29 Dec 2026: date tables on the invoice due date and notice period pages. Own prefix dt27. */
+.dt27 [hidden]{display:none!important}
+.dt27{margin:30px 0 8px;text-align:left;color:var(--ink-2);font:400 16.5px/1.65 var(--serif)}
+.dt27 h2{font:800 20px/1.3 var(--font);color:var(--ink);margin:0 0 10px}
+.dt27 h3{font:800 16.5px/1.35 var(--font);color:var(--ink);margin:24px 0 8px}
+.dt27 p{margin:0 0 12px;max-width:66ch}
+.dt27 ul{margin:0 0 14px 20px;max-width:66ch}.dt27 li{margin-bottom:8px}
+.dt27 b{color:var(--ink);font-weight:600}
+.dt27-ctl{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px}
+.dt27-ctl label{display:block;flex:1 1 200px;min-width:0;font:700 13px/1.3 var(--font);color:var(--ink)}
+.dt27-ctl select{display:block;width:100%;min-height:44px;margin-top:5px;padding:9px 10px;font:400 16px var(--font);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px}
+.dt27-sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.dt27-sw button{min-height:44px;padding:6px 4px;font:700 14px/1.2 var(--font);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.dt27-sw button[aria-pressed="true"]{background:#ffe45c;border-color:#141b3d}
+@media (max-width:600px){.dt27-sw{grid-template-columns:repeat(3,minmax(0,1fr))}}
+table.dt27-t{width:100%;table-layout:fixed;border-collapse:collapse;font:400 14.5px/1.4 var(--font);color:var(--ink);margin:0 0 12px}
+.dt27-t caption{text-align:left;font:700 14px/1.4 var(--font);color:var(--blue);padding:0 0 8px}
+.dt27-t th{text-align:left;font:700 12px/1.3 var(--font);color:var(--ink-3);padding:0 8px 7px 0;border-bottom:1px solid var(--rule);vertical-align:bottom}
+.dt27-t td{padding:7px 8px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.dt27-t tbody tr:nth-child(even){background:#f6f7fc}
+.dt27-t td:first-child,.dt27-t th:first-child{padding-left:8px}
+.dt27-t td:nth-child(2){font-weight:700}
+table.dt27-year th,table.dt27-year td{padding:7px 2px;text-align:center;font-size:13.5px}
+.dt27-year td:first-child,.dt27-year th:first-child{font-weight:700;padding-left:2px}
+.dt27-year td:nth-child(2){font-weight:400}
+.dt27-year small{display:block;font-size:11px;color:var(--ink-3)}
+@media (max-width:400px){table.dt27-t{font-size:13.5px}table.dt27-year td,table.dt27-year th{font-size:12px}}
+.dt27 details{margin:0 0 12px}
+.dt27 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 14.5px var(--font);color:var(--blue)}
+.dt27-src{font:400 13.5px/1.55 var(--font);color:var(--ink-3)}
+.dt27 a{color:var(--blue)}
+/* phones: the result tiles come straight after the first row of boxes */
+@media (max-width:720px){#app .box{display:flex;flex-direction:column}#app .box>*{order:3}#app .box>.g4:first-of-type{order:1}#app .box>.tiles{order:2;margin:14px 0}}
+table#dt27Main th:first-child,table#dt27Jan th:first-child{width:21%}
+.dt27-t td{padding-right:6px}
+.dt27 table.dd-ex{min-width:0;table-layout:fixed;font-size:13.5px;line-height:1.4}
+.dt27 table.dd-ex td:last-child{white-space:normal}
+.dt27 table.dd-ex th{letter-spacing:.4px}
+.dt27 table.dd-ex td,.dt27 table.dd-ex th{overflow-wrap:break-word;padding-right:8px}
+@media (max-width:400px){table#dt27Main td,table#dt27Jan td{font-size:13px}.dt27 table.dd-ex{font-size:12.5px}.dt27 table.dd-ex th{font-size:10px;letter-spacing:0}}

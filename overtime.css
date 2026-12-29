@@ -1,0 +1,67 @@
+/* Overtime calculator (29 Dec 2026). Loaded after jan2027.css, cpfxl.css and discount.css. HTML comes from build_overtime.py */
+.ot [hidden] { display: none !important; }
+.ot .card > h1 { max-width: none; }
+.ot-tool { margin-top: 22px; border: 1px solid #c4cade; border-radius: 20px; background: #fff; box-shadow: 0 30px 54px -40px rgba(20, 27, 61, .7); overflow: hidden; scroll-margin-top: 74px; }
+.ot-seg { display: flex; gap: 6px; }
+.ot-seg button { flex: 1; min-width: 0; min-height: 46px; margin: 0; padding: 4px 6px; border: 1px solid #cfd4e4; border-radius: 11px; background: #fff; color: var(--ink); font: 700 16px/1.15 var(--font); letter-spacing: -.015em; cursor: pointer; }
+.ot-seg button small { display: block; margin-top: 2px; font: 550 13px/1.15 var(--font); letter-spacing: 0; color: var(--ink-3); }
+.ot-seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; } .ot-seg button[aria-pressed="true"] small { color: #dbe3ff; }
+.ot-seg button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+#otMode { padding: 8px; background: #eef0f6; border-bottom: 1px solid #dfe3ee; } #otMode button { border-color: transparent; background: transparent; } #otMode button[aria-pressed="true"] { background: var(--ink); }
+.ot-g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ot-l { padding: 26px 28px; }
+.ot-fs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 14px; }
+.ot-fd { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; } .ot-fd[data-m="h t"] { grid-column: 1 / -1; }
+.ot-tool label, .ot-lb { display: block; margin: 0 0 6px; font: 650 15px/1.3 var(--font); letter-spacing: -.01em; color: var(--ink); }
+.ot-in { position: relative; display: block; }
+.ot-in i { position: absolute; top: 0; font: 650 19px/54px var(--font); font-style: normal; color: var(--ink-3); pointer-events: none; } .ot-in .ot-cur { left: 14px; } .ot-in .ot-suf { right: 14px; }
+.ot-tool input[type=text], .ot-tool select { width: 100%; height: 54px; margin: 0; padding: 0 14px; border: 1.5px solid #aab1c8; border-radius: 11px; background: #fff; color: var(--ink); font: 800 23px/1 var(--font); letter-spacing: -.03em; }
+.ot-tool .ot-suf ~ input, .ot-tool .ot-in input:not(:only-child) { padding-right: 34px; } .ot-tool select { font-size: 18px; }
+.ot-tool input:focus, .ot-tool select:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31, 63, 191, .22); }
+.ot-x { margin-top: 18px; } #otOwnBox { width: 130px; margin-top: 8px; }
+/* result */
+.ot-r { padding: 26px 30px; background: #1f3fbf; color: #fff; }
+.ot-big span { display: block; font: 650 16px/1.3 var(--font); color: #dbe3ff; }
+.ot-big b { display: block; margin: 2px 0 0 -3px; font: 900 72px/1.05 var(--font); letter-spacing: -.06em; overflow-wrap: anywhere; } .ot-big b.long { font-size: 50px; } .ot-big b.xl { font-size: 34px; letter-spacing: -.04em; }
+.ot-res { margin: 16px 0 0; } .ot-res > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 6px 0; border-top: 1px solid rgba(255, 255, 255, .28); }
+.ot-res dt { font: 600 16px/1.3 var(--font); color: #dbe3ff; } .ot-res dd { margin: 0; min-width: 0; font: 850 27px/1.15 var(--font); letter-spacing: -.04em; text-align: right; overflow-wrap: anywhere; } .ot-res dd.long { font-size: 21px; } .ot-res dd.xl { font-size: 17px; }
+.ot-res > div.k { margin: 0 -12px 6px; padding: 8px 12px; border: 0; border-radius: 12px; background: #ffe45c; color: var(--ink); } .ot-res .k dt { color: var(--ink); }
+.ot .ot-how { margin: 14px 0 0; max-width: none; font: 550 15px/1.45 var(--font); color: #dbe3ff; overflow-wrap: anywhere; }
+.ot .ot-note { margin: 12px 0 0; padding: 10px 12px; max-width: none; border-radius: 10px; background: #fff; font: 600 15px/1.4 var(--font); color: var(--ink); }
+.ot-ft { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 14px 28px; border-top: 1px solid var(--rule); }
+.ot-ft label { margin: 0 0 0 8px; } .ot-tool .ot-ft input { width: 96px; height: 44px; font-size: 18px; padding: 0 8px; text-align: center; }
+.ot .ot-ft p { margin: 0; max-width: none; font: 500 14.5px/1.4 var(--font); color: var(--ink-3); } .ot-ft #otSg { flex-basis: 100%; color: var(--ink); } #otSgB { min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: 9px; background: #fff; color: var(--ink); font: 700 15px var(--font); cursor: pointer; }
+#otCopy:disabled { opacity: .45; cursor: default; }
+/* table */
+.ot-box { max-height: 620px; overflow: auto; border: 1px solid #c4cade; border-radius: 14px; background: #fff; }
+.ot-t { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-family: var(--font); }
+.ot-t caption { padding: 12px 14px; text-align: left; font: 700 15px/1.35 var(--font); color: var(--ink); }
+.ot-t thead th { position: sticky; top: 0; z-index: 2; padding: 9px 8px; background: #eef0f6; border-bottom: 2px solid var(--ink); font: 700 14.5px/1.2 var(--font); text-align: right; color: var(--ink); vertical-align: bottom; }
+.ot-t thead th:first-child { text-align: left; padding-left: 14px; }
+.ot-t tbody td, .ot-t tbody th { height: 46px; padding: 0 8px; border-bottom: 1px solid var(--rule); font: 600 18px/1.1 var(--font); letter-spacing: -.02em; text-align: right; color: var(--ink); }
+.ot-t tbody th { padding: 0 0 0 6px; text-align: left; } .ot-t th button { min-width: 74px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--blue); font: 850 18px/1 var(--font); text-align: left; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.ot-t tbody tr { cursor: pointer; } .ot-t tbody tr:nth-child(even) > * { background: #f6f7fb; } .ot-t tbody tr:hover > * { background: #fdf6cc; }
+.ot .dc-s > .ot-hint { margin: -8px 0 10px; font: 600 14.5px/1.4 var(--font); color: var(--ink-3); }
+.ot-steps { list-style: none; counter-reset: s; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ot-steps li { counter-increment: s; margin: 0; padding: 18px; border-radius: 16px; background: #fbf1b0; } .ot-steps li::before { content: counter(s); display: block; font: 900 40px/1 var(--font); letter-spacing: -.05em; color: var(--blue); }
+.ot-steps b { display: block; margin: 8px 0 6px; font: 800 18px/1.25 var(--font); letter-spacing: -.02em; color: var(--ink); } .ot-steps span { font: 400 16.5px/1.5 var(--serif); color: var(--ink-2); }
+.ot-rules { margin: 0; } .ot-rules > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 18px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.ot-rules dt { font: 800 17px/1.4 var(--font); color: var(--ink); } .ot-rules dd { margin: 0; font: 400 17px/1.55 var(--serif); color: var(--ink-2); } .ot-rules dd span { display: block; margin-top: 4px; font: 500 14.5px/1.5 var(--font); color: var(--ink-3); }
+.ot-fq details { border-top: 1px solid var(--rule); } .ot-fq summary { min-height: 44px; padding: 13px 0; font: 750 18px/1.35 var(--font); letter-spacing: -.018em; color: var(--ink); }
+.ot .ot-fq p { margin: 0; padding: 0 0 16px; max-width: 70ch; font: 400 17px/1.6 var(--serif); color: var(--ink-2); } .ot-fq p span { display: block; margin-top: 6px; font: 500 14.5px/1.5 var(--font); color: var(--ink-3); }
+
+@media (max-width: 860px) {
+  .ot-tool { border-radius: 18px; } .ot-g { grid-template-columns: minmax(0, 1fr); }
+  .ot-l { padding: 12px 14px 14px; } .ot-r { padding: 14px 16px 16px; } .ot-fs { gap: 10px; }
+  .ot-fd[data-m="h t"] { grid-column: auto; } .ot-tool[data-mode="s"] .ot-fd:nth-child(2) { grid-column: 1 / -1; } .ot-tool[data-mode="h"] .ot-fs { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .ot-tool label, .ot-lb { font-size: 13.5px; margin-bottom: 4px; }
+  .ot-tool input[type=text], .ot-tool select { height: 48px; font-size: 21px; padding-left: 10px; padding-right: 10px; } .ot-in i { line-height: 48px; font-size: 16px; } .ot-in .ot-cur { left: 10px; } .ot-in .ot-suf { right: 9px; } .ot-tool .ot-in input:not(:only-child) { padding-right: 24px; }
+  .ot-x { margin-top: 10px; } .ot-x .ot-lb { display: none; }
+  .ot-big { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; } .ot-big b { font-size: 46px; margin: 0; } .ot-big b.long { font-size: 36px; } .ot-big b.xl { font-size: 28px; }
+  .ot-res { margin-top: 8px; } .ot-res > div { min-height: 40px; padding: 4px 0; } .ot-res dd { font-size: 22px; } .ot-res dd.long { font-size: 18px; } .ot-res dd.xl { font-size: 15px; } .ot-res > div.k { margin: 0 -8px 2px; padding: 6px 8px; }
+  .ot .ot-how { margin-top: 8px; }
+  .ot-ft { padding: 12px 14px; } .ot-ft label { margin-left: auto; }
+  .ot-steps { grid-template-columns: minmax(0, 1fr); } .ot-rules > div { grid-template-columns: minmax(0, 1fr); }
+  .ot-box { max-height: 520px; } .ot-t thead th { font-size: 12.5px; padding: 8px 5px; } .ot-t thead th:first-child { padding-left: 8px; } .ot-t tbody td { font-size: 15.5px; padding: 0 5px; } .ot-t th button { min-width: 0; width: 100%; font-size: 16px; }
+}
+@media print { .ot-ft, #otMode { display: none; } .ot-r { background: #fff; color: var(--ink); } .ot-r * { color: var(--ink) !important; } .ot-box { max-height: none; overflow: visible; } }

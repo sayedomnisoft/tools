@@ -1,0 +1,47 @@
+/* payslip template page, 29 Dec 2026 (prefix pt-) */
+.pccard [hidden]{display:none!important}
+.pccard > h1{max-width:22ch}
+.xl-box.pt-dl .xl-act{margin:0 0 10px}
+.xl-box.pt-dl .pt-b2{display:inline-flex;align-items:center;min-height:46px;padding:10px 16px;border:1px solid var(--line);border-radius:10px;font-weight:700;color:var(--ink);text-decoration:none;background:#fff}
+.xl-box.pt-dl .pt-b2:hover{border-color:var(--blue);color:var(--blue)}
+.xl-box.pt-dl p.pt-gs{margin:0 0 4px}
+.xl-box.pt-dl p.pt-more{margin:0;font-size:13.5px;color:var(--ink-2)}
+.pt-check{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:600;cursor:pointer}
+.pt-check input{width:20px;height:20px;flex:none}
+.pt-lvrow{display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:8px 0}
+.pt-lvrow > b{align-self:center;font-size:14px;padding-top:18px}
+.pt-lvrow input[readonly]{background:#fbf1b0;font-weight:700}
+.pp-lv{margin-top:14px}
+.pp-lv th,.pp-lv .pa{width:auto}
+.pt-doc{margin-top:36px;font:400 17px/1.65 var(--serif);color:var(--ink-2)}
+.pt-doc h2{font:800 22px/1.25 var(--font);color:var(--ink);margin:34px 0 12px}
+.pt-doc p{margin:0 0 12px;max-width:68ch}
+.pt-doc ul{margin:0 0 12px 22px}
+.pt-doc li{margin-bottom:6px}
+.pt-doc b{color:var(--ink);font-weight:600}
+.pt-doc a{color:var(--blue)}
+.pt-two{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.pt-two img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.pt-doc .tw table{width:100%;border-collapse:collapse;background:#fff;font:400 15px/1.45 var(--font);color:var(--ink)}
+.pt-doc .tw th,.pt-doc .tw td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.pt-doc .tw th{font-size:13px;color:var(--ink-3)}
+.pt-doc .tw{margin-bottom:14px}
+.pt-doc p.pt-src{font:400 13.5px/1.55 var(--font);color:var(--ink-3)}
+.pt-doc details{border-top:1px solid var(--rule)}
+.pt-doc details:last-of-type{border-bottom:1px solid var(--rule)}
+.pt-doc summary{display:flex;align-items:center;min-height:52px;padding:8px 0;cursor:pointer;font:700 16.5px/1.35 var(--font);color:var(--ink)}
+.pt-doc summary::before{content:"+";flex:none;width:24px;color:var(--blue);font-weight:800}
+.pt-doc details[open] summary::before{content:"\2212"}
+.pt-doc details p{padding-left:24px}
+@media (max-width:640px){
+  .pt-two{grid-template-columns:minmax(0,1fr);gap:16px}
+  .xl-box.pt-dl .pt-b2{width:100%;justify-content:center}
+  .pt-lvrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pt-lvrow > b{grid-column:1/-1;padding-top:6px}
+  .pt-doc .tw th,.pt-doc .tw td{padding:8px 7px;font-size:14px}
+}
+@media (min-width:700px){.pccard > h1{max-width:24ch;font-size:36px}}
+@media (max-width:640px){.pccard > h1{font-size:26px;line-height:1.14}}
+/* very long figures wrap instead of pushing the page sideways */
+@media (max-width:640px){.pp-tab .pa{white-space:normal;overflow-wrap:anywhere}.pp-lv th,.pp-lv td{font-size:12.5px;padding-left:3px;padding-right:3px;overflow-wrap:anywhere}.paper{min-width:0}.pp-meta{overflow-wrap:anywhere}.pp-er{overflow-wrap:anywhere}}
+.pc > .box, #printroot{min-width:0}
