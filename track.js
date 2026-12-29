@@ -142,7 +142,7 @@
       store.set('gantry_unlocked', '1'); store.set('gantry_sub', '1');
       var un = document.createElement('div'); un.id = 'gantry-unlocked'; un.setAttribute('role', 'status');
       un.style.cssText = 'position:fixed;top:10px;right:10px;z-index:9998;max-width:320px;background:#141c5c;color:#fff;border:1px solid rgba(242,207,110,.5);border-radius:10px;padding:8px 12px;font:13px/1.4 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.3)';
-      un.innerHTML = '<b>Subscriber access is on.</b> Every tool is open on this browser, with no limit.';
+      un.innerHTML = '<b>Welcome, and thank you for subscribing.</b> Every tool, template and calculator here is free, with no limit.';
       (document.body || document.documentElement).appendChild(un);
       setTimeout(function () { if (un.parentNode) un.parentNode.removeChild(un); }, 9000);
     }

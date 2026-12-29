@@ -636,4 +636,12 @@
   function init() { if (EMBED) { embedMode(); return; } header(); trust(); reviewCard(); embedBox(); videoBox(); autoAttach(); pending(); tidy(); kitHeader(); kitCard(); kitHome(); kitAfterDownload(); meetBand(); }
   window.GantryLadder = { render: render, trust: trust };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  /* 29 Dec 2026: Substack puts a full-screen sign-up page over the magazine's home page for every new visitor and has no switch for it.
+     A click from here goes past it. The address in the page stays clean for search engines. */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
+    var m = /^https:\/\/www\.gantry\.work\/?(\?[^#]*)?$/.exec(a.getAttribute('href') || ''); if (!m || /no_cover=/.test(m[1] || '')) return;
+    a.href = 'https://www.gantry.work/' + (m[1] ? m[1] + '&' : '?') + 'no_cover=true';
+  }, true);
 })();

@@ -1,0 +1,162 @@
+trade,ssic,places,sales_sgd_million,costs_sgd_million,kept_per_100_sales,kind
+Wholesale On A Fee Or Commission Basis,46100,1544,1128.4,835.4,25.97,wholesale
+Agricultural Raw Materials & Live Animals,4621/2,974,193836.3,191496.0,1.21,wholesale
+Fruits & Vegetables (Including Fresh And Frozen),46301,701,5671.5,5683.5,-0.21,wholesale
+"Livestock, Meat, Poultry, Eggs & Seafood (Including Fresh And Frozen)",46302,945,5582.0,5507.9,1.33,wholesale
+"A General Line (Wide Range) Of Groceries (e.g. Cereals, Sugar, Edible Oils, Sauces And Dairy Products)",46303,454,78774.9,78157.4,0.78,wholesale
+"Confectionery & Bakery Products, Ice-Cream",46304/5,237,2443.1,2362.1,3.32,wholesale
+Health Supplements,46306,464,2220.8,2095.3,5.65,wholesale
+"Liquor, Soft Drinks & Beverages",46307,713,8206.4,8265.5,-0.72,wholesale
+"Tobacco Products, Food, Beverages & Tobacco Nec (Including Dried Or Canned)",46308/9,806,11095.6,10455.7,5.77,wholesale
+"Textiles & Leathers, Adults' Clothing, Children And Infants' Clothing (Including Products And Accessories For Infants)",46411/2/3,1160,61383.3,59986.9,2.27,wholesale
+"Footwear, Bags, Luggage & Travel Accessories, Sewing & Clothing Accessories",46414/5/6,250,7566.9,6414.5,15.23,wholesale
+Jewellery Made From Precious Metals And Stones & Costume Jewellery,46421/2,318,6322.2,6127.8,3.07,wholesale
+Watches & Clocks,46423,120,3740.4,3407.3,8.91,wholesale
+"Cosmetics & Toiletries, Personal Effects Nec",46424/9,745,15654.6,13957.4,10.84,wholesale
+"Furniture (Including Mattresses, Cushions)",46431,309,3341.0,3198.3,4.27,wholesale
+"Furnishings (Including Curtains, Carpets, Wallpaper)",46432,263,534.9,482.2,9.85,wholesale
+Lighting & Lighting Accessories,46433,265,905.2,875.0,3.34,wholesale
+"Crockery, Cutlery & Kitchen Utensils",46434,126,2716.6,2490.8,8.31,wholesale
+"Household Electrical Appliances & Equipment, Audio & Video Equipment Except Electrical & Electronic Components",46435/6,600,35784.8,35313.5,1.32,wholesale
+"Furniture, Home Furnishings & Other Household Equipment Nec",46439,349,989.5,971.4,1.83,wholesale
+Sporting & Other Recreational Goods,4644,677,11716.7,11260.3,3.90,wholesale
+Handicrafts & Fancy Goods,4645,457,289.4,249.5,13.79,wholesale
+Medicinal & Pharmaceutical Products,4646,625,33401.7,31929.4,4.41,wholesale
+"Paper, Paper-Related Products, Stationery, Cellophane Products & Packaging Materials",4647,871,7773.4,7469.5,3.91,wholesale
+Other Household Goods,4649,443,2914.8,2759.7,5.32,wholesale
+"Computers, Computer Peripheral Equipment & Software, Electronic & Telecommunications Equipment & Parts",4651/2,3089,716497.6,656516.6,8.37,wholesale
+"Agricultural Machinery, Equipment & Supplies, Industrial, Construction & Related Machinery & Equipment Nec",46530/46549,838,5546.9,4720.6,14.90,wholesale
+Industrial Machinery & Equipment (e.g. Industrial Crane),46541,1610,21049.2,19696.5,6.43,wholesale
+"Construction Equipment, Lifts, Escalators & Industrial & Office Air-Conditioning Equipment",46542/3,256,16259.6,15050.2,7.44,wholesale
+Electrical & Wiring Accessories,46544,364,13484.1,11988.9,11.09,wholesale
+Marine Equipment & Accessories,46551,661,4039.8,3815.7,5.55,wholesale
+"Aircraft Equipment & Supplies, Transport Equipment Except Motor Vehicles & Motorcycles Nec",46552/9,213,2718.8,2677.5,1.52,wholesale
+"Motor Vehicles, Parts & Accessories",4656,1071,50252.6,48894.2,2.70,wholesale
+Office Machinery & Equipment,46591,205,4962.6,4793.1,3.42,wholesale
+"Medical, Professional, Scientific & Precision Equipment",46592,1058,29046.2,25002.2,13.92,wholesale
+"Commercial Food Service Equipment, Service Establishment Equipment & Supplies",46593/4,263,939.9,887.8,5.54,wholesale
+Security & Safety Equipment,46595,279,1937.7,1762.1,9.06,wholesale
+Other Machinery & Equipment Nec,46599,642,5770.2,5527.8,4.20,wholesale
+Metals & Metal Ores (e.g. Steel Pipes) Except General Hardware,46620,768,429548.1,424370.4,1.21,wholesale
+"Logs, Sawn Timber, Plywood & Related Products",46631,347,4540.5,4484.2,1.24,wholesale
+General Hardware,46632,579,1985.1,1901.2,4.23,wholesale
+Structural Clay & Concrete Products,46633,147,617.4,566.1,8.31,wholesale
+Paints & Glass,46634/5,130,2126.3,2063.4,2.96,wholesale
+"Construction Materials, Hardware, Plumbing & Heating Equipment & Supplies Nec",46639,723,18498.9,18315.0,0.99,wholesale
+Basic Industrial Chemicals (Except Fertilisers) & Chemical Fertilisers,46641/2,326,25189.8,24444.3,2.96,wholesale
+Petrochemical Products,46643,267,144928.4,143082.7,1.27,wholesale
+Chemicals & Chemical Products Nec,46649,666,22456.4,21415.6,4.63,wholesale
+"Other Intermediate Products, Waste & Scrap",4665,272,3599.4,3572.4,0.75,wholesale
+Ship Chandlers & Ship Bunkering,4666,404,78736.2,78624.4,0.14,wholesale
+Non-Specialised Wholesale Trade,46900,27341,253069.2,252966.8,0.04,wholesale
+Supermarkets & Hypermarkets,47101,733,8447.0,8118.6,3.89,shops
+"Mini-Marts, Convenience Stores & Provision Shops",47102,3268,1830.0,1805.5,1.34,shops
+Non-Specialised Stores Nec,47109,2022,985.2,1009.7,-2.49,shops
+"Food, Beverages & Tobacco Products",4721/4722/4723,4402,2469.1,2464.4,0.19,shops
+Motor Vehicles Except Motorcycles & Scooters,47311,1502,7740.4,7657.8,1.07,shops
+Motorcycles & Scooters,47312,153,288.2,271.1,5.93,shops
+"Tyres, Batteries, Spare Parts & Accessories For Motor Vehicles",47313/47314,674,545.7,510.7,6.41,shops
+Automotive Fuel,47320,230,2434.3,2087.4,14.25,shops
+Household Electrical Appliances & Equipment,47535,655,2170.3,2128.5,1.93,shops
+"Textiles, Furniture & Furnishings",47510/47531/47532,1441,1237.7,1200.0,3.05,shops
+"Hardware, Paints & Glass",4752,638,505.4,493.7,2.31,shops
+"Lighting, Lighting Accessories, Crockery, Cutlery, Kitchen Utensils, Security, Safety Equipment & Other Household Articles Nec",47533/47534/47536/47539,900,677.6,651.9,3.79,shops
+"Books, Newspapers & Stationery",47610,605,432.4,402.9,6.82,shops
+"Music & Video Recordings (e.g. Dvds, Blu-Ray Discs), Sporting Equipment, Games & Toys, Musical Instruments & Scores",47620/47630/47640/47650,1698,1034.6,1035.2,-0.06,shops
+"Clothing For Adults, Children & Infants",47711/47712,4873,2336.2,2482.4,-6.26,shops
+"Footwear, Bags, Luggage & Travel Accessories, Sewing, Clothing Accessories & Other Clothing, Footwear & Leather Articles Nec",47713/47714/47715/47719,2028,3521.6,3197.0,9.22,shops
+Cosmetics & Toiletries,47721,1510,2284.4,2275.1,0.41,shops
+"Pharmacies, Drug Stores, Chinese Medicine Shops, Pharmaceutical & Medical Goods Nec",47722/47723/47729,883,1272.7,1225.4,3.72,shops
+Jewellery Made From Precious Metals And Stones,47731,1150,4258.7,4110.8,3.47,shops
+Costume Jewellery,47732,405,154.5,144.5,6.47,shops
+"Watches, Clocks & Personal Effects Nec",47733/47739,620,2327.1,2101.4,9.70,shops
+Optical & Photographic Goods,4775,868,660.4,635.2,3.82,shops
+"Handicrafts & Fancy Goods, Flowers, Plants & Pet Animals, Other Goods & Second-Hand Goods",4774/4776/4777,4143,1558.0,1499.1,3.78,shops
+"Passenger And Freight Rail Transport, Passenger Land Transport & Aerial Cableways",4910/4921/4922,2447,5008.2,4930.3,1.56,services
+Freight Transport By Road,49231,858,1306.4,1281.8,1.88,services
+Moving Services,49232,856,327.4,290.6,11.24,services
+Rental And Leasing Of Freight Land Transport Vehicle (e.g. Lorries And Trucks) With Driver,49233-,114,104.2,96.6,7.29,services
+Passenger Water Transport,5001,149,352.6,301.3,14.55,services
+Freight Water Transport,5002,2793,228114.0,190025.4,16.70,services
+Air Transport,51,150,19780.8,20146.7,-1.85,services
+General Warehousing,52101,436,1747.6,1602.3,8.31,services
+Refrigerated Warehousing And Storage,52102,27,133.5,115.2,13.71,services
+Storage For Dangerous Goods,52103,28,1939.5,1098.9,43.34,services
+"Specialised Storage Nec (e.g. Wine Warehousing, Document Storage And Warehousing)",52109,49,123.1,119.8,2.68,services
+Carpark Management & Operation Services,52211,48,1070.4,622.4,41.85,services
+"Motor Vehicle Towing Services, Supporting Services To Land Transport Nec",52212/52219,275,221.5,223.6,-0.95,services
+Supporting Services To Water Transport,5222,2179,21132.4,19649.8,7.02,services
+Supporting Services To Air Transport,5223,155,4651.0,3787.2,18.57,services
+Cargo Handling,5224,197,872.1,786.8,9.78,services
+Marine Surveying Services & Classification Societies,5225,345,677.1,615.3,9.13,services
+Other Transportation Support Activities,5229,3432,29030.6,27938.9,3.76,services
+Postal & Courier,53,837,4949.8,4786.5,3.30,services
+Hotels,55101,488,8327.5,6784.7,18.53,services
+Other Accommodation,55109/55900,247,1559.2,1013.6,34.99,services
+Cafes & Food And Drinks Kiosks,56112/56123,4707,2938.0,2973.4,-1.20,services
+"Operators Of Food Courts, Hawker Centres, Coffees Shops And Canteens (With Mainly Food And Beverage Income)",56122,4413,3641.3,3670.8,-0.81,services
+Pubs,56130,273,263.2,290.2,-10.26,services
+Book Publishing,58110,402,1267.8,1121.1,11.57,services
+Publishing Of Directories & Mailing Lists,58120,29,278.7,192.4,30.97,services
+"Publishing Of News, Journals, Periodicals And Other Publishing Activities",5813/5819,561,577.4,784.5,-35.87,services
+Software Publishing,5820,1136,28776.7,23030.5,19.97,services
+"Movie, Advertisements, Corporate Videos & Event Videos Production",59111/2,1118,721.9,695.6,3.64,services
+"Production Of Dramas, Variety Shows And Documentaries",59113,93,669.0,616.1,7.91,services
+"Animation, Movie, Video, Television And Other Programme Production Activities Nec",59114/9,507,246.2,272.7,-10.76,services
+"Movie, Video, Television And Other Programme Post-Production Activities",5912,147,180.9,218.2,-20.62,services
+"Movie, Video, Television & Other Programme Distribution Activities",5913,124,342.3,295.3,13.73,services
+Movie Projection Activities,5914,59,175.9,181.9,-3.41,services
+Sound Recording & Music Publishing Activities,5920,298,186.5,184.7,0.97,services
+Broadcasting And Content Production,60,160,29609.8,30992.0,-4.67,services
+Telecommunications Network Operation,6101,252,10122.4,8441.2,16.61,services
+Telecommunications Resellers,6102,706,6788.8,6626.7,2.39,services
+Other Telecommunications Activities,6109,53,1330.5,1318.1,0.93,services
+Computer Programming Activities,6201,8407,29310.6,30737.3,-4.87,services
+Information Technology Consultancy And Computer Facilities Management Activities,6202,6944,23816.1,23572.7,1.02,services
+Other Information Technology And Computer Service Activities,6209,2150,9891.4,9377.9,5.19,services
+"Data Analytics, Processing, Hosting & Related Activities; Internet Search Engines And Other Information Service Activities",631/639,1450,89968.8,85090.5,5.42,services
+Online Marketplaces Operating On A Fee Or Commission Basis (Exclude Online Marketplaces For Travel And Accommodation Services),6320 Excl 63204,200,10136.2,12110.3,-19.48,services
+Online Marketplaces Operating On A Fee Or Commission Basis For Travel And Accommodation Services Provided By Third-Party,63204,76,5069.0,4712.1,7.04,services
+"Risk And Damage Evaluation (e.g. Loss Adjusting, Claims Adjusting)",66210,54,66.8,57.0,14.67,services
+Insurance Agencies And Agents (Including Financial Planning Services),66221,580,1787.1,1683.8,5.78,services
+Insurance Brokers,66222,124,1260.3,1114.8,11.54,services
+Real Estate,68,9863,59990.4,49404.1,17.65,services
+Legal Services,6910,1255,4399.2,3386.1,23.03,services
+"Accounting, Book-Keeping & Auditing Activities; Tax Consultancy",6920,2432,3440.7,2932.5,14.77,services
+Management Consultancy,7020,28380,12970.4,12359.0,4.71,services
+Architectural & Engineering Activities And Related Technical Consultancy,711,6549,23971.6,25785.2,-7.57,services
+Technical Testing & Analysis Services,7120,494,2548.4,2096.7,17.72,services
+Scientific Research & Development,72,1266,5448.5,7399.5,-35.81,services
+Advertising,7310,1772,12618.2,10067.9,20.21,services
+Market Research & Public Opinion Polling,7320,294,884.9,857.5,3.10,services
+Industrial Design Activities,7411,612,859.2,805.9,6.20,services
+Other Specialised Design Activities,7419,5682,3191.9,3097.9,2.94,services
+Photographic Activities,7420,1379,208.1,180.0,13.50,services
+"Professional, Scientific & Technical Activities Nec",7490,737,743.9,717.1,3.60,services
+Veterinary Activities,7500,129,252.1,240.4,4.64,services
+Rental & Leasing Of Land Transport Equipment,771,824,2034.4,1909.4,6.14,services
+Rental & Leasing Of Personal & Household Goods,772,186,86.0,75.4,12.33,services
+"Rental & Leasing Of Other Machinery, Equipment & Tangible Goods, Leasing Of Non-Financial Intangible Assets",773/4,1094,9476.6,5970.0,37.00,services
+Employment Activities (Exclude Domestic Worker Employment Placement Agencies),78 Excl 78103,3207,6966.6,6851.3,1.66,services
+Domestic Worker Employment Placement Agencies,78103,974,219.9,212.6,3.32,services
+Travel Agencies & Tour Operators,79,1188,3376.3,3316.4,1.77,services
+Security And Investigation Activities,80,409,3056.4,2898.6,5.16,services
+Cleaning Activities,812,2316,3601.1,3592.8,0.23,services
+"Landscape Planting, Care And Maintenance Service Activities",813,577,815.7,800.8,1.83,services
+"Office Administrative & Support Services, Call Centres",821/2,1071,1261.2,1158.4,8.15,services
+"Convention, Trade Show, Concert & Other Event Organisers",823,2417,2645.9,2506.0,5.29,services
+Business Support Services Nec,829,1041,1109.8,1056.8,4.78,services
+Other Education,855,9624,2754.9,2876.1,-4.40,services
+Clinics And Other General Medical Services (Western),86201,3026,5120.6,4500.7,12.11,services
+Clinics And Other General Medical Services (Non-Western),86202,1238,418.1,449.6,-7.53,services
+Specialised Medical Services,86203,1169,3732.2,3083.7,17.38,services
+Dental & Other Health Services,86204/869,3199,5776.6,5773.8,0.05,services
+Sports Activities,931,2357,1723.0,2369.1,-37.50,services
+Other Amusement & Recreation Activities,932,1351,2033.9,2422.8,-19.12,services
+Repair Of Computers And Communications Equipment,951,458,291.6,299.5,-2.71,services
+Repair Of Consumer Electronics,9521,78,53.7,43.2,19.55,services
+Repair Of Footwear & Leather Goods,9523,55,8.2,7.3,10.98,services
+Repair Of Furniture & Home Furnishings,9524,86,10.1,9.7,3.96,services
+Repair Of Other Personal & Household Goods,9529,265,40.4,34.4,14.85,services
+Motor Vehicle Inspection & Valuation Services,95303,45,130.7,86.6,33.74,services
+"Source: Contains information from SingStat tables M602081, M602091 and M601481 accessed on 28 December 2026, made available under the terms of the Singapore Open Data Licence version 1.0. Year 2024, counted by place. Kept per S$100 is our own calculation. https://tools.gantry.work/profit-margin-by-industry-singapore.html"
