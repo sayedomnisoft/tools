@@ -249,7 +249,8 @@
     var gm = h.match(/\/go\/\?u=([^&#]+)/);
     if (gm) { var inner = decodeURIComponent(gm[1]), tagged = tagPartner(inner); if (tagged !== inner) a.setAttribute('href', h.replace(gm[1], encodeURIComponent(tagged))); return; }
     // 4 Dec 2026: free templates and open data downloads.
-    if (/\.(xlsx|csv|json|docx|pdf)(\?|#|$)/i.test(h) && !/^https?:\/\/(?!tools\.gantry\.work)/.test(h)) { ev('template_download', { link_target: h.split('?')[0].slice(0, 90) }); return; }
+    // 28 Dec 2026: also the Python files (claude-blender.html) and the free game file (pile.html).
+    if ((/\.(xlsx|csv|json|docx|pdf|py)(\?|#|$)/i.test(h) || /^\/game\/my-game\.html/.test(h)) && !/^https?:\/\/(?!tools\.gantry\.work)/.test(h)) { ev('template_download', { link_target: h.split('?')[0].slice(0, 90) }); return; }
     if (/cal\.com\/sayed\.r|review(-call)?\.html|automation-help/.test(h)) ev('lead_click', { link_target: h.split('?')[0].slice(0, 90) });
     else if (/affiliates\.wati|pc=gntrywk|make\.com|jotform\.com/.test(h)) { a.setAttribute('href', tagPartner(h)); ev('affiliate_click', { link_target: h.split('?')[0].slice(0, 90) }); }
     else if (/gantry\.work\/p\//.test(h)) ev('guide_click', { link_target: h.split('?')[0].slice(0, 90) });
@@ -271,9 +272,11 @@
     var css = 'position:relative;box-sizing:border-box;width:calc(100% - 16px);max-width:760px;margin:8px auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;background:#141c5c;color:#fff;border:1px solid rgba(242,207,110,.5);border-radius:10px;padding:8px 12px;font:13px/1.4 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;text-align:left';
     if (!store.get('gantry_notice')) {
       var d = document.createElement('div'); d.id = 'gantry-notice'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Privacy notice'); d.style.cssText = css;
-      d.innerHTML = '<span style="flex:1 1 260px">Google Analytics cookies count which tools are used and show relevant Gantry ads elsewhere. Nothing you type is sent. <a href="/privacy.html" style="color:#f2cf6e">Privacy</a></span>' +
+      d.innerHTML = '<span style="flex:1 1 260px">Google cookies count visits and show Gantry ads elsewhere. Nothing you type is sent. <a href="/privacy.html" style="color:#f2cf6e">Privacy</a></span>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-k="ok" style="background:#f2cf6e;color:#14142a;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer">OK</button>' +
         '<button type="button" data-k="no" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:7px 14px;cursor:pointer">Opt out</button></div>';
+      /* 29 Dec 2026: one low row on phones, so that the tool itself stands on the first screen. */
+      var ns = document.createElement('style'); ns.textContent = '@media (max-width:620px){#gantry-notice{flex-wrap:nowrap!important;gap:8px!important;padding:6px 8px 6px 12px!important}#gantry-notice>span{flex:1 1 0!important;min-width:0;font-size:12.5px!important;line-height:1.35!important}#gantry-notice>div{flex:0 0 auto!important;flex-wrap:nowrap!important;gap:6px!important}#gantry-notice button{min-height:44px!important;padding:0 11px!important;white-space:nowrap}}'; document.head.appendChild(ns);
       d.addEventListener('click', function (e) {
         var k = e.target && e.target.getAttribute && e.target.getAttribute('data-k'); if (!k) return;
         store.set('gantry_notice', '1');
