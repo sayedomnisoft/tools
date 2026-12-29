@@ -1,0 +1,38 @@
+/* IRS mileage rate page (29 Dec 2026). Loaded after mileage.css. HTML comes from build_irsrate.py */
+.ir-g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ir-card { min-width: 0; padding: 24px 28px 22px; border-radius: 19px 0 0 19px; background: #141b3d; color: #fff; }
+.ir .ir-card p { max-width: none; color: #fff; }
+.ir .ir-card .ir-k { margin: 0 0 8px; font: 650 15px/1.35 var(--font); color: #dbe3ff; }
+.ir .ir-card .ir-big { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 0 0 14px; }
+.ir-big b { font: 900 104px/1 var(--font); letter-spacing: -.065em; color: #ffe45c; } .ir-big span { font: 750 21px/1.2 var(--font); }
+.ir-card dl { margin: 0; } .ir-card dl > div { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid #3a4270; }
+.ir-card dt { min-width: 0; font: 700 18px/1.3 var(--font); color: #fff; } .ir-card dt small { display: block; margin-top: 2px; font: 500 13px/1.35 var(--font); color: #c7d0f5; }
+.ir-card dd { flex: none; margin: 0; font: 900 26px/1 var(--font); letter-spacing: -.03em; color: #fff; }
+.ir .ir-card .ir-s { margin: 10px 0 0; font: 500 13.5px/1.4 var(--font); color: #c7d0f5; } .ir .ir-card a { color: #fff; text-decoration: underline; }
+.ir-calc { min-width: 0; padding: 20px 24px 24px; }
+.ir-calc h2 { margin: 0 0 12px; font: 800 20px/1.25 var(--font); letter-spacing: -.02em; color: var(--ink); }
+.ir-f { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 0 0 10px; align-items: end; }
+.ir-chips { display: flex; gap: 6px; margin: 0 0 12px; }
+.ir-chips button { flex: 1; min-width: 0; min-height: 44px; margin: 0; padding: 4px; border: 1px solid #cfd4e4; border-radius: 10px; background: #fff; color: var(--ink); font: 700 15px var(--font); cursor: pointer; }
+.ir-out { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: #ffe45c; color: var(--ink); overflow-wrap: anywhere; }
+.ir-out b { display: block; font: 900 40px/1.05 var(--font); letter-spacing: -.05em; } .ir .ir-out p { margin: 4px 0 0; max-width: none; font: 650 15.5px/1.4 var(--font); color: var(--ink); }
+.ir-do { display: flex; flex-wrap: wrap; gap: 8px; } .ir-do .jn-b { flex: 1 1 130px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.ir .ir-next { margin: 14px auto 0; } .ir-next a { display: block; padding: 14px 18px; border-radius: 13px; background: #fbf1b0; font: 600 17px/1.4 var(--font); color: var(--ink); text-decoration: none; }
+.ir-t th:first-child { width: 22%; } .ir-t th:last-child { width: 36%; } .ir-t tr.ir-new th, .ir-t tr.ir-new td { background: #fbf1b0; font-weight: 750; color: var(--ink); }
+.ir-c th, .ir-c td { text-align: right !important; } .ir-c th:first-child { text-align: left !important; }
+.ir-dl { display: inline-flex; align-items: center; min-height: 46px; padding: 6px 18px; border-radius: 11px; background: var(--ink); color: #fff; font: 700 15.5px/1.25 var(--font); text-decoration: none; }
+.ir .dc-s ol.ir-bars { margin: 0; padding: 0; list-style: none; }
+.ir .dc-s .ir-bars li { display: grid; grid-template-columns: 150px minmax(0, 1fr) 44px; align-items: center; gap: 10px; max-width: none; margin: 0 0 5px; font: 600 14px/1.3 var(--font); color: var(--ink-2); }
+.ir-bars i { display: block; height: 16px; } .ir-bars u { display: block; height: 100%; border-radius: 0 4px 4px 0; background: #1f3fbf; text-decoration: none; }
+.ir-bars .ir-new u { background: #141b3d; } .ir .dc-s .ir-bars li.ir-new { font-weight: 800; color: var(--ink); } .ir-bars b { font-weight: inherit; text-align: right; }
+.ir #picture img { display: block; width: 280px; max-width: 100%; height: auto; border: 1px solid #c4cade; border-radius: 12px; }
+
+@media (max-width: 860px) {
+  .ir-g { grid-template-columns: minmax(0, 1fr); }
+  .ir-card { border-radius: 19px 19px 0 0; padding: 16px 16px 14px; } .ir-big b { font-size: 76px; } .ir-calc { padding: 16px 14px 20px; }
+}
+@media (max-width: 640px) {
+  .ir-card dl > div { padding: 7px 0; }
+  .ir .dc-s .ir-bars li { grid-template-columns: 118px minmax(0, 1fr) 34px; gap: 8px; font-size: 12px; }
+  .ir-t tr.ir-new td::before, .ir-c td::before { color: var(--ink); }
+}

@@ -1,0 +1,21 @@
+period,valid_from,valid_to,business_cents_per_mile,medical_or_moving_cents_per_mile,charity_cents_per_mile,irs_source,source_url
+2027,2027-01-01,2027-12-31,76.5,22.5,14,IR-2026-155 and Notice 2027-2,https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027 https://www.irs.gov/pub/irs-drop/n-27-02.pdf
+"2026, Jul 1 to Dec 31",2026-07-01,2026-12-31,76,23.5,14,Announcement 2026-11 (IRB 2026-29),https://www.irs.gov/irb/2026-29_irb
+"2026, Jan 1 to Jun 30",2026-01-01,2026-06-30,72.5,20.5,14,IR-2025-128,https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents
+2025,2025-01-01,2025-12-31,70,21,14,IR-2024-312,https://www.irs.gov/newsroom/irs-increases-the-standard-mileage-rate-for-business-use-in-2025-key-rate-increases-3-cents-to-70-cents-per-mile
+2024,2024-01-01,2024-12-31,67,21,14,IR-2023-239,https://www.irs.gov/newsroom/irs-issues-standard-mileage-rates-for-2024-mileage-rate-increases-to-67-cents-a-mile-up-1-point-5-cents-from-2023
+2023,2023-01-01,2023-12-31,65.5,22,14,IR-2022-234,https://www.irs.gov/newsroom/irs-issues-standard-mileage-rates-for-2023-business-use-increases-3-cents-per-mile
+"2022, Jul 1 to Dec 31",2022-07-01,2022-12-31,62.5,22,14,IR-2022-124,https://www.irs.gov/newsroom/irs-increases-mileage-rate-for-remainder-of-2022
+"2022, Jan 1 to Jun 30",2022-01-01,2022-06-30,58.5,18,14,IR-2021-251,https://www.irs.gov/newsroom/irs-issues-standard-mileage-rates-for-2022
+2021,2021-01-01,2021-12-31,56,16,14,IR-2020-279,https://www.irs.gov/newsroom/irs-issues-standard-mileage-rates-for-2021
+2020,2020-01-01,2020-12-31,57.5,17,14,IR-2019-215,https://www.irs.gov/newsroom/irs-issues-standard-mileage-rates-for-2020
+2019,2019-01-01,2019-12-31,58,20,14,IR-2018-251,https://www.irs.gov/newsroom/irs-issues-standard-mileage-rates-for-2019
+2018,2018-01-01,2018-12-31,54.5,18,14,IR-2017-204 and IR-2018-127,https://www.irs.gov/newsroom/standard-mileage-rates-for-2018-up-from-rates-for-2017 https://www.irs.gov/newsroom/law-change-affects-moving-mileage-and-travel-expenses
+2017,2017-01-01,2017-12-31,53.5,17,14,IR-2016-169,https://www.irs.gov/newsroom/2017-standard-mileage-rates-for-business-medical-and-moving-announced
+2016,2016-01-01,2016-12-31,54,19,14,IR-2015-137,https://www.irs.gov/newsroom/2016-standard-mileage-rates-for-business-medical-and-moving-announced
+2015,2015-01-01,2015-12-31,57.5,23,14,IR-2014-114,https://www.irs.gov/newsroom/new-standard-mileage-rates-now-available-business-rate-to-rise-in-2015
+2014,2014-01-01,2014-12-31,56,23.5,14,IR-2013-95,https://www.irs.gov/newsroom/2014-standard-mileage-rates-for-business-medical-and-moving-announced
+2013,2013-01-01,2013-12-31,56.5,24,14,IR-2012-95,https://www.irs.gov/newsroom/2013-standard-mileage-rates-up-1-cent-per-mile-for-business-medical-and-moving
+2012,2012-01-01,2012-12-31,55.5,23,14,IRB 2012-02,https://www.irs.gov/irb/2012-02_IRB#NOT-2012-1
+"2011, Jul 1 to Dec 31",2011-07-01,2011-12-31,55.5,23.5,14,IR-2011-69,https://www.irs.gov/newsroom/irs-increases-mileage-rate-to-55-5-cents-per-mile
+"2011, Jan 1 to Jun 30",2011-01-01,2011-06-30,51,19,14,IR-2010-119,https://www.irs.gov/newsroom/irs-announces-2011-standard-mileage-rates
