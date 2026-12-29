@@ -2086,3 +2086,22 @@ Q: Can a percentage be more than 100?
 A: Yes. 300 is 150% of 200. A rise of 100% means double.
 Q: What if the old number is 0?
 A: Then a change in percent has no meaning, because you cannot divide by 0. Give the two numbers instead.
+
+## 2027 Payroll Calendar: Biweekly, Weekly, Semimonthly (Free)
+URL: https://tools.gantry.work/payroll-calendar-2027.html
+Summary: Free 2027 payroll calendar: biweekly, weekly, semimonthly and monthly pay dates, holiday moves, IRS deadlines, plus Excel, PDF and calendar files.
+Answer: 2027 has 12 monthly, 24 semimonthly, 26 biweekly and 52 weekly paydays. The exception is Friday: there are 53 Fridays, so a weekly Friday payroll has 53 dates, and a biweekly one starting January 1 has 27. If you pay January 1, a holiday, on Thursday, December 31, 2026, 2027 keeps 52 or 26.
+Q: How many pay periods are in 2027?
+A: Monthly 12, semimonthly 24, biweekly 26 and weekly 52. A Friday payroll can have 53 weekly or 27 biweekly scheduled dates, because 2027 has 53 Fridays.
+Q: Is there a 27th payday in 2027?
+A: Only on the biweekly Friday cycle that starts January 1. That day is a holiday. If you pay it on Thursday, December 31, 2026, then 2027 has 26 paydays and 2026 has 27.
+Q: What if payday is on a holiday or a weekend?
+A: This calendar pays on the business day before, or on the day after if you choose that. Check the pay day rules of your state and what your staff were told.
+Q: Biweekly or semimonthly: what is the difference?
+A: Biweekly is every two weeks on the same weekday: 26 paydays, in some years 27. Semimonthly is two set dates a month: 24 paydays. For the same yearly salary, each semimonthly check is larger.
+Q: What is a pay period?
+A: The days that one paycheck pays for. Example: December 21, 2026 to January 3, 2027, paid on Friday, January 8, 2027.
+Q: When is the first payday of 2027?
+A: It depends on your cycle. A Friday payroll: January 1 or January 8. Semimonthly on the 15th and last day: Friday, January 15. Monthly on the last business day: Friday, January 29.
+Q: When are W-2 forms due?
+A: For 2026 wages: Monday, February 1, 2027, because January 31 is a Sunday. Give employees their copies and file with the Social Security Administration by that day.
