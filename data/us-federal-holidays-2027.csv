@@ -1,0 +1,13 @@
+holiday,day_off,weekday,holiday_date,federal_offices,federal_reserve_banks,usps,nyse
+New Year's Day,2027-01-01,Friday,2027-01-01,Closed,Closed,Holiday,Closed
+"Birthday of Martin Luther King, Jr.",2027-01-18,Monday,2027-01-18,Closed,Closed,Holiday,Closed
+Washington's Birthday,2027-02-15,Monday,2027-02-15,Closed,Closed,Holiday,Closed
+Memorial Day,2027-05-31,Monday,2027-05-31,Closed,Closed,Holiday,Closed
+Juneteenth National Independence Day,2027-06-18,Friday,2027-06-19,Closed,Open,Open as normal,Closed
+Independence Day,2027-07-05,Monday,2027-07-04,Closed,Closed,Holiday,Closed
+Labor Day,2027-09-06,Monday,2027-09-06,Closed,Closed,Holiday,Closed
+Columbus Day,2027-10-11,Monday,2027-10-11,Closed,Closed,Holiday,Open
+Veterans Day,2027-11-11,Thursday,2027-11-11,Closed,Closed,Holiday,Open
+Thanksgiving Day,2027-11-25,Thursday,2027-11-25,Closed,Closed,Holiday,Closed
+Christmas Day,2027-12-24,Friday,2027-12-25,Closed,Open,Open as normal,Closed
+New Year's Day 2028,2027-12-31,Friday,2028-01-01,Closed,Open,Not a 2027 holiday,Open

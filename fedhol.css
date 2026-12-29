@@ -1,0 +1,82 @@
+/* Federal holidays 2027 page (29 Dec 2026). HTML comes from build_fedhol.py */
+.fh [hidden] { display: none !important; }
+.pccard > .sub { max-width: 74ch; }
+.fh .fh-next { margin: 0 0 10px; padding: 11px 16px; max-width: none; border-radius: 12px; background: #fbf1b0; font: 500 16px/1.45 var(--font); color: var(--ink); } .fh-next b { font-weight: 800; }
+.fh-t { width: 100%; border-collapse: collapse; background: #fff; font: 500 15px/1.35 var(--font); color: var(--ink); }
+.fh-t th, .fh-t td { padding: 9px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.fh-t thead th { font: 700 13px/1.3 var(--font); color: var(--ink-2); background: #f1f3f9; vertical-align: bottom; }
+.fh-t tbody th { font-weight: 750; }
+.fh-t small { display: block; font: 500 12.5px/1.35 var(--font); color: var(--ink-3); }
+.fh-t .fh-y { background: #fbf1b0; font-weight: 750; } .fh-t .fh-b { font-weight: 800; }
+.fh-tag { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 99px; background: #ffe45c; font: 700 11.5px/18px var(--font); font-style: normal; white-space: nowrap; }
+.fh-main th[scope=row] { width: 27%; } .fh-main tr.fh-nx th { box-shadow: inset 4px 0 0 #c4303a; }
+.fh-main .fh-dt { font-weight: 800; white-space: nowrap; }
+.fh-sum th, .fh-sum td { background: #141b3d; color: #fff; font-weight: 800; }
+.fh-n th:first-child { width: 32%; } .fh-n td, .fh-n thead th + th { text-align: right; }
+.fh .dc-s h3 { margin: 18px 0 8px; font: 750 17px/1.3 var(--font); color: var(--ink); }
+.fh-do { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; } .fh-do .jn-b, #fhPng { text-decoration: none; }
+.fh-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; }
+.fh-cards > div { padding: 14px 16px 16px; border-radius: 14px; background: #fbf1b0; } .fh-cards b { font: 850 26px/1.15 var(--font); letter-spacing: -.03em; color: var(--ink); } .fh .fh-cards p { margin: 6px 0 0; font: 500 15px/1.45 var(--font); color: var(--ink); }
+.fh .dc-s ul.fh-key { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 16px; padding: 0; list-style: none; } .fh .dc-s .fh-key li { display: flex; align-items: center; gap: 8px; margin: 0; font: 600 14px/1.3 var(--font); color: var(--ink-2); }
+.fh-key i { width: 18px; height: 18px; border-radius: 5px; }
+.fh-year { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 24px; }
+.fh .dc-s .fh-m h3 { margin: 0 0 6px; font: 800 15px/1.3 var(--font); }
+.fh-wd, .fh-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
+.fh-wd span { font: 700 11px/18px var(--font); color: var(--ink-3); }
+.fh-days b { font: 500 13px/26px var(--font); color: var(--ink); border-radius: 6px; } .fh-days b.fh-we { color: #7b839e; }
+.fh-days b.fh-off, .fh-key i.fh-off { background: #c4303a; color: #fff; font-weight: 800; }
+.fh-days b.fh-half, .fh-key i.fh-half { background: #ffe45c; color: #141b3d; font-weight: 800; box-shadow: inset 0 0 0 1.5px #c4303a; }
+.fh-days b.fh-own, .fh-key i.fh-own { box-shadow: inset 0 0 0 1.5px #1f3fbf; color: #1f3fbf; font-weight: 800; }
+.fh .dc-s ul.fh-wk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; padding: 0; list-style: none; }
+.fh .dc-s .fh-wk li { margin: 0; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 12px; background: #fff; max-width: none; }
+.fh-wk b { display: block; font: 800 17px/1.3 var(--font); color: var(--ink); } .fh-wk span { display: block; font: 600 14px/1.4 var(--font); color: #1f7a4d; } .fh-wk small { display: block; font: 500 13px/1.4 var(--font); color: var(--ink-3); }
+.fh .dc-s ol.fh-ck { margin: 0; padding-left: 22px; } .fh .dc-s .fh-ck li { margin: 0 0 8px; max-width: 62ch; }
+.fh .fh-fq summary { min-height: 44px; box-sizing: border-box; padding-block: 10px; }
+.fh .fh-fq details .fh-t { margin: 8px 0; }
+.fh #picture img { display: block; width: 280px; max-width: 100%; height: auto; border: 1px solid #c4cade; border-radius: 12px; }
+#sheet { display: none; }
+
+@media (max-width: 860px) {
+  .fh-year { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fh .dc-s ul.fh-wk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fh-cards { grid-template-columns: minmax(0, 1fr); }
+  .fh-t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fh-t, .fh-t tbody { display: block; background: none; }
+  .fh-t tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; margin: 0 0 8px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 12px; background: #fff; }
+  .fh-t tbody th, .fh-t tbody td { display: block; padding: 3px 0; border: 0; text-align: left !important; }
+  .fh-t tbody th { grid-column: 1 / -1; width: auto !important; }
+  .fh-t tbody td::before { content: attr(data-l); display: block; font: 600 11.5px/1.3 var(--font); color: var(--ink-3); }
+  .fh-t td.fh-y { margin: 0 -4px; padding: 3px 4px; border-radius: 6px; }
+  .fh-t tr.fh-sum { background: #141b3d; } .fh-sum td::before { color: #dbe3ff !important; }
+  .fh-main tr.fh-nx { border: 2px solid #c4303a; } .fh-main tr.fh-nx th { box-shadow: none; }
+}
+@media (max-width: 640px) {
+  /* the business day tables stay tables: twelve months are easier to compare than twelve cards */
+  .fh .fh-t.fh-n { display: table; table-layout: fixed; background: #fff; font-size: 14px; }
+  .fh .fh-n thead { position: static; width: auto; height: auto; clip-path: none; display: table-header-group; }
+  .fh .fh-n tbody { display: table-row-group; background: #fff; } .fh .fh-n tr { display: table-row; margin: 0; padding: 0; }
+  .fh .fh-n th, .fh .fh-n tbody td { display: table-cell; padding: 8px 4px; border-bottom: 1px solid var(--rule); }
+  .fh .fh-n thead th { font-size: 10.5px; line-height: 1.25; } .fh .fh-n thead th + th, .fh .fh-n tbody td { text-align: right !important; }
+  .fh .fh-n th:first-child { width: 28% !important; } .fh .fh-n tbody th { font-size: 13.5px; } .fh .fh-n td::before { display: none; }
+  .fh .fh-n tr.fh-sum th, .fh .fh-n tr.fh-sum td { background: #141b3d; color: #fff; }
+  .fh-year { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; } .fh-days b { font-size: 12px; line-height: 22px; border-radius: 5px; } .fh-wd, .fh-days { gap: 1px; }
+  .fh-do .jn-b { flex: 1 1 140px; }
+  /* the list: date first, name beside it, so the first holidays show on the first phone screen */
+  .fh-main tr { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 6px; padding: 8px 10px; }
+  .fh-main tbody th { grid-row: 1; grid-column: 1 / -1; }
+  .fh-main td.fh-dt, .fh-main td[data-l=Weekday] { grid-row: 2; grid-column: span 2; font: 800 16px/1.4 var(--font); }
+  .fh-main td.fh-dt::before, .fh-main td[data-l=Weekday]::before { display: none; }
+  .fh-main td[data-l=Weekday] { font-weight: 500; text-align: right !important; }
+  .fh-main td:nth-child(n+4) { font-size: 13.5px; line-height: 1.25; }
+  .fh-main td:nth-child(n+4)::before { font-size: 10.5px; }
+}
+@media (max-width: 380px) { .fh-year { grid-template-columns: minmax(0, 1fr); } .fh-main tr { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fh-main td.fh-dt, .fh-main td[data-l=Weekday] { grid-column: span 1; } }
+
+@media print {
+  body:has(> #sheet) > *:not(#sheet) { display: none !important; }
+  body:has(> #sheet) { background: #fff; margin: 0; padding: 0; min-height: 0; display: block; }
+  body:has(> #sheet) > #sheet { display: block; color: #141b3d; font: 500 11.5pt/1.4 Arial, sans-serif; }
+  #sheet .s-h { margin: 0 0 4pt; font: 800 24pt/1.15 Arial, sans-serif; } #sheet h2 { margin: 14pt 0 6pt; font: 800 13pt/1.3 Arial, sans-serif; } #sheet p { margin: 0 0 8pt; max-width: none; }
+  #sheet table { width: 100%; border-collapse: collapse; margin: 0 0 8pt; } #sheet th, #sheet td { border: .75pt solid #999; padding: 4pt 5pt; text-align: left; font-size: 10.5pt; }
+  #sheet .s-m td { text-align: center; } #sheet .s-m b { display: block; font-size: 13pt; }
+  @page { margin: 12mm; }
+}

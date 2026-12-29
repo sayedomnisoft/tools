@@ -1,10 +1,11 @@
 # The Gantry Tools: full text for assistants
 
-> Free calculators, document generators and plain guides for small businesses in Singapore, by Sayed Rashid (former auditor). Each entry gives the page, its short answer and its questions. Figures carry the date they were checked and name the official source. Index: https://tools.gantry.work/llms.txt
+> Free calculators, document generators and plain guides for small businesses, with official figures for Singapore and the US, by Sayed Rashid (former auditor). Each entry gives the page, its short answer and its questions. Figures carry the date they were checked and name the official source. Index: https://tools.gantry.work/llms.txt
 
 ## 13-Week Cash Flow Forecast Template With Singapore Dates
 URL: https://tools.gantry.work/13-week-cash-flow-calendar.html
 Summary: A 13-week cash flow forecast for 7 Dec 2026 to 7 Mar 2027, with CPF, levy, GST, ECI and property tax dates from the official pages. Free PDF.
+Answer: See the tight week before it arrives. This kit is a worked example, a grid for Monday 7 December 2026 to Sunday 7 March 2027, and the Singapore dates in those weeks, each with its official source.
 Q: What is a 13-week cash flow forecast?
 A: A planning sheet with one column a week for 13 weeks, about one quarter. Each week starts with the opening balance, adds money in, takes off money out and ends with a closing balance. It works in cash, not profit: money goes in the week it reaches or leaves the bank.
 Q: Should customer receipts go in on the invoice date or the due date?
@@ -54,6 +55,16 @@ A: No. The file is read inside your browser and is not stored or sent anywhere. 
 Q: Can I make customer statements from the same data?
 A: Yes. The same upload produces a statement of account for every customer, which you can print one at a time or all together, each on its own page.
 
+## Stuck on an Automation? Get the Fix in 5 Taps
+URL: https://tools.gantry.work/automation-help/
+Summary: Five taps, about 30 seconds. Get the fix for where your automation is stuck, a short video on the free 20-minute systems review, and the calendar to book it.
+Answer: Five taps and one short form. You get the fix for where you are stuck, and the next step if you want one. Free.
+
+## Free n8n Blueprints for Small Businesses
+URL: https://tools.gantry.work/blueprints/
+Summary: Five free, tested n8n workflow files for small businesses: chase overdue Xero invoices, capture supplier bills, a daily owner report, lead routing and WhatsApp orders.
+Answer: Five workflow files for the jobs that eat an SME's week. Each one was import-tested on n8n 2.40 and run against sample data, including the awkward cases, before it went up. No credentials or personal data inside.
+
 ## Free Break-Even Calculator: Units and Sales
 URL: https://tools.gantry.work/break-even-calculator.html
 Summary: Free break-even calculator: fixed costs, price and variable cost in; break-even units, sales, contribution margin and margin of safety out. No signup.
@@ -68,6 +79,7 @@ A: Then every sale loses money and there is no break-even point. Raise the price
 ## Cost of Manual Work Calculator
 URL: https://tools.gantry.work/cost-of-manual-work.html
 Summary: Work out what the hours your team repeats every week actually cost you over a year. Free calculator, no signup.
+Answer: Re-typing orders. Checking stock by phone. Chasing approvals. It never appears as a line item, so let's price it.
 Q: How do you calculate the cost of manual work?
 A: Multiply the people involved by their manual hours per week and by 52, then by their hourly cost (monthly salary divided by about 190 paid hours).
 Q: Does it include the cost of errors?
@@ -78,6 +90,7 @@ A: Yes, with no signup. It gives three calculations, then offers a free 20-minut
 ## ERP Data Migration Readiness Test: 12 Questions
 URL: https://tools.gantry.work/data-migration-readiness-test.html
 Summary: Twelve questions before you move products, recipes, customers and balances to a new system. Master data first, software second. Free, printable.
+Answer: For finance and operations heads about to move products, recipes, customers and balances onto a new system. Twelve questions, three minutes, and the gaps to close before any load.
 Q: What is the first step in ERP data migration?
 A: Count and clean the master data: products, customers, suppliers and recipes, one code each, units agreed, each list owned and signed off. Master data first, software second.
 Q: How much history should we migrate to a new ERP?
@@ -90,6 +103,7 @@ A: At the cut-over date, stock, receivables, payables and bank are loaded as ope
 ## Month-End and Year-End Close Checklist, Day by Day
 URL: https://tools.gantry.work/december-close-checklist.html
 Summary: A month-end and year-end close checklist, day by day: a test for each step, six December extras and the Singapore dates a late close holds up.
+Answer: The close day by day, the six things December adds, and a timetable with an owner beside every step. Written for the December 2026 close, and usable for any month.
 Q: What is on a month-end close checklist?
 A: Before month end: delivery notes, staff claims and supplier invoices chased. Day 1: cut-off numbers and bank statements. Day 2: bank reconciliations and deliveries not yet invoiced. Day 3: supplier statements and accruals. Day 4: stock differences, payroll and recurring entries. Day 5: margin review and reports. Each step has one owner, one cover and a test that says when it is done.
 Q: How long should a month-end close take?
@@ -106,6 +120,7 @@ A: From experience: the trial balance, bank statements and reconciliations at 31
 ## Free Delivery Order Generator (PDF)
 URL: https://tools.gantry.work/delivery-order-generator.html
 Summary: Free delivery order (DO) generator. Items, quantities, delivery address, PO reference and a receiver signature block. Download a PDF, no signup.
+Answer: Make a delivery order for every shipment: deliver-to address, items, quantities and units, the customer's PO reference, and a block for the receiver to sign and stamp. No prices, so the driver and the receiving store see only what they need. Free, no signup, nothing leaves your browser.
 Q: Is the delivery order generator free?
 A: Yes. There is no signup and no limit on how often you use it. Everything is saved only in your own browser.
 Q: Does a delivery order show prices?
@@ -148,6 +163,7 @@ A: You make one final claim, after the project is delivered and paid for in full
 ## ERP Readiness Assessment: Free Checklist & Scorecard
 URL: https://tools.gantry.work/erp-readiness.html
 Summary: A free ERP readiness assessment scored against a practical checklist. Find out whether your business is genuinely ready to buy an ERP, or exactly what to fix first.
+Answer: Most failed system projects were already in trouble before the software was chosen. Eight questions on the things that actually decide it: data, process, ownership, time.
 Q: What is an ERP readiness assessment?
 A: A short check of the foundations that decide whether an ERP project succeeds: documented processes, ownership, clean data, a known cost of today's process, agreed goals, budget, people's time and the number of exceptions.
 Q: Is a low score good?
@@ -155,9 +171,15 @@ A: Yes. Lower means more ready. 0 to 3 is ready to build; 12 to 16 means fix the
 Q: Does the scorecard recommend a specific ERP?
 A: No. It names no vendor. It tells you what to fix first, whichever system you choose.
 
+## ERP ROI Calculator: Automation Payback & 15-Year Value
+URL: https://tools.gantry.work/erp-roi.html
+Summary: Free ERP and automation ROI calculator. See payback in years, what it is worth at year 7, 10 and 15, and how your accountant treats the cost. No signup, no spreadsheet.
+Answer: A proper system is not a yearly expense. It is an asset you will still be running in ten or fifteen years, and your accountant will treat it as one. So this works out how long it takes to pay for itself, what it is worth at year 7, 10 and 15, and what happens if the project goes badly.
+
 ## Payment Reminder Email Templates and a Stop-Supply Rule (Get-Paid Kit)
 URL: https://tools.gantry.work/get-paid-kit.html
 Summary: Payment reminder wording for day 1, 7 and 14, a statement cover note, a call script, a stop-supply rule and the days-to-get-paid sum. Free PDF.
+Answer: Late payment often starts before the customer does anything. This kit fixes your own side first, then gives you the reminder rhythm, the wording to paste and a stop-supply rule your sales team can live with. Change the square brackets and use it today.
 Q: When should I stop supplying a customer who has not paid?
 A: Hold new orders once an undisputed invoice is more than 21 days overdue, if your written credit terms allow it and you warned the customer first. The 21 days is a working rule, not a legal one. For orders you have already confirmed, read the contract before you stop, because refusing to deliver can put you in breach.
 Q: When should I send the first payment reminder?
@@ -204,6 +226,7 @@ A: Yes. Change the GST rate box to any rate, for example for another country's V
 ## SME Systems Health Check: Free 60-Second Diagnostic
 URL: https://tools.gantry.work/health-check/
 Summary: Ten questions, sixty seconds: find out how much of your week your business loses to manual work, and which process is leaking the most. Free.
+Answer: How much of your week is your business losing to manual work? Answer honestly: this is a mirror, not a sales pitch.
 Q: Is the Systems Health Check free?
 A: Yes. It takes about 60 seconds. Your score opens after one short form with your name and work email, and your answers go to Sayed with it so he can reply.
 Q: What does a high score mean?
@@ -214,6 +237,7 @@ A: Not necessarily. Many leaks can be fixed with better spreadsheets and simple 
 ## Free Business Tools and Calculators for Singapore SMEs
 URL: https://tools.gantry.work/
 Summary: Free calculators, document generators and guides for Singapore SMEs: late payments, stock, job costs, margins, payroll, GST, grants, InvoiceNow and WhatsApp.
+Answer: Type what you need, or pick what you want to fix. Most take about a minute.
 Q: Are these business tools really free?
 A: Yes. Every tool is free to use, as often as you like, with no sign-up. If you want a second pair of eyes on your numbers, you can book a free 20-minute review.
 Q: Is my data safe?
@@ -224,6 +248,11 @@ Q: Who builds these tools?
 A: Sayed Rashid, who works with business owners on automation and business systems. Each tool comes from a job owners were doing by hand every week.
 Q: Can I suggest a tool?
 A: Yes. Message Sayed on LinkedIn with the job you do by hand every week; the most common requests become the next free tools.
+
+## Google Sheets for Late Payers, Payroll and Stock, S$17 Autopilot Pack
+URL: https://tools.gantry.work/autopilot/
+Summary: Three Google Sheets that run themselves on a free Gmail account: invoices with your PayNow QR and reminder emails that escalate, CPF 2027 payslips, and stock that counts itself down. S$17 once, 14-day refund.
+Answer: The Gantry Autopilot Pack: three Google Sheets that run themselves on a free Gmail account. Set up the first in about an hour, and every morning between 9 and 10 the reminders go out on their own, friendly, then firm, then final, until you record the payment.
 
 ## Inventory Management Software Cost Calculator
 URL: https://tools.gantry.work/inventory-software-cost-calculator.html
@@ -251,9 +280,9 @@ A: Yes. Upload a CSV from Xero, QuickBooks or any system with columns for the cu
 Q: Does the tool send the reminders?
 A: No. It drafts them in your browser. You check each one, then copy it, open it in your email app or download all of them as a CSV for a mail merge.
 
-## Invoice Due Date Calculator: Net 30, 30 Days EOM and Days Overdue
+## Invoice Due Date Calculator: Net 30 Due and Overdue Dates
 URL: https://tools.gantry.work/invoice-due-date-calculator.html
-Summary: Due date = invoice date plus the days in your terms: net 30 on 10 Dec is due 9 Jan. On 30 days EOM, go to month end first, then add 30. Examples and calculator.
+Summary: Invoice due date calculator for net 30, EOM and 7 to 90 day terms. Get the due date, the first overdue day and 2027 tables for every invoice date.
 Answer: Net 30 and 30 days EOM on one timeline An invoice dated 10 December 2026. Net 30 adds 30 days to the invoice date and lands on 9 January 2027. 30 days EOM first moves to the month end, 31 December, then adds 30 days and lands on 30 January 2027. A 2/10 discount runs until 20 December 2026. 10 Dec 20 Dec 31 Dec 9 Jan 30 Jan Invoice dated 10 Dec 2026 2/10: 2% off until 20 Dec Net 30: + 30 days due 9 Jan 2027 EOM: jump to 31 Dec then + 30 days 30 Jan The same invoice, dated 10 December 2026: net 30 lands on 9 January 2027, while 30 days EOM first runs to 31 December and then adds 30, landing on 30 January 2027. EOM terms give the customer up to a month longer, so agree them deliberately. Month-end traps Dated 31 January 2027 on net 30: due 2 March 2027, because February 2027 has 28 days. Dated 1 January 2027: net 30 is due 31 January, but 30 days EOM is due 2 March. Dated 30 October 2026 on net 30: due 29 November 2026 (October has 31 days). Checked 14 December 2026 by calculation. Figures in S$; change the currency box for any other.
 Q: What does net 30 mean?
 A: Payment is due within 30 calendar days of the invoice date. An invoice dated 1 June on net 30 terms is due on 1 July.
@@ -279,28 +308,38 @@ Q: What is the due date for 60 days EOM?
 A: Go to the last day of the invoice month, then add 60 days. An invoice dated 10 December 2026 on 60 days EOM is due on 1 March 2027, because February 2027 has only 28 days.
 Q: Does a due date move if it falls on a weekend or public holiday?
 A: Not unless your terms say so. Net 30 on an invoice dated 10 December 2026 is due on Saturday 9 January 2027. If you want the money in your account by then, print the date on the invoice and ask for payment by the working day before.
+Q: Invoice date 10/30 on net 30: what is the due date and when is it overdue?
+A: 10/30 means 30 October when the month is written first. The due date is 29 November and the invoice is overdue from 30 November.
+Q: EOM 30 days, invoice date 12/10/2026: what is the due date?
+A: Read day first, as in Singapore and the UK, it is 12 October 2026 and the due date is 30 November 2026. Read month first, as in the US, it is 10 December 2026 and the due date is 30 January 2027.
+Q: Invoice date 01-Jan-2011 with a 30 day payment term: when is it overdue?
+A: It is due on 31 January 2011 and overdue from 1 February 2011 if it is still unpaid.
+Q: Is 30 days EOM the same as end of month plus 30 days?
+A: In this calculator, yes: go to the last day of the invoice month, then add 30 days. Some contracts add 30 days first and then go to the month end, so check the wording you agreed.
 
-## Free Invoice Generator (PDF, GST Tax Invoice)
+## Free Invoice Generator: Make an Invoice, Save It as PDF
 URL: https://tools.gantry.work/invoice-generator.html
-Summary: Free invoice generator. Add your logo, items and GST, and download a professional PDF invoice or tax invoice in seconds. Numbering, payment details, no signup.
+Summary: Free invoice generator: add your logo, the items and the tax, and save a clean PDF invoice. It adds up the total and sets the due date. No sign-up.
+Answer: Fill in your business once, add the customer and the items, and save a clean PDF invoice. It adds up the lines, the tax and the discount, sets the due date and remembers your next invoice number. Free, no sign-up, nothing leaves your browser.
 Q: Is this invoice generator really free?
-A: Yes. There is no signup and no limit on how often you use it. The small "made with" line can be switched off. Your details are saved only in your own browser.
+A: Yes. There is no sign-up and no limit on how often you use it. The small "made with" line can be switched off. Your details are saved only in your own browser.
 Q: How do I save the invoice as a PDF?
 A: Click "Download PDF or print" and choose "Save as PDF" as the printer. On a phone, use Print and then save or share the PDF.
 Q: Can I add my logo?
 A: Yes, under "Your business". The logo is resized and stored only in your browser, and it appears on every document type.
 Q: What is the difference between an invoice and a tax invoice?
-A: A tax invoice is the invoice a GST-registered business issues when it charges GST. It must show the words "Tax Invoice", the GST registration number, and the GST rate and amount.
+A: In Singapore and Australia a tax invoice is the invoice of a GST-registered business that charges GST. In Singapore it must show the words "Tax Invoice", the GST registration number, and the GST rate and amount. In the US there is only the invoice, with sales tax as its own line where it applies.
 Q: Can I make a receipt once the customer pays?
 A: Yes. "Turn into receipt" opens the receipt generator with the same customer and items, referencing the invoice number.
 Q: Is there an invoice template for Singapore in Excel?
 A: Excel templates work, but totals, GST and invoice numbers have to be kept right by hand. This generator adds GST, numbers the invoice and saves a PDF. If you keep Excel as well, keep one row per invoice with the number, date, customer, amount and due date so you can see what is owed.
 Q: Can a freelancer who is not GST-registered use this invoice template?
-A: Yes. Leave GST off. A business that is not GST-registered must not charge GST, call its invoice a tax invoice or show a GST registration number.
+A: Yes. Leave GST off. A business that is not GST-registered must not charge GST, call its invoice a tax invoice or show a GST registration number. Near S$1 million of sales? See if you must register.
 
 ## IRAS GST InvoiceNow Deadline: Implementation Date Calculator (2026 to 2031)
 URL: https://tools.gantry.work/invoicenow-deadline.html
 Summary: Find your mandatory GST InvoiceNow implementation date (your IRAS deadline) in under a minute. Existing GST-registered businesses start between 1 Apr 2028 and 1 Apr 2031, by annual supplies. A free web version of the IRAS calculator, no Excel.
+Answer: Every GST-registered business in Singapore has to send invoice data to IRAS through InvoiceNow, phased in by size and finishing April 2031. IRAS publishes this as a spreadsheet that takes 15 to 20 minutes and needs Excel. Three questions here and you will know your implementation date, your grant, and how long you have.
 Q: Is InvoiceNow mandatory in Singapore?
 A: For GST-registered businesses yes, but on a phased timetable rather than all at once. Every GST-registered business must eventually transmit invoice data to IRAS through the InvoiceNow network, starting with voluntary registrants on 1 Nov 2025 and finishing with the largest existing businesses on 1 Apr 2031. If you are not GST-registered it is optional.
 Q: How is my GST InvoiceNow implementation date decided?
@@ -315,6 +354,7 @@ A: Overseas entities registered under the Overseas Vendor Registration regime, b
 ## How Does InvoiceNow Work? One Invoice, Five Stops
 URL: https://tools.gantry.work/invoicenow-explained.html
 Summary: How InvoiceNow works in Singapore: one invoice followed through five stops, from your system to your customer and IRAS. Dates, Peppol ID, costs and grants.
+Answer: Most explanations of InvoiceNow start with the rules. This one follows a single invoice from your accounting system to your customer's, then shows where the copy for IRAS comes from.
 Q: How does InvoiceNow work, in one line?
 A: Your accounting software passes the invoice as data to an access point, which looks up your customer's Peppol ID and hands the invoice to the customer's access point, which places it in their accounting system. For GST-registered businesses a copy of the invoice data also goes to IRAS once the requirement applies to them.
 Q: Is InvoiceNow the same as Peppol?
@@ -337,6 +377,7 @@ A: Not in the sense of a document layout. An e-invoice under InvoiceNow is struc
 ## Free InvoiceNow Solutions in Singapore: Official List of 13 FOC Packages
 URL: https://tools.gantry.work/invoicenow-free.html
 Summary: Is InvoiceNow free? Yes, for most GST-registered businesses. The 13 free-of-charge (FOC) InvoiceNow packages on IRAS's official list, what each one covers, and the three that end on 31 March 2027.
+Answer: Yes, InvoiceNow can genuinely cost you nothing. Thirteen accredited providers offer a free-of-charge package to GST-registered businesses, with no conditions attached. Here is the official list, what free actually covers, and the expiry detail three of them carry that most write-ups skip.
 Q: Is InvoiceNow free in Singapore?
 A: For most GST-registered businesses, yes. Thirteen accredited providers offer a complete free-of-charge InvoiceNow package with no conditions attached, and the network carries no per-invoice fee. What is not free is the work around it: cleaning customer records, mapping invoice data and testing transmission.
 Q: How long are the free InvoiceNow packages available?
@@ -344,9 +385,10 @@ A: Free-of-charge packages are available up to 31 March 2031, but the current pu
 Q: Can non-GST-registered businesses use InvoiceNow for free?
 A: The GST InvoiceNow Requirement does not apply to businesses that are not GST-registered, so it is not compulsory. They can still join the network voluntarily, and larger customers increasingly ask suppliers to be able to receive Peppol invoices.
 
-## IMDA InvoiceNow Grant: Queen Bee S$25,000, S$5,000 and S$1,000
+## InvoiceNow Grant: S$1,000, S$5,000 or Queen Bee S$25,000
 URL: https://tools.gantry.work/invoicenow-grants.html
-Summary: IMDA's fixed InvoiceNow grants: S$1,000 (supplies up to S$4m), S$5,000 (own ERP) and the S$25,000 Queen Bee Grant. Which fits your software, how to claim.
+Summary: InvoiceNow grant checker: three taps show if you can claim S$1,000, S$5,000 or the S$25,000 Queen Bee Grant, with conditions, dates and claim forms.
+Answer: IMDA (not IRAS) pays a fixed S$1,000 or S$5,000 to get you onto InvoiceNow. The Queen Bee Grant adds S$25,000 for large firms that then trade e-invoices with 20 suppliers or 40 customers.
 Q: How much is the InvoiceNow grant?
 A: There are three amounts. The GST InvoiceNow Transition Grant pays S$1,000 to businesses with total annual supplies of S$4 million or less, and S$5,000 to larger businesses that integrate their own ERP. The InvoiceNow Queen Bee Grant pays S$25,000. All three are fixed payouts, not a percentage of your costs.
 Q: What is the InvoiceNow Queen Bee Grant?
@@ -367,26 +409,79 @@ Q: Can each company in a group claim the InvoiceNow grant?
 A: It depends on whether the companies share a system. For the S$1,000 grant, one shared solution across the group means one claim, while GST-registered entities with their own subscriptions may each be considered. For the S$5,000 grant and the Queen Bee Grant, IMDA assesses both the entity and its ERP integration, so companies that share one ERP and one Access Point integration cannot each claim. IMDA asks groups to contact it about their own structure.
 Q: Where is the official list of InvoiceNow-Ready solution providers?
 A: IMDA publishes it as a PDF, the List of accredited InvoiceNow-Ready Solution Providers, and IRAS links to it from its GST InvoiceNow Requirement page. A second PDF lists the accredited Access Point Providers, which is the one that matters if you connect your own ERP. Both change, so check the date at the top.
-Q: How do I apply, and is the grant taxable?
-A: For the S$1,000 and S$5,000 grants there is no application: you submit IMDA's claim form with proof of cost, proof of payment and, for S$5,000, proof the integration is complete. The Queen Bee Grant starts with an Expression of Interest. Payouts arrive by PayNow Corporate about two months after a complete claim, and all three grants are taxable as revenue.
 Q: I use Xero or QuickBooks Online. Can I get the InvoiceNow grant?
 A: Usually not. Both are on IMDA's accredited list, so if you already subscribe you only switch GST InvoiceNow on, and an existing subscription does not qualify for the S$1,000 grant. It applies only to a new paid InvoiceNow-Ready subscription (12 months paid) taken up after a 3-month gap with no InvoiceNow-Ready solution.
 Q: My software is not InvoiceNow-ready. Which grant can I claim?
 A: If your annual supplies are S$4 million or less, connecting your own system through an IMDA-accredited Access Point, or moving to a new paid listed solution, can qualify for S$1,000. Above S$4 million, integrating your own ERP through an Access Point qualifies for S$5,000, plus the S$25,000 Queen Bee Grant if you also meet its conditions.
+Q: How do I apply, and is the grant taxable?
+A: For the S$1,000 and S$5,000 grants there is no application: you submit IMDA's claim form with proof of cost, proof of payment and, for S$5,000, proof the integration is complete. The Queen Bee Grant starts with an Expression of Interest. Payouts arrive by PayNow Corporate about two months after a complete claim, and all three grants are taxable as revenue.
+Q: Is Xero an InvoiceNow solution provider?
+A: Yes. Xero (Singapore) Pte Ltd is on IMDA's list of accredited InvoiceNow-Ready Solution Providers. If you already subscribe, you switch GST InvoiceNow on.
+Q: Is NetSuite InvoiceNow ready?
+A: Oracle NetSuite is not on IMDA's solution provider list. IMDA treats it as your own ERP, which connects through an accredited Access Point.
+Q: Is Zoho Books InvoiceNow ready?
+A: Zoho Books is not on IMDA's list of accredited InvoiceNow-Ready solutions. Connect through an accredited Access Point, or move to listed software or a free package.
 
-## InvoiceNow IRSP List: Check Your Software, Solution Providers vs Access Points
+## InvoiceNow IRSP List: Search All 87 Solution Providers, 317 Resellers and 52 Access Points
 URL: https://tools.gantry.work/invoicenow-providers.html
-Summary: Is your software on the InvoiceNow IRSP list? IMDA lists 82 solution providers plus 222 resellers (10 Nov 2026) and 51 Access Point Providers. Which list you need, and how to check.
-Q: What is an InvoiceNow-Ready Solution Provider?
-A: Accounting or ERP software accredited by IMDA to generate and send compliant e-invoices. There are 82 on the list updated as of 10 November 2026, plus 222 listed resellers. If your books already live in one of these, it is usually your route to compliance.
-Q: What is an InvoiceNow Access Point Provider?
-A: A provider that carries documents across the Peppol network: the delivery layer. There are 51 accredited Access Point Providers on the list updated as of 4 November 2026. Businesses running custom or in-house systems connect through one of these.
-Q: Do I need both a solution provider and an access point?
-A: Usually not. Most accredited accounting packages bundle both, so the access point is invisible to you. You only need to choose an Access Point Provider separately if your invoicing system is custom or is not on the accredited solution provider list.
+Summary: Is your software on the InvoiceNow IRSP list? Search IMDA's 87 solution providers, 317 resellers and 52 access point providers, as of December 2026.
+Answer: IMDA lists 87 InvoiceNow-Ready Solution Providers, 317 resellers and 52 access points. Type the name of your software, or of the firm that sells it to you.
+Q: What is the InvoiceNow IRSP list?
+A: IRSP stands for InvoiceNow-Ready Solution Provider: software that can create and send InvoiceNow invoices. IMDA keeps the list and IRAS links to it. The list of 14 December 2026 has 87 entries, plus 317 entries for resellers.
+Q: Is Xero an InvoiceNow solution provider?
+A: Yes. Xero (Singapore) Pte. Ltd. is entry 85 on IMDA's list of 14 December 2026. 87 more firms are listed as resellers of Xero.
+Q: Is QuickBooks InvoiceNow-ready in Singapore?
+A: QuickBooks Online is, as entry 39 under Intuit Inc. It joined the list between September and November 2026. Other QuickBooks editions are not named.
+Q: Is NetSuite InvoiceNow-ready?
+A: NetSuite is not on IMDA's list of 14 December 2026, and neither is Oracle. You can keep NetSuite and connect it through an access point provider.
+Q: Is Zoho Books on the InvoiceNow list?
+A: No. Zoho is not on IMDA's list of 14 December 2026. You can connect it through an access point provider or send from a listed package next to it.
+Q: What is the difference between a solution provider and an access point provider?
+A: The solution provider is the software that makes the invoice. The access point carries it to your customer and passes the data to IRAS. Software on the first list already works with one, so you never have to look for it.
+Q: How do I get a Peppol ID?
+A: Ask your solution provider or access point. It registers your business in the Singapore Peppol directory with your UEN. That is the ID other companies send invoices to.
+Q: How long does it take to get on InvoiceNow?
+A: IRAS says it may take as little as 3 months, and most businesses finish within a year. So look at your start date and count back.
+Q: Do I need an access point provider?
+A: Only if your software is not on the list of solution providers, or if you built it yourself.
+Q: Is OCBC stopping InvoiceNow?
+A: Yes. OCBC's notice of 4 December 2026 says InvoiceNow on OCBC Velocity ends on 15 March 2027. Customers have to switch off GST InvoiceNow by 12 February 2027 and deregister their Peppol ID by 14 March 2027, then move to another provider.
+Q: Which InvoiceNow packages are free?
+A: 13 providers offer a free package to GST-registered businesses. Ten of them run until 31 March 2031, three until 31 March 2027.
+Q: Is there a free InvoiceNow package without GST registration?
+A: Yes, four. IMDA's list of 4 December 2026 names Link4, Metro Group, SESAMi and User Basic Software. They give at least 20 free e-invoices a month, sent and received together, for one year or longer.
+Q: Where is the official list?
+A: IMDA publishes both lists as PDF files, and IRAS links to them from its page about the GST InvoiceNow Requirement. The links are under Sources on this page.
+
+## OCBC InvoiceNow Ends 15 March 2027: 2 Dates and How to Move
+URL: https://tools.gantry.work/ocbc-invoicenow-ending.html
+Summary: OCBC ends InvoiceNow. Switch off GST InvoiceNow by 12 February 2027, give back your Peppol ID by 14 March. Your plan day by day, free packages compared.
+Answer: The e-invoice service in OCBC Velocity stops on 15 March 2027 . If you use it, the bank asks you to do two things yourself before that. Your bank account stays.
+Q: Is OCBC stopping InvoiceNow?
+A: Yes. OCBC says so in its notice of 4 December 2026: from 15 March 2027 the InvoiceNow services, Peppol and GST InvoiceNow, are no longer available on OCBC Velocity. Customers switch off GST InvoiceNow by 12 February 2027 and deregister their Peppol ID by 14 March 2027.
+Q: Do I have to change my bank?
+A: No. The notice is only about InvoiceNow. Your account, PayNow and the other parts of Velocity are not in it.
+Q: I never used InvoiceNow at OCBC. Must I do anything?
+A: No. If there is no registration under Invoices, Manage, PEPPOL registration in Velocity, the two dates are not about you.
+Q: Can I register with the new provider first?
+A: No. IMDA says a company that is still registered with one provider has to ask that one to let go first. What you can do before: choose, open the account, enter your customers and get the Corppass admin ready.
+Q: Does my Peppol ID change?
+A: For a normal company it does not. The ID is 0195:SGUEN followed by your UEN, whoever the provider is.
+Q: I must send my invoice data to IRAS. Is a gap of a few days a problem?
+A: Not if the data gets there in time. IRAS must have the data of an invoice by the day you file the GST return for that period, at the latest by its due date. For January to March 2027 that is 30 April. Enter the invoices from the gap in the new program, it sends them on.
+Q: What happens if I do nothing?
+A: The notice does not say. After 15 March the service is gone, but your ID may still be registered with OCBC. A new provider then has to wait until the bank releases it. Two minutes in Velocity now are easier.
+Q: Can I move to another bank for InvoiceNow?
+A: Not at the moment. OCBC is the only bank on the provider list of IMDA of 14 December 2026.
+Q: Is InvoiceNow compulsory for me at all?
+A: Today only for businesses that registered for GST by choice: new companies since 1 November 2025, all others since 1 April 2026. Businesses that were already GST-registered follow between April 2028 and April 2031.
+Q: Is there money for the move?
+A: IRAS and IMDA name a GST InvoiceNow Transition Grant of S$1,000 for GST-registered businesses with supplies up to S$4 million a year. It has conditions, so check them before you count on it.
 
 ## Is My Accounting Software InvoiceNow-Ready? (Singapore)
 URL: https://tools.gantry.work/invoicenow-software.html
 Summary: Xero, QuickBooks Online, AutoCount, SAP and Sage are on IMDA's accredited InvoiceNow list (10 Nov 2026); Zoho Books and NetSuite are not. Check yours in seconds.
+Answer: Short answer: Xero, QuickBooks Online, AutoCount, SAP and Sage are on IMDA's accredited list updated as of 14 December 2026; Zoho Books and NetSuite are not, so they need an accredited route such as an Access Point Provider. Every GST-registered business in Singapore has to send invoice data to IRAS through the InvoiceNow network. Whether that is easy or awkward depends entirely on what you already run. Checked against IMDA's official accredited list.
 Q: How do I know if my accounting software is InvoiceNow-ready?
 A: Check it against IMDA's list of accredited InvoiceNow-Ready Solution Providers. This tool does the match for you; if there is no match, check the official list before deciding.
 Q: What if my software is not on the list?
@@ -394,9 +489,9 @@ A: Move to listed software, connect through an access point provider, or use one
 Q: When do I have to use InvoiceNow?
 A: IRAS is phasing it in for GST-registered businesses, starting with new voluntary registrants in 2025 and 2026, with existing registrants in later phases. Use the deadline finder for your date.
 Q: Is Xero InvoiceNow-ready in Singapore?
-A: Yes. Xero (Singapore) Pte Ltd appears on IMDA's accredited InvoiceNow-Ready Solution Provider list in its own right, and e-invoicing is built into the product. Around seventy accounting firms are separately listed as Xero partners.
+A: Yes. Xero (Singapore) Pte Ltd appears on IMDA's accredited InvoiceNow-Ready Solution Provider list in its own right, and e-invoicing is built into the product. It is entry 85, and 87 more firms are listed as resellers of Xero.
 Q: Is QuickBooks InvoiceNow-ready in Singapore?
-A: Yes, QuickBooks Online is now IMDA accredited. Intuit Inc. is listed for Intuit QuickBooks Online on IMDA's accredited InvoiceNow-Ready Solution Provider list updated as of 10 November 2026; it was not on the 17 September 2026 list. The listing names QuickBooks Online only, so if you run another QuickBooks edition, ask Intuit in writing whether it is covered. Switch GST InvoiceNow on in QuickBooks Online before your mandate date.
+A: Yes, QuickBooks Online is now IMDA accredited. Intuit Inc. is listed for Intuit QuickBooks Online on IMDA's accredited InvoiceNow-Ready Solution Provider list as entry 39, with 79 resellers. It joined with the update of 10 November 2026; it was not on the 17 September 2026 list. The listing names QuickBooks Online only, so if you run another QuickBooks edition, ask Intuit in writing whether it is covered. Switch GST InvoiceNow on in QuickBooks Online before your mandate date.
 Q: Is Zoho Books InvoiceNow-ready in Singapore?
 A: No. Zoho does not appear on IMDA's accredited list. Zoho Books supports Peppol in some markets, but sending invoice data to IRAS in Singapore needs an accredited route, so you need an accredited Access Point Provider in front of it, or one of the free packages alongside it. Ask Zoho support whether a Singapore accredited route exists yet, because the list is updated regularly.
 Q: Is AutoCount InvoiceNow-ready in Singapore?
@@ -404,15 +499,15 @@ A: Yes. AutoCount (S) Pte Ltd is accredited in its own right, with AutoCount Acc
 Q: Is NetSuite InvoiceNow-ready in Singapore?
 A: No. Neither Oracle nor NetSuite appears on IMDA's accredited list. NetSuite users need an accredited Access Point Provider in front of it, or middleware that holds the accreditation.
 Q: Is SAP InvoiceNow-ready in Singapore?
-A: Yes. SAP Asia Pte Ltd is listed for SAP Document and Reporting Compliance, and SAP Business One is covered through accredited partners.
+A: Yes. SAP Asia Pte Ltd is listed for SAP Document and Reporting Compliance, and SAP Business One is covered through six partner firms.
 Q: Is Sage InvoiceNow-ready in Singapore?
-A: Yes. Sage Singapore Pte Ltd is listed for both Sage 300 and Sage Intacct, and many Sage 300 resellers are listed as well.
+A: Yes. Sage Singapore Pte Ltd is listed for both Sage 300 and Sage Intacct, and 11 resellers are listed as well.
 Q: Is Microsoft Dynamics InvoiceNow-ready in Singapore?
-A: Through partners. Microsoft is not listed itself. Dynamics appears on the list through accredited implementation partners, so the answer depends on which partner you use and what they have built. Get it in writing.
+A: Through partners. Microsoft is not listed itself. Dynamics 365 appears on the list through 14 partner firms, so the answer depends on which partner you use and what they have built. Get it in writing.
 Q: Is MYOB InvoiceNow-ready in Singapore?
 A: MYOB's Asian business was rebranded Asian Business Software Solutions, so in Singapore the accredited products are ABSS Accounting Connect and ABSS Premier Connect. If you think you run MYOB, search the accredited list for ABSS.
 Q: Is Odoo InvoiceNow-ready in Singapore?
-A: Odoo S.A. is not listed directly. Odoo reaches the InvoiceNow network through accredited implementation partners, such as Alitec Pte Ltd, which is listed with Alitec Odoo. Odoo does ship Peppol e-invoicing support, so the capability exists; the accreditation sits with the partner.
+A: Odoo S.A. is not listed directly. Odoo reaches the InvoiceNow network through partner firms. Three of them have Odoo in the name of their listed software: Alitec, Neu Media Technology and Port Cities Singapore. Odoo does ship Peppol e-invoicing support, so the capability exists; the accreditation sits with the partner.
 Q: Is Million Accounting InvoiceNow-ready in Singapore?
 A: Yes. Million Accounting is listed through Rockbell International Software Pte Ltd, which also offers a free package for GST-registered businesses through to 31 March 2031.
 Q: Is Financio InvoiceNow-ready in Singapore?
@@ -436,6 +531,7 @@ A: Job costing answers what a job cost and whether it made money. Project accoun
 ## Mobile Job Sheet in Jotform: Signature, PDF, Google Sheet
 URL: https://tools.gantry.work/jotform-job-sheet.html
 Summary: Build a phone job sheet in Jotform: the customer signs on site, each visit lands in Google Sheets and a PDF reaches the office. Plan limits checked 17 Nov 2026.
+Answer: For service and site teams still on carbon-copy job sheets. One form on the technician's phone replaces the paper, the retyping and the lost copies. Here is the build, step by step, and the plan you would actually need.
 Q: Is Jotform free for a job sheet?
 A: Yes, up to a point. The free Starter plan allows 5 forms and 100 submissions a month, keeps 500 submissions in total, gives 100 MB of upload space and shows Jotform branding on your forms. One technician doing about four visits a day fits. A team of three does not.
 Q: Can the customer sign on the phone?
@@ -460,21 +556,32 @@ A: Cost, insurance and freight: the value of the goods plus the insurance and fr
 Q: Do I pay customs duty on imports into Singapore?
 A: For most goods, no. Duty applies to intoxicating liquor, tobacco, motor vehicles and petroleum products. Check your tariff code with Singapore Customs before assuming zero.
 
-## Free Markup Calculator: Markup to Margin
+## Make.com Credit Calculator: Which Plan?
+URL: https://tools.gantry.work/make-credit-calculator.html
+Summary: Work out how many Make.com credits a scenario uses each month, which plan you need and what it costs. Free calculator with presets for common small-business automations.
+Answer: How many credits will your automation use each month, and which Make plan do you need? Pick a preset from my guides or enter your own scenario. Prices checked September 2026, in US dollars.
+
+## Markup Calculator: Selling Price from Cost, and Your Margin
 URL: https://tools.gantry.work/markup-calculator.html
-Summary: Free markup calculator: any two of cost, price and markup give the third, plus margin, GST and break-even. Reprice a whole list to a target markup.
+Summary: Markup calculator: type any two of cost, price and markup and get the third, with your real margin. Markup table, Excel formulas, or a whole price list.
+Answer: Type any two of cost, price and markup. You get the third, the margin it really gives you and your profit on each sale. Below that you can paste a whole price list.
 Q: What is the formula for markup?
 A: Markup = (selling price − cost) ÷ cost × 100. Selling price = cost × (1 + markup).
 Q: How do I convert markup to margin?
 A: Margin = markup ÷ (1 + markup). For example, a 25% markup is a 20% margin.
+Q: How do I calculate markup in Excel or Google Sheets?
+A: With the cost in A2 and the price in B2, the markup is =(B2-A2)/A2, shown as a percentage. For the price from a markup in C2, use =A2*(1+C2). The margin of that markup is =C2/(1+C2).
+Q: What is a 30% markup on $50?
+A: Multiply by 1.3: the price is $65. The profit is $15, and that is a margin of 23.08%, not 30%.
 Q: What markup gives a 50% margin?
 A: A 100% markup: you sell at double the cost, so half of the price is profit.
-Q: Should markup be calculated with or without GST?
-A: Without. Calculate markup on costs and prices excluding GST, then add GST to the selling price. The calculator shows the GST-inclusive price for you.
+Q: Should markup be calculated with or without tax?
+A: Without. Work out the markup on cost and price before sales tax, VAT or GST, then add the tax to the selling price. The calculator shows the price including tax for you.
 
 ## Month-End Close Scorecard for Finance Heads: 10 Questions
 URL: https://tools.gantry.work/month-end-close-scorecard.html
 Summary: Ten questions for a finance head: how long the close takes, where it waits, and what to fix first. Stock, consolidation, intercompany, margin.
+Answer: For financial controllers and finance managers whose close takes weeks, especially across more than one company. Ten questions, two minutes, and the three things to fix first.
 Q: How long should a month-end close take?
 A: There is no official standard. A useful target is to take one day off your current close each month until the slowest step is a decision, not a wait.
 Q: Why does our month-end close take so long?
@@ -487,6 +594,7 @@ A: Cut-off numbers first, then bank, then suppliers and accruals, then stock and
 ## Month-End Close Cost Calculator
 URL: https://tools.gantry.work/month-end-close.html
 Summary: Put a number on what a slow month-end close burns every month. Free calculator, no signup.
+Answer: A slow close isn't an accounting problem. It's an operations problem wearing accounting's clothes, and it's paid for in salary, twelve times a year.
 Q: How much does a slow month-end close cost?
 A: Working days × 8 hours × share of the day × people × hourly cost, twelve times a year. A 12-day close with three people at half their day on S$4,500 costs about S$40,926 a year in salary.
 Q: How long should a month-end close take?
@@ -494,10 +602,10 @@ A: Many small businesses can reach five working days once transactions are poste
 Q: Is the calculator free?
 A: Yes, with no signup. It gives three calculations, then offers a free 20-minute review if you want to go further.
 
-## Notice Period Calculator Singapore: Last Day of 1 Week or 1 Month Notice, MOM Rules, Salary in Lieu
+## Notice Period Calculator Singapore: Find Your Last Day
 URL: https://tools.gantry.work/notice-period-calculator-singapore.html
-Summary: Free notice period calculator for Singapore: enter the date you resign or are told, pick 1 week, 1 month or your own notice, and get the last day counted the way MOM counts it. Includes leave offset and salary in lieu. No signup.
-Answer: Your last day is the day before the same date one period later, because the day you give notice counts as day 1 and rest days and public holidays are counted too. Resign on 7 April 2027 with 1 month of notice and the last day is 6 May 2027; give 1 week of notice on a Monday and it ends the following Sunday. You can use annual leave to leave earlier, and the 2027 public holidays do not extend the count. The final payslip then shows any salary in lieu. In Singapore a notice period starts on the day notice is given and includes rest days and public holidays. One month's notice given on 15 July 2025 ends on 14 August 2025; given on 30 January 2025 it ends on 28 February 2025, because February is shorter ( MOM ). If the contract says nothing, the Employment Act minimum is 1 day for less than 26 weeks of service, 1 week up to 2 years, 2 weeks up to 5 years and 4 weeks after that. Checked 19 November 2026 against MOM's guidance (page updated 22 April 2026). This is arithmetic, not legal advice.
+Summary: Notice period calculator for Singapore: enter the day you tender and get your last day of service, counted as MOM does, with 2027 last day tables.
+Answer: Your last day is the day before the same date one period later, because the day you give notice counts as day 1 and rest days and public holidays are counted too. Resign on 7 April 2027 with 1 month of notice and the last day is 6 May 2027; give 1 week of notice on a Monday and it ends the following Sunday. You can use annual leave to leave earlier, and the 2027 public holidays do not extend the count. The final payslip then shows any salary in lieu. In Singapore a notice period starts on the day notice is given and includes rest days and public holidays. One month's notice given on 15 July 2025 ends on 14 August 2025; given on 30 January 2025 it ends on 28 February 2025, because February is shorter ( MOM ). If the contract says nothing, the Employment Act minimum is 1 day for less than 26 weeks of service, 1 week up to 2 years, 2 weeks up to 5 years and 4 weeks after that. MOM's page (updated 22 April 2026) read on 29 December 2026. This is a calculation aid, not legal, tax or payroll advice.
 Q: Does the notice period include weekends and public holidays?
 A: Yes. MOM counts the notice period in calendar days, including rest days, non-working days and public holidays.
 Q: Is the day I resign counted?
@@ -512,6 +620,12 @@ Q: Does notice have to be in writing?
 A: Yes. MOM says termination notice must be in writing, such as a letter or an email, and a waiver of notice by mutual agreement should also be in writing.
 Q: Is unused annual leave paid out when I resign?
 A: Yes, unless the employee is dismissed for misconduct. MOM says the employer must pay for unused annual leave at the gross rate of pay, based on the last drawn salary. Leave used to offset the notice period is not paid again.
+Q: I tender on 7 April 2027 with 1 month notice. When is my last day?
+A: Your last day is Thursday 6 May 2027. 7 April counts as day 1.
+Q: How do I count 1 month notice?
+A: Count the day you give notice as day 1. Go to the same date in the next month and step back one day. If that month has no such date, this calculator uses its last day.
+Q: I give 1 month notice on 31 January 2027. When is my last day?
+A: Your last day is 28 February 2027. MOM shows the same pattern for 31 January 2025, which ends on 28 February 2025.
 
 ## Overtime Calculator Singapore: MOM Formula, 1.5x
 URL: https://tools.gantry.work/overtime-calculator-singapore.html
@@ -532,26 +646,114 @@ A: Within 14 days after the last day of the salary period in which the overtime 
 Q: Are allowances included in the overtime rate?
 A: No. Overtime is worked out from the basic rate of pay, which leaves out allowances, overtime, bonuses and the AWS.
 
-## Payslip Generator Singapore: Free MOM Payslip Template with All 12 Items, PDF and Excel
+## Payslip Template Singapore: Free Excel, PDF, Leave Balance
 URL: https://tools.gantry.work/payslip-generator-singapore.html
-Summary: Free Singapore payslip template that follows MOM's 12 required items: basic pay, allowances, overtime, CPF and net pay. Fill it in, then print, save as PDF or download for Excel. No signup.
-Answer: MOM does not require one fixed template: any downloadable payslip works if it carries the 12 required items, and this generator fills them all in and exports a PDF or Excel file. Add overtime pay from MOM's formula, and keep the final payslip for anyone who resigns. A Singapore payslip must show 12 items ( MOM ): the full names of the employer and the employee, the date of payment, the basic salary, the start and end of the salary period, allowances, other additional payments, deductions, overtime hours, overtime pay, the overtime period if it differs, and the net salary paid. Give it with the pay, or within three working days. A PDF, a printout or a handwritten slip are all accepted. Checked 20 November 2026 against MOM's itemised payslips page (updated 14 March 2024) and the CPF Board's contribution rates. This is a document maker, not payroll or legal advice.
+Summary: Free payslip template for Singapore in Excel, Google Sheets and PDF, with leave balance and the items MOM asks for. Fill it in online or download it.
+Answer: MOM does not require one fixed template: any downloadable payslip works if it carries the 12 required items, and the maker above fills them in. You can print it, save it as a PDF or export a CSV for Excel. Add overtime pay from MOM's formula, and keep the final payslip for anyone who resigns. A Singapore payslip must show 12 items ( MOM ): the full names of the employer and the employee, the date of payment, the basic salary, the start and end of the salary period, allowances, other additional payments, deductions, overtime hours, overtime pay, the overtime period if it differs, and the net salary paid. Give it with the pay, or within three working days. A PDF, a printout or a handwritten slip are all accepted. Checked 29 December 2026 against MOM's itemised payslips page (updated 14 March 2024) and the CPF Board's contribution rates. This is a document maker, not payroll or legal advice.
+Q: Is there an MOM approved payslip template?
+A: No. MOM does not approve payslip templates. Its itemised pay slips page lists what a payslip must include, and offers its own blank sample form to download. Any layout is fine, soft or hard copy, including handwritten, if it carries the items that apply.
+Q: Is there a free payslip template in Excel with leave balance?
+A: Yes. The Excel file on this page shows annual and sick leave entitled, taken and left. It has a staff list for up to 20 people and opens in Google Sheets. Leave balance is useful, but it is not on MOM's list of required items.
 Q: What must a payslip include in Singapore?
-A: MOM lists 12 items: full name of employer, full name of employee, date of payment, basic salary, start and end date of the salary period, allowances, other additional payments, deductions, overtime hours worked, overtime pay, the overtime payment period if different, and net salary paid.
-Q: Who must get an itemised payslip?
-A: All employees covered by the Employment Act. Overtime items can be left out when overtime pay does not apply.
-Q: When must a payslip be issued?
-A: Together with the salary payment. If that is not possible, within three working days of payment. When employment ends, together with the outstanding salary.
-Q: Can a payslip be a PDF or handwritten?
-A: Yes. MOM accepts soft copies and hard copies, including handwritten payslips.
-Q: Is employer CPF shown on the payslip?
-A: It is not one of the 12 required items, because it is not deducted from the employee. Many employers show it for information. The employee CPF contribution is a deduction and must be shown.
+A: MOM lists 12 items: full name of employer, full name of employee, date of payment, basic salary, start and end date of the salary period, allowances, other additional payments, deductions, overtime hours worked, overtime pay, the overtime payment period if different, and net salary paid. Every employee covered by the Employment Act must get one.
+Q: When must a payslip be given, and can it be a PDF?
+A: Give it together with the salary. If that is not possible, give it within three working days of payment. When employment ends, give it with the outstanding salary. A soft copy such as a PDF or a hard copy is accepted, also handwritten.
 Q: How long must payslip records be kept?
 A: For current employees, the latest two years. For former employees, the last two years of employment, kept for one year after they leave.
-Q: Is there a payslip template for Excel?
-A: Yes. The free Excel file on this page holds 12 months of payslips for one employee, with the 12 MOM items, overtime and a leave balance, and prints on one A4 page. Download for Excel in the maker saves a single payslip as a CSV.
+Q: Is employer CPF shown on the payslip?
+A: It is not one of the 12 required items, because it is not deducted from the employee. Many employers show it for information. The employee CPF contribution is a deduction and must be shown.
 Q: How is salary calculated for an incomplete month?
-A: MOM formula: monthly gross rate of pay divided by the number of working days in that month, times the days actually worked. On S$3,000 gross with 22 working days in the month and 10 days worked, the salary is S$1,363.64.
+A: MOM formula: monthly gross rate of pay ÷ the number of working days in that month × the days actually worked. On S$3,000 gross with 22 working days in the month and 10 days worked, the salary is 3,000 ÷ 22 × 10 = S$1,363.64 (MOM).
+
+## Free Invoice Template: Word, Excel, Google Sheets, PDF
+URL: https://tools.gantry.work/free-invoice-template.html
+Summary: Free invoice template for Word, Excel, Google Sheets and PDF. Type your business name once and it is in the file. Four kinds. No sign-up, no watermark.
+Answer: For Word, Excel, Google Sheets and PDF. Type your business name once and it is in the file.
+Q: Is the invoice template really free?
+A: Yes. No sign-up, no email, no watermark. Use it for as many invoices as you like.
+Q: How do I open it in Google Sheets?
+A: Press the Google Sheets button to get the file. Then open sheets.new, choose File, Import, Upload, and drop the file in. The formulas work the same.
+Q: Which file adds up by itself?
+A: Excel and Google Sheets do: amounts, tax, total and the due date. The PDF adds up the amounts and the total when you open it in Chrome, Firefox or Adobe Reader, and you type the tax. In Word you type all amounts.
+Q: How do I number my invoices?
+A: Take one number after the other and never use one twice: 1001, 1002, 1003. Starting at 1001 is fine. If you like the year in it, use 2027-001.
+Q: What is the difference between an invoice and a receipt?
+A: An invoice asks for the money. A receipt says that you got it. After the customer has paid, send a receipt with the same number on it.
+Q: Do I have to charge tax?
+A: Only if the rules where you sell say so, for example sales tax in many US states, or VAT and GST once you are registered. If you do not charge tax, leave the rate at 0. If you are not sure, ask your accountant or the tax office.
+Q: Can I put my logo on it?
+A: Yes. In Word, click next to your business name and choose Insert, Pictures. In Excel and Google Sheets it is Insert, Image. Or use the free invoice generator, which has a place for the logo.
+Q: Where do my details go?
+A: Nowhere. The file is made inside your browser, and what you type stays on this device.
+
+## Percentage Increase Calculator: Fill In Two, Get the Third
+URL: https://tools.gantry.work/percentage-increase-calculator.html
+Summary: Type the old and the new number and see the increase or decrease in percent, step by step. Or add a percentage, or find the number before it.
+Answer: Fill in two boxes and the third comes by itself : the change in percent, the new number, or the number before.
+Q: How do I calculate a percentage increase?
+A: Take the new number minus the old number, then divide by the old number. From 80 to 100: the difference is 20, and 20 / 80 = 0.25. That is 25%.
+Q: How do I add a percentage to a number?
+A: Multiply by 1 plus the percentage. 80 plus 25% is 80 x 1.25 = 100. For 5% use 1.05, for 100% use 2.
+Q: What was the number before the increase?
+A: Divide, do not subtract. 100 after an increase of 25% was 100 / 1.25 = 80. If you take 25% off 100 you get 75, and that is wrong.
+Q: Why does it need 100% to make up for a loss of 50%?
+A: Because the second percentage counts from the smaller number. 100 falls by half to 50. To get from 50 back to 100 the 50 must double.
+Q: Two increases of 10%: is that 20%?
+A: No, 21%. 100 becomes 110, and 10% of 110 is 11. So you end at 121.
+Q: What is the difference between percent and percentage points?
+A: If your margin goes from 20% to 25%, it is 5 percentage points higher. In percent it is 25% higher, because 5 is a quarter of 20. Say which one you mean, or people read the wrong number.
+Q: How much is a pay rise from $3,000 to $3,150?
+A: 5%. The difference is $150, and $150 / $3,000 = 0.05. If prices rose by 3% in the same year, about 2% is left.
+Q: Is 200% more the same as double?
+A: No. 100% more is double. 200% more is three times as much.
+Q: What if the old number is 0 or below 0?
+A: Then there is no percentage that makes sense. Say the two numbers: from 0 to 50 orders, or from a loss of 100 to a profit of 50.
+
+## Price Increase Letter: 3 Free Templates to Copy or Print
+URL: https://tools.gantry.work/price-increase-letter.html
+Summary: Type your old and your new price. The message, the shop sign and the Word letter fill themselves, with the date, one reason and an offer for regulars.
+Answer: Tell your customers about a new price in 33 words. As a message, a shop sign or a letter.
+Q: How do I write a price increase letter?
+A: Put the date, the new price and the old price in the first line. Then one reason. Then what the customer can still get at the old price. That is all: our message has 33 words.
+Q: How long before should I tell my customers?
+A: 30 days are fair for regular customers. If there is a contract, look there first. It may name its own number of days, or keep the price until it ends.
+Q: Do I have to give a reason?
+A: One line helps. Take something that people know from their own life: rent, wages, butter. A long explanation sounds as if you are not sure.
+Q: Should I say sorry?
+A: No. You can say thank you. You ask a fair price for good work, and that needs no sorry.
+Q: Letter, email or WhatsApp?
+A: Use the way you always talk to them. Companies need it in writing with the date, because somebody there has to change the price in their system.
+Q: How much can I raise my prices?
+A: Count first. If you keep $3 of every $10 and raise the price by 10%, 25 of 100 customers can leave and you still earn the same. If you keep $5 of every $10, it is 16 of 100.
+Q: Can I raise the price while a contract is running?
+A: Normally only if the contract allows it or the customer agrees. If you are not sure, ask a lawyer before you send the letter.
+Q: My customers pay automatically every month. What then?
+A: Tell them before the first higher payment is taken. Some places have their own rules for subscriptions, so look them up first.
+Q: I am registered for GST in Singapore. Which price do I write?
+A: The price with GST. If you show or tell the public a price, it must include GST: $109, not $100 + GST. The tax office IRAS can fine a business up to S$5,000 for it.
+
+## Discount Calculator: Sale Price, Profit, Customers Needed
+URL: https://tools.gantry.work/discount-calculator.html
+Summary: Type a price and a percentage and get the sale price. Add your cost: see what is left of your profit and how many more customers you need.
+Answer: Type a price and a percentage and you have the sale price. If it is your own shop, add what one costs you. Then you see how many more customers you need to earn the same.
+Q: How do I calculate a discount?
+A: Multiply the price by what is left. 20% off leaves 80%, so $50 x 0.80 = $40. The customer saves $10.
+Q: How do I find the price before the discount?
+A: Divide the sale price by what is left. $40 after 20% off: $40 / 0.80 = $50.
+Q: How do I get the percentage from two prices?
+A: Take the difference and divide it by the old price. From $50 to $40 the difference is $10, and $10 / $50 = 20%.
+Q: Is 50% off plus another 20% off the same as 70% off?
+A: No. $100 becomes $50, and 20% off $50 makes $40. Together that is 60% off.
+Q: How many more customers do I need after 20% off?
+A: It depends on what you keep. If you keep $4 of a $10 sale, you need 200 customers to earn what 100 brought before. If you keep $3, you need 300. If you keep $2 or less, no number is enough.
+Q: What counts as the cost of one sale?
+A: Everything you pay once more for each sale: the goods, packing, delivery, the card fee, the commission of an app. Rent and salaries stay out, because they are the same with 100 or 200 customers. If you must hire somebody for the extra customers, add that too.
+Q: How many customers can I lose if I raise my price by 10%?
+A: If you keep $3 of a $10 sale, 25 of 100 can leave and you earn the same. If you keep $5, 16 can leave. The less you keep today, the more a small increase helps.
+Q: Does this tell me if customers will really leave?
+A: No. It tells you how many can leave before you earn less. Try the new price on one product for two weeks and count.
+Q: My price includes sales tax or GST. What do I type?
+A: Type both numbers without tax, the price and the cost. The tax belongs to the government, not to you.
 
 ## Free Price Increase Calculator for Businesses
 URL: https://tools.gantry.work/price-increase-calculator.html
@@ -563,10 +765,22 @@ Q: How much should I raise prices when costs increase?
 A: To keep the same margin, divide the new cost by one minus your margin. A S$31 cost at a 30% margin needs a S$44.29 price.
 Q: Is a 10% increase on price the same as a 10% margin?
 A: No. Margin is profit divided by price; a price increase is the change in price. Use the margin vs markup guide to avoid mixing them.
+Q: How many customers can I lose after a price increase?
+A: Divide what you keep of a sale today by what you keep after the increase. That share must stay. If you keep S$3 of a S$10 sale and raise the price by 10%, you keep S$4: 3 ÷ 4 = 75%, so 25 of 100 customers can leave.
 
-## Free Profit Margin Calculator + Price List
+## Privacy and Cookies Tools
+URL: https://tools.gantry.work/privacy.html
+Summary: How The Gantry's free business tools use cookies and Google Analytics, what is and is not collected, and how to opt out.
+Answer: Last updated 2 December 2026.
+
+## Margin Calculator: Profit Margin, Markup, Selling Price
 URL: https://tools.gantry.work/profit-margin-calculator.html
-Summary: Free profit margin calculator: any two of cost, price and margin give the third, plus markup, GST and break-even. Reprice a whole list to a target margin.
+Summary: Type any two of cost, price and margin and get the third, with markup and profit. Excel formulas, a margin to markup table, or a whole price list.
+Answer: Type any two of cost, price and margin. You get the third, the markup and your profit on each sale. Below that you can paste a whole price list.
+Q: How do I calculate a 30% margin?
+A: Divide the cost by 0.70. Something that costs $35 must sell for $50: the profit is $15, and 15 ÷ 50 = 30%. Adding 30% to the cost gives $45.50, and that is a margin of only 23%.
+Q: How do I calculate margin in Excel or Google Sheets?
+A: With the cost in A2 and the price in B2, the margin is =(B2-A2)/B2, shown as a percentage. The markup is =(B2-A2)/A2. For the price at a target margin in C2, use =A2/(1-C2).
 Q: What is a good profit margin?
 A: It depends on the trade and on how much overhead each sale has to carry. A distributor with low overheads can live on thinner gross margins than a shop paying high rent. Rather than a rule of thumb, check your margins against your own fixed costs with the break-even box.
 Q: What is the formula for selling price from cost and margin?
@@ -591,21 +805,31 @@ A: Usually half at completion and half after the defects liability period, but t
 Q: What is retention sum in construction?
 A: Retention is the part of each progress claim that the main contractor or employer holds back as security for defects, usually 5% or 10% of the value of work done and often capped at a percentage of the contract sum. On a S$186,000 contract at 5%, S$9,300 is held by completion; half is commonly released at completion and the rest after the defects liability period, as the contract sets out.
 
-## Free Purchase Order Generator (PDF): PO Template with Delivery Date, Terms and GST
+## Purchase Order Template: Excel, Word, PDF, Google Sheets
 URL: https://tools.gantry.work/purchase-order-generator.html
-Summary: Free purchase order generator: PO number, supplier, items, delivery date and address, payment terms and GST. Download a professional PO template as PDF in a minute. No signup.
-Q: Is the purchase order generator free?
-A: Yes. There is no signup and no limit on how often you use it. Your details and recent POs are saved only in your own browser.
+Summary: Free purchase order template in Excel, Word, PDF and Google Sheets. A PO form with totals, PO list and supplier list, or make one online. No sign-up.
+Answer: This free purchase order template is a ready purchase order form in Excel, Word and PDF. The Excel file also works in Google Sheets and keeps a PO list and your suppliers. Rather not use a file? Make the PO online below and save it as a PDF. No sign-up.
+Q: Is this purchase order template free?
+A: Yes. The Excel, Word and PDF files and the online maker are free, with no sign-up and no macros. The online maker keeps your details in your own browser.
+Q: Does the template work in Google Sheets?
+A: Yes. Upload the Excel file to Google Drive, open it, then choose File, Save as Google Sheets. To number each PO and email it by itself, use the separate register in our Google Sheets purchase order guide.
+Q: Is there a blank purchase order form to print?
+A: Yes. Download the blank PDF for A4 or for US Letter. Print it and write by hand, or type into the fields on screen. In readers that run PDF scripts, such as Acrobat, the amounts add up by themselves.
 Q: What is a PO number?
-A: A unique reference for each purchase order. Suppliers quote it on their delivery order and invoice so the documents can be matched. The generator suggests the next number after each download.
-Q: Should a purchase order include GST?
-A: If the supplier is GST-registered, their prices will be subject to GST. Choose "Add GST to prices" to show the total you expect to pay.
-Q: What is the difference between a purchase order and an invoice?
-A: The buyer issues the purchase order to place the order. The seller issues the invoice to ask for payment, ideally quoting the PO number.
+A: A reference that no other order has. The supplier writes it on the delivery note and the invoice, so you can match the three papers.
+Q: Who should approve a purchase order?
+A: A person who may spend the money, and ideally not the person who receives the goods. Many small firms let staff order up to a set amount and send anything larger to the owner.
+Q: Should a purchase order show tax?
+A: If the supplier charges tax, show it, so the total agrees with the invoice you expect. Ask the supplier which rate applies and type it in the tax rate field. Leave it at 0% if there is no tax.
+Q: What if the order changes after I send it?
+A: Keep the same PO number, mark the new copy "Revision 1", show the change and send it again. Ask the supplier to confirm. Then correct the amount on your PO list.
 
-## Free Quotation Generator: Singapore Quotation Format with GST, Quote PDF
+## Quote Template: Free Excel, Word, PDF Quotation Template
 URL: https://tools.gantry.work/quotation-generator.html
-Summary: Free quotation generator in the Singapore quotation format: your UEN, itemised prices, GST, validity date and payment terms. Download a quote PDF, then turn it into an invoice. No signup.
+Summary: Free quote template and quotation template in Excel, Word and PDF, with totals and a price list. Or make a quote online and save a PDF. No sign-up.
+Answer: This free quote template is a ready quotation template in Excel, Word and blank PDF. The Excel file also works in Google Sheets, adds up the total and keeps your price list. Rather not use a file? Make the quote online below, save it as a PDF and turn it into an invoice. No sign-up.
+Q: Is there a quote template in Excel and Word?
+A: Yes. Download the Excel, Word or blank PDF file at the top of this page, free and with no sign-up. The Excel file also opens in Google Sheets and uses no macros.
 Q: What should a renovation quotation in Singapore include?
 A: The scope per area with quantities and units, materials and brands where it matters, the payment schedule (deposit, progress, handover), the validity date, warranty and a clear list of exclusions. Add GST only if you are GST-registered.
 Q: Is the quotation generator free?
@@ -621,17 +845,20 @@ A: Download the PDF and attach it, or use "Copy as text" to paste a short summar
 Q: Is a quote the same as a quotation?
 A: Yes. "Quote" and "quotation" mean the same document: a fixed price for a stated scope, valid until a date. An estimate is different: it is a best guess that can change.
 
-## Free Receipt Generator: Receipt Template Singapore, Payment Receipt PDF
+## Receipt Maker: Free Receipt Template with PAID Stamp (PDF)
 URL: https://tools.gantry.work/receipt-generator.html
-Summary: Free receipt generator with a Singapore receipt template: date, receipt number, payer, amount, payment method, GST and a PAID stamp. Download a payment receipt PDF in seconds. No signup.
-Q: Is this receipt generator free?
-A: Yes. There is no signup and no limit on how often you use it. Everything is saved only in your own browser.
+Summary: Free receipt maker: type who paid, how much and what for. The receipt template fills in with your logo and a PAID stamp. Save as PDF or print. No sign-up.
+Answer: Type who paid, how much and what for. The receipt template fills in as you type, with your logo, a receipt number and a PAID stamp. Save it as a PDF or print it. Free, no sign-up, nothing leaves your browser.
+Q: Is this receipt generator really free?
+A: Yes. There is no sign-up and no limit on how often you use it. Everything is saved only in your own browser.
+Q: How do I mark a receipt as paid?
+A: Every receipt made here carries a PAID stamp, the amount received, the date and how it was paid. If you sent an invoice first, name it in the item line: Payment for invoice INV-0042.
 Q: Can I make a receipt for a cash payment?
-A: Yes. Choose Cash under "Paid by". For PayNow, bank transfer or cheque, add the reference so the payment can be traced.
-Q: Can I show GST on a receipt?
-A: Yes, if you are GST-registered: choose "Prices include GST" to show the GST included in the amount received. A GST-registered customer will still need a tax invoice to claim it.
+A: Yes. Choose Cash under "Paid by". For a bank transfer or a check, add the reference so that the payment can be traced.
+Q: Can I show tax on a receipt?
+A: Yes. Under the items, choose whether your prices include the tax or the tax is added on top, and type the rate. The word follows your country: sales tax, VAT or GST.
 Q: How do I send the receipt to the customer?
-A: Download the PDF and attach it to an email, or use "Copy as text" to paste a short summary into WhatsApp.
+A: Save the PDF and attach it to an email, or use "Copy as text" to paste a short summary into WhatsApp.
 
 ## Reorder Point Calculator with Safety Stock (Excel)
 URL: https://tools.gantry.work/reorder-point-calculator.html
@@ -649,6 +876,16 @@ Q: What is the difference between safety stock and reorder point?
 A: Safety stock is the buffer kept for demand or delivery surprises. The reorder point is the stock level that triggers a new order: the demand expected during the lead time plus that buffer.
 Q: Should the reorder point include stock on order?
 A: Compare the reorder point with stock on hand plus stock already on order. Comparing it with stock on hand alone leads to duplicate orders.
+
+## Restaurant Margin Checklist: What Your POS Doesn't Show
+URL: https://tools.gantry.work/restaurant-margin-checklist.html
+Summary: A weekly 15-minute margin check for restaurant owners: delivery app fees, food cost, wastage and stock, plus a free delivery-order margin calculator. Built for Singapore F&B.
+Answer: A 15-minute weekly margin check for restaurant owners. It covers the four places money leaks before it reaches you: delivery app fees, food cost, wastage and stock. Tick it off on your phone, or print it for the office.
+
+## The 20-Minute Systems Review
+URL: https://tools.gantry.work/review.html
+Summary: Your team types the same order three times. Bring one process to a free 20-minute call and leave with three fixes, ranked by payoff. For Singapore businesses with 5 to 200 staff. Honest advice, real examples.
+Answer: Bring one process to a free 20-minute call. Leave with three fixes, ranked by payoff.
 
 ## Sick Leave Calculator Singapore: MC Days
 URL: https://tools.gantry.work/sick-leave-calculator-singapore.html
@@ -688,26 +925,30 @@ A: No. A private company does not need an AGM if it sends its financial statemen
 Q: Can I put these deadlines in my calendar?
 A: Yes. The calculator downloads your dates as a calendar file (.ics) for Google Calendar, Outlook or Apple Calendar, or as a CSV for Excel, with the source of each date.
 
-## Singapore Public Holidays 2027 and Holiday Pay
+## Singapore Public Holidays 2027: Calendar and Long Weekends
 URL: https://tools.gantry.work/singapore-public-holidays-2027.html
-Summary: All 11 Singapore public holidays in 2027 from MOM, the long weekends, what employers owe when one falls on a weekend, holiday pay and a calendar file.
-Answer: Singapore has 11 public holidays in 2027 ( MOM , page updated 19 June 2026). Chinese New Year falls on Saturday 6 and Sunday 7 February, so Monday 8 February is a public holiday for employees whose rest day is Sunday. Three holidays fall on a Saturday (6 February, 1 May and 25 December): staff on a 5-day week get another day off or one extra day's pay for each. Anyone who works on a public holiday is owed an extra day's pay at the basic rate: 12 × monthly basic ÷ (52 × working days a week). On a S$3,000 basic salary over 5 days that is S$138.46 . Checked 20 November 2026. Figures in S$; change the currency box for any other.
+Summary: All 11 Singapore public holidays in 2027 from MOM, the 5 long weekends, school holidays, and a leave planner: 6 days of leave give you 30 days off.
+Answer: Singapore has 11 public holidays in 2027 ( MOM , page updated 19 June 2026). Chinese New Year falls on Saturday 6 and Sunday 7 February, so Monday 8 February is a public holiday for employees whose rest day is Sunday. Three holidays fall on a Saturday (6 February, 1 May and 25 December): staff on a 5-day week get another day off or one extra day's pay for each. Anyone who works on a public holiday is owed an extra day's pay at the basic rate: 12 × monthly basic ÷ (52 × working days a week). On a S$3,000 basic salary over 5 days that is S$138.46 . Checked 24 December 2026. Figures in S$; change the currency box for any other.
 Q: How many public holidays does Singapore have in 2027?
-A: 11: New Year's Day (1 January), Chinese New Year (6 and 7 February), Hari Raya Puasa (10 March), Good Friday (26 March), Labour Day (1 May), Hari Raya Haji (17 May), Vesak Day (20 May), National Day (9 August), Deepavali (28 October) and Christmas Day (25 December).
+A: 11: New Year's Day (Friday 1 January), Chinese New Year (Saturday 6 and Sunday 7 February), Hari Raya Puasa (Wednesday 10 March), Good Friday (Friday 26 March), Labour Day (Saturday 1 May), Hari Raya Haji (Monday 17 May), Vesak Day (Thursday 20 May), National Day (Monday 9 August), Deepavali (Thursday 28 October) and Christmas Day (Saturday 25 December). Monday 8 February is also a public holiday if Sunday is your rest day.
+Q: What are the long weekends in Singapore in 2027?
+A: Five, for a Monday to Friday week: 1 to 3 January, 6 to 8 February, 26 to 28 March, 15 to 17 May and 7 to 9 August. Hari Raya Puasa falls on a Wednesday, Vesak Day and Deepavali on a Thursday, so a little leave makes three more.
+Q: Which days should I take leave in 2027?
+A: Six days give 30 days off in seven breaks: 11 and 12 March, 18, 19 and 21 May, and 29 October. The best single break is in May: 3 days of leave (18, 19 and 21 May) give 9 days off, from Saturday 15 to Sunday 23 May.
 Q: When is Chinese New Year 2027 in Singapore?
 A: Saturday 6 and Sunday 7 February 2027. Because the second day falls on a Sunday, Monday 8 February 2027 is a public holiday for employees whose rest day falls on 7 February.
+Q: Is Monday 3 May 2027 a public holiday?
+A: No. Labour Day falls on Saturday 1 May 2027, and only a holiday on a rest day (usually Sunday) moves to the next working day. On a 5-day week you get another day off or one extra day's salary at the gross rate.
+Q: When are the school holidays in Singapore in 2027?
+A: 13 to 21 March, 29 May to 27 June, 4 to 12 September and 20 November to 31 December 2027 for MOE kindergartens, primary and secondary schools.
 Q: What happens when a public holiday falls on a Saturday?
 A: For staff on a 5-day week, Saturday is a non-working day, so they get another day off or one extra day's salary at the gross rate. In 2027 that applies to 6 February, 1 May and 25 December. For staff who work Saturdays, it is simply a paid day off.
-Q: What happens when a public holiday falls on a Sunday?
-A: If Sunday is the rest day, the next working day becomes the paid public holiday. In 2027 that is Monday 8 February, after Chinese New Year on Sunday 7 February.
 Q: How much must I pay an employee who works on a public holiday?
 A: An extra day's salary at the basic rate of pay, on top of the normal monthly salary, plus overtime for hours beyond normal hours. By mutual agreement you can give another working day off instead. For a monthly-rated employee the day's basic rate is 12 x monthly basic / (52 x days worked a week).
 Q: Is public holiday pay based on basic or gross salary?
 A: Working on a public holiday is paid at the basic rate. A holiday on a non-working day that is paid out instead of given as a day off is paid at the gross rate, which includes contractual allowances.
-Q: What are the long weekends in Singapore in 2027?
-A: For a Monday to Friday week: 1 to 3 January, 6 to 8 February, 26 to 28 March, 15 to 17 May and 7 to 9 August. Vesak Day (20 May) and Deepavali (28 October) fall on Thursdays, so one day of leave gives a four-day weekend.
 Q: Can I add the 2027 public holidays to my calendar?
-A: Yes. The calculator on this page downloads the list as a calendar file (.ics) for Google Calendar, Outlook or Apple Calendar, or as a CSV for Excel. MOM also publishes its own calendar file on its public holidays page.
+A: Yes. The buttons under the list add all of them to Google Calendar, to an iPhone or Mac, or to Outlook (.ics file). There is also a one-page PDF, a picture and an Excel list, all free.
 
 ## Singapore SME Systems Checklist: 12 Points Before You Buy
 URL: https://tools.gantry.work/singapore-sme-systems-checklist.html
@@ -764,6 +1005,7 @@ A: Because overs and shorts cancel. Two bins with +20 and −20 of the same item
 ## What a System Project Really Consists Of: 9-Part Checklist
 URL: https://tools.gantry.work/system-project-parts-checklist.html
 Summary: The nine parts every ERP or system project has, whether or not they are in the proposal, and a check that shows which ones yours leaves out.
+Answer: For owners and finance heads holding a proposal, or about to ask for one. The nine parts every project has, whether or not they are written down, and a check that shows the gaps in yours.
 Q: What does an ERP project consist of?
 A: Nine parts: software, implementation, changes for how your industry works, data migration and cleaning, links to other systems, training, your own people's time, support after go-live and a reserve for the unexpected. Software is only one of them.
 Q: What is usually missing from an ERP proposal?
@@ -776,6 +1018,7 @@ A: More than most owners expect, and it is the part least often planned. Key use
 ## Stalled ERP Project Rescue Checklist: 12 Checks
 URL: https://tools.gantry.work/system-project-rescue-checklist.html
 Summary: Your system project has been almost done for a year? Twelve checks that show where it is stuck, and the order to restart it. Free, printable.
+Answer: For owners and finance heads whose system project has been "almost done" for months. Tick what is true today. The gaps, in the order to fix them, appear underneath.
 Q: Why do ERP projects stall?
 A: Usually not because of the software. They stall on the boring parts nobody inside the business owns: cleaning the master data, agreeing the opening balances, and testing the links to other systems. Scope creep keeps the team busy while those parts wait.
 Q: How do I know if my system project has stalled?
@@ -788,6 +1031,7 @@ A: Name one owner inside the business who can decide, then give the data, the ba
 ## Three Way Match Example: PO, GRN, Invoice and a Live Checker
 URL: https://tools.gantry.work/three-way-match-guide.html
 Summary: Three-way matching with a worked example (100 ordered, 96 received, 100 invoiced), a live checker, a mismatch table and five steps for a small company.
+Answer: Ordered 100. Received 96. Invoiced for 100. Three-way matching is the habit that catches that before the money leaves, and it needs no special software to start.
 Q: How can a small business do three-way matching without an ERP?
 A: Use one spreadsheet row for each purchase order line, with the quantity ordered, received and billed and the price ordered and billed. Pay when the quantity billed is no more than received and the price billed is no more than ordered. Hold the rest, with a named person and a date.
 Q: What is a three-way match, with an example?
@@ -803,9 +1047,77 @@ A: Hold it unposted, or post it on hold, until the goods are counted in. Paying 
 Q: Does a small company really need three-way matching?
 A: For anything bought for stock or for a job, yes, because that is where short deliveries and price creep hide. It does not need software to begin: a numbered purchase order, a counted and signed delivery order, and a rule that accounts sees both before paying will do.
 
+## Free Timesheet Template: Excel, Google Sheets, Printable
+URL: https://tools.gantry.work/timesheet-template.html
+Summary: Free timesheet template: weekly, biweekly, monthly or for a team. It adds up hours, overtime and pay. Excel, Google Sheets or a blank PDF. No sign-up.
+Answer: Weekly, biweekly, monthly or for the whole team. Type start and end, and it adds up hours, overtime and pay.
+Q: Is the timesheet template really free?
+A: Yes. No sign-up, no email, no watermark. Use it for as many people as you like.
+Q: How do I open it in Google Sheets?
+A: Press the Google Sheets button to get the file. Then open sheets.new, choose File, Import, Upload, and drop the file in. The formulas work the same.
+Q: The sums are empty in Excel. What now?
+A: Press Enable Editing in the yellow bar at the top. Excel opens files from the internet in Protected View first.
+Q: How do I enter a night shift?
+A: Type the real times on the day the shift starts, for example 10:00 PM and 6:30 AM. The sheet knows that the end is on the next day: 8 hours with a 30 minute lunch.
+Q: How do I write 7 hours and 45 minutes?
+A: In the weekly, biweekly and monthly file you type start and end, so there is nothing to convert. In the team file type 7.75. A quarter of an hour is 0.25, half an hour is 0.5.
+Q: What is the difference between a timesheet and a time card?
+A: A time card shows when one person came and went. A timesheet puts the hours of a pay period together for payroll. Many people use both words for the same thing.
+Q: Does it work outside the United States?
+A: Yes. Before you download, set your own overtime rule, for example 44 hours a week in Singapore, and choose A4 paper and the 24 hour clock.
+Q: Where do the names go that I type here?
+A: Nowhere. The file is made inside your browser, and what you type stays on this device.
+
+## Time Card Calculator with Lunch Break and Overtime (Free)
+URL: https://tools.gantry.work/time-card-calculator.html
+Summary: Type start, end and lunch, get the hours, decimals for payroll, overtime and pay. One or two weeks, California rules too. Print it or open it in Excel.
+Answer: Type when work started and ended. You get the hours, the decimals for payroll, overtime and pay. 8, 830 or 5p is enough , the page finds AM and PM by itself.
+Q: How do I work out hours with a lunch break?
+A: Take the end minus the start, then take off lunch. 8:00 AM to 4:30 PM is 8 hours 30 minutes. Without 30 minutes of lunch it is 8 hours.
+Q: How many hours is 9 to 5 with a 30 minute lunch?
+A: 7.5 hours a day, and 37.5 hours in five days.
+Q: How do I turn minutes into decimals for payroll?
+A: Divide the minutes by 60. 45 / 60 = 0.75, so 7 hours 45 minutes is 7.75. It is not 7.45, and this is the most common mistake on a time card.
+Q: Do I pay for short breaks?
+A: Under federal rules short breaks of 5 to about 20 minutes count as work time. A real meal break, ordinarily 30 minutes or more, does not count if the person is completely free of work. Eating at the desk while answering the phone is work.
+Q: I pay every two weeks. Can I average the hours?
+A: No. Each week stands alone. 30 hours in the first week and 50 in the second is 10 hours of overtime, although the average is 40. The two week card counts it this way.
+Q: How does overtime work in California?
+A: Over 8 hours in a day you pay 1.5 times, over 12 hours double. On the seventh day in a row in one workweek the first 8 hours are 1.5 times and the rest is double. Over 40 regular hours in the week you also pay 1.5 times.
+Q: Can I round the times to 15 minutes?
+A: Federal rules accept 5 minutes, a tenth or a quarter of an hour, as long as over time nobody loses paid minutes. With a quarter of an hour, 8:07 counts as 8:00 and 8:08 as 8:15. Exact minutes are the safe choice, so this page starts with them.
+Q: How do I count a night shift?
+A: Type 10p and 6a. The page sees that the shift ends on the next day and counts 8 hours. They belong to the day on which the shift started.
+Q: Does everybody get overtime?
+A: No. Some jobs are exempt, for example many salaried managers. This page counts the hours. It does not decide who is exempt, so ask your state labor office when you are not sure.
+Q: How long must I keep time cards?
+A: Under federal rules at least 2 years for the time cards and 3 years for the payroll records. Your state can ask for longer.
+Q: Why is the total 0.01 different when I add the days myself?
+A: The page adds the minutes first and rounds once at the end. If you add numbers that are already rounded, small differences add up too.
+
+## Overtime Calculator: Time and a Half and Double Time Pay
+URL: https://tools.gantry.work/overtime-calculator.html
+Summary: Free overtime calculator: type your hourly rate and hours, get time and a half or double time pay and the total for the week. Or start from a salary.
+Answer: For time and a half, multiply the hourly rate by 1.5. At $20 an hour that is $30 , so a 46 hour week pays $980. This overtime calculator does it for your own numbers, double time too.
+Q: What is time and a half of $15, $18, $20 and $25?
+A: Time and a half of $15 is $22.50, $18 is $27, $20 is $30, $25 is $37.50. Multiply the hourly rate by 1.5. Double time is $30, $36, $40 and $50.
+Q: Is overtime after 8 hours or after 40 hours?
+A: Under US federal law it is after 40 hours in one workweek. Federal law has no daily overtime. Some states add a daily rule. California pays 1.5 times over 8 hours in a day.
+Q: How do I work out double time?
+A: Multiply the hourly rate by 2. At $20 an hour, double time is $40, and 4 hours are $160. Federal law asks for 1.5 times. Double time comes from a state rule such as California over 12 hours in a day, or from your contract or company policy.
+Q: Is overtime taxed more?
+A: Overtime is taxable pay, and Social Security and Medicare generally still apply. An employer may withhold on overtime as on a bonus, so one paycheck can look different. For US federal income tax, 2025 to 2028, you may deduct the extra half of time and a half that federal law requires: up to $12,500 a year, or $25,000 on a joint return. It gets smaller above $150,000 of modified adjusted gross income, or $300,000 joint. Married people must file jointly. This is about federal income tax only.
+Q: Does salary get overtime?
+A: It can. A salary or a job title alone does not remove overtime. For the US executive and administrative exemptions, the person must be paid a salary of at least $684 a week and must also meet tests about the duties. A salaried worker who is not exempt gets overtime. Some states ask for more.
+Q: Does a bonus change the overtime rate?
+A: It can. A promised production or attendance bonus counts in the regular rate. Example: 46 hours at $12 plus a $46 bonus is $598, so the regular rate is $13, not $12. A bonus that is truly at the employer's choice can be left out.
+Q: Is work on a weekend or a holiday overtime?
+A: Not by itself under US federal law. What counts is more than 40 hours in the workweek. A contract, a union agreement or company policy can pay more.
+
 ## Free Timesheet Calculator with Overtime
 URL: https://tools.gantry.work/timesheet-calculator.html
 Summary: Free weekly timesheet calculator. Enter start and end times and breaks, get total hours in hours:minutes and decimal, overtime and pay. Overnight shifts, print and CSV export. No signup.
+Answer: Enter start and finish times and unpaid breaks for the week. You get the hours for each day in hours:minutes and decimal, the weekly total, overtime and pay. Overnight shifts work. Free, no signup, nothing leaves your browser. Working by US rules, or adding up a whole team? Use the time card calculator . Need a file? Timesheet template for Excel, Google Sheets and print .
 Q: How do I calculate hours worked?
 A: Subtract the start time from the end time, then subtract unpaid breaks. 8:30am to 5:45pm with a 45-minute lunch is 9 hours 15 minutes minus 45 minutes, which is 8 hours 30 minutes, or 8.5 hours.
 Q: How do I convert minutes to decimal hours?
@@ -820,6 +1132,7 @@ A: Up to 72 hours a month for employees under Part 4 of the Employment Act, unle
 ## Does Your Team Need a Shared WhatsApp Inbox? 2-Minute Check
 URL: https://tools.gantry.work/wati-fit-check.html
 Summary: Eight questions and your own numbers. Find out whether to stay on the free WhatsApp Business app, fix the free things first, or move to a shared inbox like WATI.
+Answer: Eight questions, your own numbers. You get a straight answer: stay on the free WhatsApp Business app, fix the free things first, or a shared inbox pays for itself.
 Q: Is the WhatsApp Business app enough for a small business?
 A: For one person replying, usually yes. Quick replies, labels and an away message cover most needs. It starts to strain when two or more people share the same customer chats and nobody can see who answered what.
 Q: When does a shared WhatsApp inbox pay for itself?
@@ -832,6 +1145,7 @@ A: No. If your numbers say stay on the free app, the result says so and lists fr
 ## WATI Free Trial: a 7-Day Test Plan and What the Trial Cannot Do
 URL: https://tools.gantry.work/wati-free-trial-plan.html
 Summary: What the WATI 7-day free trial includes, what is switched off, and a day-by-day test plan with a checklist so the week ends with a clear decision.
+Answer: Seven days go fast. The trial sends to your own number only and leaves a few things switched off, so decide what you are testing before the clock starts.
 Q: Does the WATI free trial need a credit card?
 A: WATI's help-centre article on the trial says no payment details are needed to start the 7-day trial.
 Q: Can I message my customers during the WATI trial?
@@ -846,6 +1160,7 @@ A: WATI says extension requests are reviewed case by case by its team, so plan t
 ## Before You Pay for WATI: WhatsApp Number Go-Live Checklist
 URL: https://tools.gantry.work/wati-go-live-checklist.html
 Summary: Eight things to have ready before you connect a business WhatsApp number to WATI: the number, Meta Business Manager access, website, display name and more. With a readiness score.
+Answer: Most delays happen at the number, not in the software. Eight things to have ready, each taken from WATI's own setup articles, with a readiness score.
 Q: Do I need a new number for WATI?
 A: No. You can use a new number, move your current number after deleting the WhatsApp account on it, or use Coexistence to keep the WhatsApp Business app on the same number if you meet WATI's conditions.
 Q: Can I keep the WhatsApp Business app and use WATI on the same number?
@@ -860,6 +1175,7 @@ A: WATI's setup article asks for a laptop or desktop with Google Chrome, signed 
 ## WATI for a Small Team in Singapore: the Plain Guide (2026)
 URL: https://tools.gantry.work/wati-guide.html
 Summary: What WATI is, who needs it and who does not, what a team of 3, 5 or 10 pays in Singapore, what the 7-day trial allows and what to have ready to go live.
+Answer: One business number, several people replying. See the difference in ten seconds, then who needs it, what it costs and how to test it free.
 Q: What is WATI used for?
 A: WATI is a shared team inbox built on the official WhatsApp Business API. Several people can reply to customers from one business number, with chats assigned and tracked, and the same account can send broadcasts and run chatbots.
 Q: How much does WATI cost in Singapore?
@@ -874,6 +1190,7 @@ A: Only through the Coexistence route, which keeps the WhatsApp Business app on 
 ## WATI Pricing Singapore 2026: Cost for a Team of 3, 5 or 10
 URL: https://tools.gantry.work/wati-pricing-singapore.html
 Summary: WATI pricing in Singapore dollars: Growth S$119 and Pro S$329 a month billed yearly. Calculator for your team size, monthly or yearly billing, extra users and message charges.
+Answer: The plan price is the easy part. Team size, the billing choice and Meta's message charges decide the real bill. Put your numbers in and see it for a month and a year.
 Q: How much is WATI per month in Singapore?
 A: On 10 November 2026 WATI's pricing page showed Growth at S$119 a month billed yearly or S$159 billed monthly, for 3 users, and Pro at S$329 a month billed yearly or S$429 billed monthly, for 5 users. Template message charges are added on top.
 Q: Does WATI charge a setup fee?
@@ -885,14 +1202,14 @@ A: No. Growth includes 3 users and has no option to add more. A fourth user need
 Q: Is yearly billing cheaper than monthly?
 A: Yes. On Growth the difference is S$40 a month, or S$480 over 12 months. On Pro it is S$100 a month, or S$1,200 over 12 months.
 
-## WhatsApp Business API Cost Calculator 2026
+## WhatsApp Business API Cost Calculator 2027
 URL: https://tools.gantry.work/whatsapp-api-cost-calculator.html
-Summary: Free WhatsApp Business API cost calculator. Enter your chats, order updates and broadcasts to see Meta's monthly charges in Singapore, the October 2026 change and provider plans.
-Answer: Meta charges S$0.0937 for each delivered marketing message and S$0.0205 for each utility or authentication message. Your replies are free for the first 1,000 a month on each business number, then S$0.0205 each. A provider plan such as WATI is extra. Message Each 1,000 of them Marketing offers and promotions S$0.0937 S$93.70 Utility order and delivery updates, reminders S$0.0205 S$20.50 Authentication one-time login codes S$0.0205 S$20.50 Service your replies in the 24-hour window S$0.0205 First 1,000 a month free, then S$20.50 From Meta's SGD rate card effective 1 October 2026, checked 22 December 2026. These are list rates: utility gets cheaper above 150,000 messages a month and authentication above 100,000. Meta's published 1 January 2027 rate card keeps all four Singapore rates the same. Provider fees are not included.
+Summary: Free WhatsApp Business API cost calculator for Singapore. Your month in, your bill out: Meta's 2027 prices, 1,000 free replies and WATI on top.
+Answer: Meta charges S$0.0937 for each delivered marketing message and S$0.0205 for each utility or authentication message. Your replies are free for the first 1,000 a month on each business number, then S$0.0205 each. A provider plan such as WATI is extra. Message Each 1,000 of them Marketing offers and promotions S$0.0937 S$93.70 Utility order and delivery updates, reminders S$0.0205 S$20.50 Authentication one-time login codes S$0.0205 S$20.50 Service your replies in the 24-hour window S$0.0205 First 1,000 a month free, then S$20.50 From Meta's SGD rate card effective 1 October 2026, checked 24 December 2026. These are list rates: utility gets cheaper above 150,000 messages a month and authentication above 100,000. Meta's published 1 January 2027 rate card keeps all four Singapore rates the same. Meta changes prices only on 1 January, 1 April, 1 July or 1 October, with at least a month's notice, so the next possible date is 1 April 2027. Provider fees are not included.
 Q: How much does a WhatsApp Business API message cost in Singapore?
-A: About S$0.0937 (US$0.0732) for a marketing message and S$0.0205 (US$0.016) for a utility or authentication message, per delivered message, for customers with Singapore numbers in 2026.
+A: About S$0.0937 (US$0.0732) for a marketing message and S$0.0205 (US$0.016) for a utility or authentication message, per delivered message, for customers with Singapore numbers, in 2026 and in Meta's price list for 1 January 2027.
 Q: Are replies to customers charged on the WhatsApp Business API?
-A: Yes, above a free allowance. Meta's pricing documentation (checked 22 December 2026) says that from 1 October 2026 the first 1,000 service messages each month on each business phone number are free, and service replies from the 1,001st are charged at the utility rate (about S$0.0205 each in Singapore). The calculator takes the free 1,000 off for you.
+A: Yes, above a free allowance. Meta's pricing documentation (checked 24 December 2026) says that from 1 October 2026 the first 1,000 service messages each month on each business phone number are free, and service replies from the 1,001st are charged at the utility rate (about S$0.0205 each in Singapore). The calculator takes the free 1,000 off for you.
 Q: Do I pay both Meta and a provider like WATI?
 A: Yes. The provider charges a monthly plan for the shared inbox, broadcasts and automation, and Meta's message charges are passed on per message, sometimes with the provider's own markup.
 Q: Which WhatsApp messages are free?
@@ -901,6 +1218,7 @@ A: If a customer messages you from an ad that clicks to WhatsApp, using the Andr
 ## Year-End Stock Take Checklist and Count Sheet
 URL: https://tools.gantry.work/year-end-stock-take-checklist.html
 Summary: A year-end stock take checklist: the count plan from two weeks out, a freeze and cut-off note, a count sheet and the variance in dollars. Free PDF.
+Answer: Count once, and trust the number. This kit is the count plan from two weeks out, the freeze and cut-off note, a count sheet to print, and the way to turn the differences into dollars. Change the square brackets and use it this December.
 Q: What should a year-end stock take checklist include?
 A: Four stages. Two weeks before: fix the date, clear the returns shelf, post paperwork and list stock held outside. One week before: label every location, print count sheets with no system quantities and pair the counters. On the day: freeze movement, write down the cut-off numbers and count every location. After: work out the variance in dollars and adjust the records once, with one approver.
 Q: Why should the count sheet not show the system quantity?
@@ -919,7 +1237,7 @@ A: The count sheet on this page prints as a template: item, location, a blank co
 ## Free Business Templates for Singapore SMEs (Excel, Word)
 URL: https://tools.gantry.work/templates.html
 Summary: Free Excel and Word templates for Singapore small businesses: 13-week cash flow forecast, stock take count sheet, 2027 leave tracker, purchase order, goods received note. No signup.
-Answer: Free spreadsheet and Word templates for Singapore small businesses: a 13-week cash flow forecast, a stock take count sheet with variance, a 2027 leave tracker, a progress claim with retention, a payslip with leave balance, purchase orders, goods received notes, approvals and onboarding. No signup, no macros. They open in Excel, Google Sheets, Numbers and LibreOffice.
+Answer: Free spreadsheet and Word templates for Singapore small businesses: a CPF calculator for the whole team at the 2027 rates, an invoice template in four kinds, an invoice tracker with reminder texts, an inventory tracker that says what to order, a 13-week cash flow forecast, a stock take count sheet with variance, a 2027 leave tracker, a progress claim with retention, a payslip with leave balance, purchase orders, goods received notes, approvals and onboarding. No signup, no macros. They open in Excel, Google Sheets, Numbers and LibreOffice.
 
 ## Singapore 2027 SME Deadlines and Public Holidays (Open Data)
 URL: https://tools.gantry.work/data/
@@ -929,6 +1247,7 @@ Answer: Singapore has 11 public holidays in 2027, with Monday 8 February off for
 ## WhatsApp Business API Cost FAQ (Singapore, 2026)
 URL: https://tools.gantry.work/whatsapp-api-cost-faq.html
 Summary: Short answers on WhatsApp Business API costs in Singapore: the 1,000 free service messages a month, per-message rates, free entry point windows and provider fees, each from Meta's pricing page.
+Answer: Six questions owners ask before moving off the free WhatsApp Business app, each answered in under a minute with Meta's own pricing page as the source.
 Q: Is the WhatsApp Business API free?
 A: The API itself has no licence fee, but Meta charges per delivered template message and most businesses also pay a provider such as WATI for the inbox. Since 1 October 2026 each business number gets 1,000 free service messages a month. The WhatsApp Business app on a phone stays free.
 Q: Are replies to customers charged?
@@ -945,6 +1264,7 @@ A: Count service messages per business number. A shop sending 2,000 replies a mo
 ## ERP Cost in Singapore by Company Size: 2027 Budget Guide
 URL: https://tools.gantry.work/erp-cost-singapore.html
 Summary: How much an ERP costs in Singapore in 2027 by company size: year-one ranges for 5 to 100 staff, a worked example, what the EDGE grant covers and five questions to ask.
+Answer: Ask three partners for an ERP price and you get a pricing page, "it depends on scope", and a number designed to win a second meeting. Here are the ranges instead, by company size, with what the EDGE grant takes off.
 Q: How much does an ERP cost in Singapore?
 A: For an SME, year one usually costs S$8,000 to S$16,000 for 5 to 10 people, S$15,000 to S$40,000 for 10 to 30 people and S$40,000 to S$110,000 for 30 to 100 people. Implementation is the largest line, often one to three times the yearly licence. These are ranges from 2026 Singapore projects, before grants.
 Q: How much of an ERP does the EDGE grant pay?
@@ -959,6 +1279,7 @@ A: Not if you want the grant. Enterprise Singapore does not support applications
 ## Is an ERP Worth It for a Small Company? A Payback Test
 URL: https://tools.gantry.work/is-erp-worth-it-small-company.html
 Summary: Is an ERP worth it for a small company? Six signs, a payback test with a worked example for a 25-person distributor, the EDGE grant effect and the smaller fixes to price first.
+Answer: Three people spend a day a week retyping orders and chasing stock numbers. That habit has a price, and so does the system that removes it. The question is which one is bigger, and how soon.
 Q: Is an ERP worth it for a small company?
 A: When the yearly cost of manual work and errors it removes is clearly larger than its yearly running cost, and the year-one cost pays back within about two years. Count only half of the problem as saving to stay honest. If only one sign of strain applies, a smaller targeted fix is usually cheaper.
 Q: What size of company needs an ERP?
@@ -986,6 +1307,7 @@ A: No. The table is kept in this browser (local storage) so it is still here whe
 ## ERP Implementation Timeline for an SME: Week by Week
 URL: https://tools.gantry.work/erp-implementation-timeline-sme.html
 Summary: ERP implementation timeline for a small business: 6 to 10 weeks for a focused rollout, 4 to 6 months for a full one, a dated 2027 plan with EDGE approval and what causes delays.
+Answer: "Three months" on the proposal becomes eleven in real life more often than anyone admits. The software is rarely the reason. Here is where the weeks actually go, and the dates to put in your own plan.
 Q: How long does an ERP implementation take for an SME?
 A: A focused rollout of two or three modules on standard processes takes 6 to 10 weeks. Five or more modules with manufacturing, integrations and years of messy data take 4 to 6 months. The difference is mostly scope, data and how fast decisions are made, not the software.
 Q: How long does EDGE grant approval take for an ERP?
@@ -1000,6 +1322,7 @@ A: For a short, fixed time only. Keep the old system read-only for about a month
 ## Statutory Demand for an Unpaid Invoice in Singapore: S$15,000 Rule
 URL: https://tools.gantry.work/statutory-demand-unpaid-invoice-singapore.html
 Summary: When a statutory demand fits an unpaid invoice in Singapore: the S$15,000 and 3-week rule under the IRDA, Small Claims up to S$20,000, a worked example and the steps.
+Answer: Seventy days overdue, three reminders ignored, and the customer still places orders with other suppliers. Before you pay a lawyer, here is what a statutory demand is, when it fits an unpaid invoice, and the cheaper route for smaller amounts.
 Q: What is a statutory demand in Singapore?
 A: A written demand served at a company's registered office for a debt of more than S$15,000 that is due. Under section 125 of the Insolvency, Restructuring and Dissolution Act 2018, if the company does not pay or settle for 3 weeks, it is deemed unable to pay its debts, which is a ground for a winding-up application.
 Q: Can I send a statutory demand for an unpaid invoice?
@@ -1014,6 +1337,7 @@ A: Only if your contract or terms of sale provide for it. Put the interest rate 
 ## Obsolete Stock Write-Off: Valuing Slow-Moving Inventory at Year End
 URL: https://tools.gantry.work/obsolete-stock-write-off-singapore.html
 Summary: How to write off obsolete and slow-moving stock at year end in Singapore: lower of cost and net realisable value (IAS 2, SFRS(I) 1-2), age bands and a worked example.
+Answer: The stock sheet says S$254,000. The shelf holds S$12,000 of things nobody has bought in a year. Year end is when that gap has to come out of the numbers, and here is how to work out by how much.
 Q: How do you value obsolete stock at year end?
 A: At the lower of cost and net realisable value, as IAS 2 and Singapore's SFRS(I) 1-2 require. Net realisable value is the expected selling price less the costs to complete and sell. If that is below cost, the difference is written down and charged to this year's profit.
 Q: When is stock considered obsolete?
@@ -1028,6 +1352,7 @@ A: Ask your tax agent for your own case. This page covers the accounting rule on
 ## Shopee and Lazada Payout Reconciliation: A Weekly Method for Sellers
 URL: https://tools.gantry.work/marketplace-payout-reconciliation-singapore.html
 Summary: Reconcile Shopee and Lazada payouts to your bank in 30 minutes a week: gross sales to payout, why it does not tie, how to book fees, and claiming GST on platform fees in Singapore.
+Answer: The platform says you sold S$12,480 this week. The bank shows S$10,452.40. If you book the deposit as sales, your margin report is wrong from that day on. Here is the weekly routine that ties the two together.
 Q: How do I reconcile a Shopee or Lazada payout?
 A: Download the order-level income report for the payout period. Start from gross sales, subtract seller-funded vouchers, commission, transaction fees, shipping adjustments and refunds, and compare the result with the bank deposit. Any difference is usually a return, an adjustment or a deduction settled in a different period.
 Q: Should I record marketplace sales at gross or net?
@@ -1056,10 +1381,15 @@ A: Yes, free with no signup. Everything you type stays in this browser (local st
 Q: Can I make a GRN from my purchase order?
 A: Yes. If you made the PO in the free purchase order generator on the same browser, pick it under "Start from a purchase order", or click "Turn into goods received note" on the PO page. The supplier, PO number, items and ordered quantities carry over; you enter what was delivered and accepted.
 
+## Video Steps, Free Tools and Kits in One List
+URL: https://tools.gantry.work/r/
+Summary: Every Gantry short video and pin, numbered: the steps in text, the free tool that does the sum, and the kit. Search or filter by problem. No sign-up.
+Answer: Every Gantry short video and pin has a number. Find yours for the steps in text, the free tool that does the sum, and the kit if there is one. No sign-up.
+
 ## Singapore SME Numbers 2027: CPF, GST, Levies, Grants, Survival
 URL: https://tools.gantry.work/singapore-sme-numbers-2027.html
 Summary: CPF, GST, MOM, levy, InvoiceNow and EDGE grant figures for Singapore SMEs in 2027, each with its official source, plus company survival by sector.
-Answer: For 2027 the CPF Ordinary Wage ceiling stays at S$8,000 a month, GST stays at 9% and the Local Qualifying Salary is S$1,800 . CPF rates rise on 1 January only for staff aged above 55 to 65. New Employment Pass applications need at least S$6,000 and new S Pass applications S$3,600 from the same day. New data: of 44,239 private companies incorporated in Singapore in 2021, 59% were still live on 31 October 2026. Retail was lowest at 49%, food and beverage was 52% and construction 72%. Last verified 15 December 2026. 72 official figures, each read on the agency's own page that day.
+Answer: For 2027 the CPF Ordinary Wage ceiling stays at S$8,000 a month, GST stays at 9% and the Local Qualifying Salary is S$1,800 . CPF rates rise on 1 January only for staff aged above 55 to 65. New Employment Pass applications need at least S$6,000 and new S Pass applications S$3,600 from the same day. See all nine changes for employers , with what each one costs you. New data: of 44,239 private companies incorporated in Singapore in 2021, 59% were still live on 31 October 2026. Retail was lowest at 49%, food and beverage was 52% and construction 72%. Last verified 15 December 2026. 72 official figures, each read on the agency's own page that day.
 Q: How many new companies in Singapore survive five years?
 A: Of 44,239 private companies incorporated in Singapore in 2021, 26,144 (59.1%) were still live on 31 October 2026, when they were about five years old. That is our count from the ACRA register on data.gov.sg. A company that is no longer live has not always failed: some never traded, merged or were closed by choice.
 Q: Which sectors have the lowest company survival in Singapore?
@@ -1075,6 +1405,197 @@ A: Up to 50% for most activities and up to 70% for internationalisation and sust
 Q: Can I quote or reuse these numbers?
 A: Yes. Credit The Gantry with a link to this page for the survival data and the chart, and cite the official page linked in each row for the official figures.
 
+## Corporate Cheque Last Day: 31 Dec 2026, Cut-Off by Bank
+URL: https://tools.gantry.work/singapore-corporate-cheques-end-2026.html
+Summary: Last day to bank a company cheque in Singapore: Thu 31 Dec 2026, 11 am at DBS, OCBC and Standard Chartered, 11.30 at UOB. Check your cheque and what replaces it.
+Answer: After that, no bank in Singapore takes a Singapore dollar company cheque, whatever date is on it. UOB gives you until 11.30 am, HL Bank only until 10. SMBC stops on Tuesday.
+Q: What is the last day to deposit a corporate cheque in Singapore?
+A: Thursday 31 December 2026, in the morning. DBS, POSB, OCBC, Standard Chartered and Bank of China take company cheques until 11 am, UOB until 11.30 am and HL Bank until 10 am. SMBC takes its last cheque on Tuesday 29 December. Other banks stop on 31 December too: ask yours for the hour.
+Q: What happens to a company cheque dated January 2027?
+A: It cannot be banked. A bank does not take a cheque before its date, and from 1 January 2027 no bank processes a Singapore dollar company cheque. Ask the payer for PayNow, a transfer or an Electronic Deferred Payment (EDP) instead.
+Q: Does this include sole proprietors, societies and charities?
+A: Yes. The banks count every cheque from a business or organisation: companies, sole proprietors, societies, trusts and charities.
+Q: Can I still bank a cheque from a person?
+A: Yes. Cheques from a person's own account carry on in 2027, also when they pay a company. So do cashier's orders and US dollar cheques. Each bank decides what it still offers, so ask yours.
+Q: My customer's cheque was not banked in time. Do they still owe me?
+A: Yes. The Association of Banks in Singapore says your legal right to be paid under the Bills of Exchange Act does not change. Ask the payer for another payment, and keep the cheque until the money is in.
+Q: When does the money arrive if I bank a cheque on 31 December?
+A: After 2 pm on Monday 4 January 2027, if you were there before your bank's cut-off time.
+Q: What replaces a post-dated cheque?
+A: EDP, the Electronic Deferred Payment. You pick a date up to 6 months ahead, and the money leaves your account when the other side collects it. It is in the banking apps of Citibank, DBS, HSBC, Maybank, OCBC, Standard Chartered and UOB.
+Q: Can I still cash a cheque at the counter for petty cash?
+A: Not with a company cheque. All banks stop paying them out in cash at their branches from 1 January 2027.
+
+## GST Registration Calculator Singapore: Must You Register?
+URL: https://tools.gantry.work/gst-registration-calculator-singapore.html
+Summary: Sales over S$1 million in 2026? Apply by 30 January 2027. Type two numbers and see if you must register for GST, by when, and when GST starts.
+Q: What is the GST registration threshold in Singapore?
+A: S$1 million of taxable sales. You must register if you passed it in the last calendar year, or if you can already show that you will pass it in the next 12 months. Exactly S$1 million is not enough, it has to be more.
+Q: My sales passed S$1 million in 2026. By when must I register?
+A: Apply from 1 to 30 January 2027. 30 January is a Saturday, so plan it for the week before. GST starts on 1 March 2027.
+Q: Is it my financial year or the calendar year?
+A: The calendar year, 1 January to 31 December, whatever your financial year is.
+Q: I passed S$1 million in August. Must I register in August?
+A: Only if you can also show that you will pass it in the next 12 months. If not, wait for the end of the year and apply from 1 to 30 January.
+Q: Do exports count towards the S$1 million?
+A: Yes. Exports and international services count, although the GST on them is 0%. If they are more than 90% of your taxable sales and IRAS would have to pay money back to you, you can ask for an exemption from registration.
+Q: Last year was an exception. Do I still have to register?
+A: Not if you are certain to stay at S$1 million or less in the next 12 months for a reason IRAS accepts: a big contract ended, you closed shops or part of the business, you lost a licence or the right to sell a brand, or the business is closing. Keep the papers and a sum for the next 12 months.
+Q: Some guides say GST starts on the 31st day. Is that right?
+A: Not any more. That was the rule for a contract, an order or a forecast dated before 1 July 2025. Since then GST starts two months after that date. You still have to apply within 30 days.
+Q: When may I start to charge 9% GST?
+A: On the date in the letter from IRAS. IRAS says you must not charge or collect GST before that date.
+Q: How long does IRAS take?
+A: IRAS says it processes 60% of the applications within 10 working days and the others within 30 days, once all the papers are there.
+Q: I delivered in December and sent the invoice in January. Which year is it?
+A: The year of the invoice, unless the customer paid earlier. For the S$1 million test a sale belongs to the day you sent the invoice or received the money, whichever came first.
+Q: What happens if I am late?
+A: IRAS registers you from the day you should have been registered, and you pay the GST on all sales since then, even if you never charged it. The fine can be up to S$10,000, plus 10% of the GST due. If you come forward by yourself, IRAS generally waives the fine and the penalty, but not the GST.
+Q: Can I register for GST below S$1 million?
+A: Yes, by choice. You then stay registered for at least 2 years, pay by GIRO, do an online course with a quiz and send your invoice data through InvoiceNow from the first day.
+Q: Do I need InvoiceNow as soon as I register?
+A: If you register by choice, yes, from the first day. If you must register, IRAS starts with applications from 1 April 2028. For somebody who must register in 2027 its guide names no date, so look at your letter or ask IRAS.
+
+## CPF Calculator Excel 2027: Free Sheet for Your Team
+URL: https://tools.gantry.work/cpf-calculator-excel.html
+Summary: Free CPF calculator for Excel and Google Sheets at the 2027 rates. Type the pay of up to 30 people, read take-home pay, CPF and due date. With formulas.
+Answer: Type the pay of up to 30 people. The sheet shows what each one takes home, what you pay the CPF Board and by which day, at the rates from 1 January 2027 . Free, for every month of the year.
+Q: How do I calculate CPF in Excel?
+A: For somebody aged 55 or below with the monthly pay in A2: the total is =ROUND(MIN(A2,8000)*37%,0) and the part from their pay is =ROUNDDOWN(MIN(A2,8000)*20%,0). You add the difference. S$8,000 is the monthly ceiling. For other ages only the two percentages change.
+Q: Which CPF rates does the file use?
+A: The rates from 1 January 2027. Compared with 2026 they are higher for staff above 55 to 60 and above 60 to 65, for you and for them. All rates sit on one tab, so you can change them there when a new year brings new rates.
+Q: Does it work in Google Sheets?
+A: Yes. In Google Drive choose New, File upload, pick the file, then open it with Google Sheets. There are no macros and no scripts in it.
+Q: Is there an official CPF sheet?
+A: The CPF Board has an online calculator for one person at a time. Its service CPF EZPay works out the CPF when you type the pay of each person and lets you pay there. This sheet is for the step before: what each person takes home, what the month costs you, and the totals of the year.
+Q: Does it work for part-timers and staff paid by the hour?
+A: Yes for CPF. Type what they earned in the month. CPF starts above S$50 a month, and their own part starts above S$500.
+Q: What about foreign staff?
+A: Choose Foreigner. No CPF is counted, only the Skills Development Levy. The foreign worker levy is not in the file, because it depends on the sector and the quota.
+Q: Can it make payslips?
+A: No. For a single payslip use the free payslip generator on this site. For a whole team every month there is a paid Google Sheet, S$17 once, that makes the PDFs and emails them after you approve.
+
+## Inventory Template for Google Sheets and Excel (Free)
+URL: https://tools.gantry.work/inventory-tracker-template.html
+Summary: Free inventory tracker for Google Sheets and Excel: stock in, stock out, what to order today and the message to each supplier. No macros, no sign-up.
+Answer: For Google Sheets and Excel. You type what goes out and what comes in. It shows what is running low and writes the message to each supplier.
+Q: How do I keep an inventory in Google Sheets?
+A: Use two tabs. On the first, one line per item: its name, how many you have today, and the number at which you order again. On the second, one line each time something comes in or goes out. What is left is then the start count, plus everything in, minus everything out: =B2+SUMIFS(Moves!C:C,Moves!B:B,A2)-SUMIFS(Moves!D:D,Moves!B:B,A2). The file on this page has it built in.
+Q: Does the file work in Google Sheets?
+A: Yes. In Google Drive choose New, File upload, pick the file, then open it with Google Sheets. There are no macros and no scripts in it.
+Q: At which number should I order again?
+A: Take what you use per day, times the days until the delivery comes plus a few days of safety. Two a day, 5 days to deliver, 7 days of safety: order when 24 are left. The file works it out for each item from your last 30 days.
+Q: Can I use a barcode scanner?
+A: Yes. A USB or Bluetooth scanner types the code like a keyboard. Put each code once on the Items tab, click the item cell on the Moves tab and scan. The sheet finds the item.
+Q: How many items does it hold?
+A: 200 items, 30 suppliers and 1,500 lines of moves. When the moves are full, paste what is left into the start count and begin again.
+Q: What if the shelf and the sheet do not match?
+A: Count a few items each week and type the number on the Count tab. It shows the difference and what it is worth, and writes the lines that correct the sheet.
+Q: Can the sheet take my sales off by itself?
+A: No. In this file you type or scan each sale, or one line with the total of the day. A second Google Sheet, S$17 once, takes orders from your own link or QR code off the stock by itself.
+Q: Can I use the value for my year-end accounts?
+A: It is what is left times the cost you typed. Accounts often need another method, such as first in, first out or an average cost. Ask your accountant which one is used in yours.
+
+## Invoice Tracker Template: Excel and Google Sheets (Free)
+URL: https://tools.gantry.work/invoice-tracker-template.html
+Summary: Free invoice tracker for Excel and Google Sheets. See who is late today, how old the money is, and copy the reminder text. No macros, no sign-up.
+Answer: An invoice tracker for Excel and Google Sheets. It shows who is late today and writes the reminder: friendly, firm or final. You copy it and press send.
+Q: How do I make an invoice tracker in Google Sheets or Excel?
+A: Use one line per invoice: number, customer, invoice date, days to pay, amount, paid so far. That fills columns A to F. In G put what is still owed, =E2-F2, and in H the days late, =IF(G2<=0,0,MAX(0,TODAY()-C2-D2)). Sort by H and you know whom to call. Or download the file on this page, it has all of it built in.
+Q: Does the file work in Google Sheets?
+A: Yes. In Google Drive choose New, File upload, pick the file, then open it with Google Sheets. There are no macros and no scripts in it.
+Q: When should I send a reminder for an unpaid invoice?
+A: The file starts with this rhythm: a friendly one from 3 days late, a firm one from 14, a final one from 30, and never two within 7 days. You can change every number on the Messages tab.
+Q: What if a customer pays only a part?
+A: Type the amount under Paid so far. The rest stays open, and the next message names only the rest.
+Q: Can I bring in my open invoices from other software?
+A: Yes, if it can export a list to Excel or CSV. Copy the columns and paste them into the yellow cells as values only, so that the colours and formulas stay.
+Q: Can the sheet send the reminders by itself?
+A: No. This file only tells you whom to write to and what to write. A second Google Sheet, S$17 once, checks every invoice each morning and emails the reminder from your own Gmail.
+Q: Can I use another currency?
+A: Yes. Type your currency sign on the Messages tab and it appears in the boxes and in the messages.
+
+## CPF Contribution Rates 2027: Table by Age, Calculator
+URL: https://tools.gantry.work/cpf-contribution-rates-2027.html
+Summary: CPF rates from 1 January 2027 for every age, PR tables, and a calculator: employer share, employee share and take-home pay in dollars, next to 2026.
+Answer: From 1 January 2027 CPF goes up for staff aged above 55 to 65. Everybody else stays the same. Here is the table for every age, and what it means in dollars for each of your staff.
+Q: What are the CPF contribution rates from 1 January 2027?
+A: For citizens and permanent residents from their 3rd year. Aged 55 and below: 37% of the pay (employer 17%, employee 20%). Above 55 to 60: 35.5% (16.5% and 19%). Above 60 to 65: 26% (13% and 13%). Above 65 to 70: 16.5% (9% and 7.5%). Above 70: 12.5% (7.5% and 5%).
+Q: Which CPF rates change in 2027?
+A: Only two age groups. Above 55 to 60 goes from 34% to 35.5%, and above 60 to 65 from 25% to 26%. Staff aged 55 and below and staff above 65 stay as they were in 2026.
+Q: Does the CPF wage ceiling go up in 2027?
+A: No. CPF still counts the first S$8,000 of the monthly pay, the same as in 2026, and S$102,000 of pay and bonus together in a year.
+Q: How is CPF on a bonus worked out?
+A: With the same percentages. Take S$102,000, take off the monthly pay that counts for CPF over the whole year, and what is left is the most of the bonus that counts. Somebody on S$8,000 a month has S$6,000 left.
+Q: My staff member turns 55 this year. When does the new rate start?
+A: On the first day of the month after the birthday. Somebody who turns 55 on 10 March pays the old rate for March and the new rate from April. It is the same at 60, 65 and 70.
+Q: What is the CPF rate for a new permanent resident?
+A: Lower in the first two years. At 55 and below you pay 4% and they pay 5% in the 1st year, then 9% and 15% in the 2nd year. From the 3rd year the full rates count. You may agree with the person to pay the full employer rate earlier, both sides have to apply for it.
+Q: When must CPF for January 2027 be paid?
+A: It is due on 31 January. If the money is not there by the 14th of the next month, the CPF Board charges interest of 1.5% a month, counted from the day after the due date. In February 2027 the 14th is a Sunday, so the last day is Monday 15 February.
+Q: Do I pay CPF for foreign staff?
+A: No, only for citizens and permanent residents. The Skills Development Levy counts for foreign staff too: 0.25% of the pay, from S$2 to S$11.25 a month.
+Q: Do I get anything back for the higher rate?
+A: Yes, half of your extra cost. IRAS pays it as the CPF Transition Offset, in September 2027 for January to June and in March 2028 for July to December. You do not apply, but CPF must be paid on time.
+Q: Where does the extra CPF go?
+A: Into the Retirement Account of the staff member, up to the Full Retirement Sum. It is their own money. They just do not get it with the monthly pay.
+Q: How is CPF rounded?
+A: The total goes to the nearest dollar, 50 cents goes up. The employee share is rounded down to the dollar. Your share is the total less the employee share.
+
+## What Changes for Singapore Employers on 1 January 2027
+URL: https://tools.gantry.work/singapore-employer-changes-2027.html
+Summary: Nine changes from 1 January 2027: CPF, Employment Pass and S Pass pay, pay rise credit, security wages, childcare leave. Tick yours, see what to do.
+Q: What changes for employers in Singapore on 1 January 2027?
+A: CPF goes up for staff aged above 55 to 65. New Employment Pass applications need at least S$6,000 a month and S Pass applications S$3,600. A pay rise needs S$200 a month before the Government pays part of it. All childcare leave is paid back to the employer. Security officers from an agency must get at least S$3,310. NRIC numbers may no longer be used as passwords, and vehicles registered in Singapore need the on-board unit.
+Q: Does CPF go up for everyone in 2027?
+A: No. Only for staff aged above 55 to 65. Above 55 to 60 the total goes from 34% to 35.5%, above 60 to 65 from 25% to 26%. For staff aged 55 and below it stays 37%, and the salary ceiling stays S$8,000 a month.
+Q: What is the minimum salary for an Employment Pass in 2027?
+A: S$6,000 a month for new applications from 1 January 2027, rising with age to S$11,500 at 45 and above. In financial services it goes from S$6,600 to S$12,700. For renewals the new amounts count for passes that expire from 1 January 2028.
+Q: What is the minimum salary for an S Pass in 2027?
+A: S$3,600 a month for new applications from 1 January 2027, rising with age to S$5,100 at 45 and above. In financial services it goes from S$4,000 to S$5,650.
+Q: What is the minimum pay for a security guard in 2027?
+A: S$3,310 basic pay a month for a full-time security officer from an agency, up from S$3,090. An officer on your own payroll must get at least S$2,635 gross.
+Q: Does the minimum wage for cleaners and drivers change on 1 January 2027?
+A: No. The next step for cleaners, drivers, office staff, food service, landscape, lift and waste workers is 1 July 2027. For shop staff it is 1 September 2027.
+Q: May I still lock a payslip with the NRIC number?
+A: No. Private firms had until 31 December 2026 to stop using NRIC numbers as passwords, in full or in part. Let each person choose a password, or give them a random one.
+
+## Restaurant Profit Margin Singapore: Where S$100 Goes
+URL: https://tools.gantry.work/restaurant-profit-margin-singapore.html
+Summary: Restaurants in Singapore spent S$104.33 for every S$100 of sales in 2024. Food cost, staff cost and rent for five kinds of food business. Compare yours.
+Answer: In 2024 restaurants here spent S$104.33 for every S$100 they sold. This bill shows where it went. Put your own month next to it.
+Q: What is the average profit margin of a restaurant in Singapore?
+A: In 2024 restaurants together spent S$104.33 for every S$100 of sales, so they were S$4.33 short. Before the wear of kitchen and furniture they kept S$0.80. Restaurant firms with sales above S$10 million kept S$3.36. The figures are from the Department of Statistics.
+Q: What is a normal food cost percentage for a restaurant?
+A: Restaurants in Singapore spent 30.6% of their sales on food, drinks and other goods in 2024. Cafes and kiosks spent 35.0%, fast food 34.0%, food courts, coffee shops and pubs 35.1% and caterers 35.5%.
+Q: How much of the sales goes to staff?
+A: 36.2% in restaurants, with the employer's CPF. Food courts, coffee shops and pubs 35.5%, cafes and kiosks 28.6%, caterers 25.8% and fast food 25.7%.
+Q: How much rent does a restaurant in Singapore pay?
+A: 11.2% of its sales on average in 2024. The average restaurant sells about S$95,600 a month, so that is about S$10,700 a month. Caterers pay 2.2%, because nobody eats at their place.
+Q: What is the profit margin of a cafe in Singapore?
+A: Cafes and kiosks were S$1.20 short of every S$100 in 2024. Before wear they kept S$3.06, almost four times as much as restaurants.
+Q: How many restaurants are there in Singapore?
+A: The figures for 2024 count 8,325 restaurants, run by 5,926 firms. Hawkers who are not registered with ACRA are not in them.
+Q: Is the owner's pay in these figures?
+A: A salary that the company pays to its owner is part of the people line. So a small company can be short on paper while its owner still takes a salary home.
+Q: Why does the ministry say 1.1%?
+A: The ministry divides total profits by total revenue, for all food businesses together. That gave 1.3% in 2019 and 1.1% in 2023. The bill on this page counts day-to-day business only and takes the wear at today's prices, so it comes out a little lower.
+
+## Singapore F&B and Business Closures 2026, Month by Month
+URL: https://tools.gantry.work/singapore-business-closures-statistics.html
+Summary: 3,199 F&B businesses closed in Singapore from January to November 2026, the most for those months since 1990. Openings and closures for every industry.
+Answer: How many businesses closed and how many opened in Singapore this year, by industry, by trade and by month. Official counts to 30 November 2026.
+Q: How many F&B businesses closed in Singapore in 2026?
+A: 3,199 from January to November 2026, according to ACRA figures published by SingStat. All of 2025 had 3,074. In the same eleven months 4,101 new F&B businesses registered.
+Q: Is 2026 a record year for F&B closures?
+A: For January to November, yes: it is the highest since the table starts in 1990. The highest full year is 2005, with 3,352. 2026 passes it if December has 154 or more closures. The December figure is due in January 2027.
+Q: How many businesses of all kinds closed in Singapore in 2026?
+A: 57,935 from January to November 2026, up 4.6% on the same months of 2025. 77,733 opened, so there were 19,798 more openings than closures.
+Q: Does a closure mean the business failed?
+A: No. It means the registration ended. The owner may have retired, let a dormant company go, or moved the work into a new company. The tables do not give a reason.
+Q: Can I use these numbers and charts?
+A: Yes. Please credit The Gantry with a link to this page, and keep the dates with the numbers. The figures come from ACRA and SingStat.
+
 ## Singapore Sole Prop vs Company Survival Statistics 2026
 URL: https://tools.gantry.work/sole-proprietorship-vs-company-survival-singapore.html
 Summary: 32% of sole proprietorships registered in Singapore in 2021 are still live, against 59% of private companies. By year and sector, 2016 to 2025.
@@ -1088,14 +1609,15 @@ A: We did not find one. SingStat publishes how many businesses of each type are 
 Q: Can I quote or reuse these numbers?
 A: Yes. Please credit The Gantry with a link to this page, and keep the date with the number.
 
-## 3 Free Make.com Templates for Small Business (With Setup)
+## 9 Free Make.com Templates for Small Business (With Setup)
 URL: https://tools.gantry.work/make-templates/
-Summary: Free Make.com templates: enquiry to Google Sheets and reply, supplier invoices saved and logged, overdue invoice reminders. Setup steps and fixes included.
+Summary: Free Make.com templates by job: file email PDFs, chase late invoices, Shopify to Xero, leads, quotes, WhatsApp. Watch each one run, then open it. With setup.
+Answer: Pick a job and watch what the template does. Six ready ones from Make's own library, and three of ours further down.
 Q: Are these templates really free?
-A: Yes. Each one is a small file that you download and open in Make. There is no form to fill in and no payment.
-Q: Does the free Make plan cover all three?
+A: Yes. The six from Make's library open in your own Make account, and our three are small files that you download and import. There is no payment. Each run uses credits, and the free plan has 1,000 a month.
+Q: Does the free Make plan cover your own three templates?
 A: The credits do. With 60 enquiries, 40 supplier invoices and 20 reminders a month, it comes to about 422 of the 1,000 free credits. The free plan keeps only 2 scenarios switched on, so run the third one by hand with Run once, or move to a paid plan when you want all three on.
-Q: Have these templates been run in a live account?
+Q: Have your own three templates been run in a live account?
 A: Not by us. We checked the files against the format that Make uses, tested the sheet formulas, and walked an example record through each step. Send your first tests to your own email address and check the result before you use real customers.
 Q: Can I use Outlook or Excel instead?
 A: Yes, but you swap the circles. Make has Microsoft 365 Email and Microsoft 365 Excel apps. Keep the same order and map the same fields.
@@ -1114,3 +1636,453 @@ Q: Is self-hosted n8n free?
 A: The Community Edition has no licence fee for your own internal business use under the n8n Sustainable Use License. You still pay for a server, and someone has to update it, back it up and fix it.
 Q: Do these prices include Singapore GST?
 A: No. They are list prices in US dollars (n8n lists euros, converted here). Singapore GST and card exchange fees are not included, so your statement can show more.
+
+## Bakery Order Form Template: Free Printable (US Letter)
+URL: https://tools.gantry.work/bakery-order-form-template.html
+Summary: Free bakery order form template. Type the order, the total and balance add up, then print on US Letter or A4. Blank PDF too. No sign-up.
+Answer: Take cake, bread and cookie orders without losing a detail. Type into the form below and the total adds itself up, or print it blank and keep a stack by the phone.
+Q: Is this bakery order form free?
+A: Yes. Type into it, print it, or download the blank PDF in US Letter or A4. There is no sign-up.
+Q: How much deposit should a bakery ask for?
+A: That is your choice. Many home bakers ask for part of the price up front for custom work, because the ingredients are bought before pickup. Write your rule on the form so it is the same for everyone.
+Q: Can I add my bakery name?
+A: Yes. Type it in the top right corner before you print.
+
+## Cake Order Form Template: Free Printable (US Letter)
+URL: https://tools.gantry.work/cake-order-form-template.html
+Summary: Free printable cake order form: size, flavor, filling, frosting, message, deposit and balance due. Type and print on US Letter or A4. No sign-up.
+Answer: Every question to ask before you bake, on one page: size, flavor, filling, frosting, the message, and the money. Use it for birthday, wedding and custom cakes.
+Q: What should be on a cake order form?
+A: Customer details, event date and time, servings, size, flavor, filling, frosting, colors, the message, allergies, price, deposit and balance due.
+Q: Can I use this for a wedding cake?
+A: Yes. Use the tiers line, add a line for delivery and set-up in the price table, and write the venue in the delivery box.
+Q: Does it work on a phone?
+A: Yes. Type into it on a phone, then use Print to save a PDF you can send to the customer.
+
+## Catering Order Form Template: Free Printable PDF
+URL: https://tools.gantry.work/catering-order-form-template.html
+Summary: Free catering order form with guest count, menu, price per guest, tax, deposit and balance. Type it, print on US Letter or A4. No sign-up.
+Answer: One page for the client, the kitchen and the driver. Type the guest count and the price per guest, and the form works out the total and what is still owed.
+Q: What should a catering order form include?
+A: Client and venue, food ready time, guest count, dietary needs, menu with price per guest, delivery, tax, deposit, balance and a signature.
+Q: How do I price catering per guest?
+A: Add your food, labor and delivery cost for the job, divide by the number of guests, then add your profit. The markup calculator on this site shows the last step.
+Q: Can I use it for drop-off catering?
+A: Yes. Leave the set-up amount at zero and write "drop-off" next to the food ready time.
+
+## Valentine Order Form Template for Florists and Bakers
+URL: https://tools.gantry.work/valentine-order-form-template.html
+Summary: Free Valentine order form for florists and bakers: recipient, delivery window, card message, deposit and balance. Print on US Letter or A4.
+Answer: February 14, 2027 is a Sunday, so many people will want delivery on Friday or Saturday. This form asks for the day, the time, the card message and the deposit in one go.
+Q: What day is Valentine's Day in 2027?
+A: Sunday, February 14, 2027.
+Q: What should a Valentine order form include?
+A: Who orders, who receives, both phone numbers, the address, the day and time window, the card message, what to do if nobody is there, and the deposit.
+Q: Can I use it for pre-orders?
+A: Yes. Print it blank for the counter, or type the order and save it as a PDF. For other days, change the title in your own copy.
+
+## Inventory Sheet Template: Free Printable (US Letter)
+URL: https://tools.gantry.work/inventory-sheet-template.html
+Summary: Free printable inventory sheet for small business. Count, reorder point and value, with the items to order marked. US Letter or A4. No sign-up.
+Answer: Count your stock on one page. Type what you have and when you want to reorder. The sheet marks what to order and adds up what your stock cost you.
+Q: Is this inventory sheet really free?
+A: Yes. Fill it in here and print it, or download the blank PDF in US Letter or A4. No sign-up.
+Q: What columns should an inventory sheet have?
+A: Item, unit, quantity on hand, reorder point, unit cost and value. Add a location at the top so you can count one shelf at a time.
+Q: What does "Order" in the last column mean?
+A: The number you have is at or below your reorder number. In the example, packing tape has 6 rolls left and the reorder number is 12.
+
+## Construction Daily Report Template: Free Printable PDF
+URL: https://tools.gantry.work/construction-daily-report-template.html
+Summary: Free construction daily report template: crew hours, work done, deliveries, delays and safety. Fill in and print on US Letter or A4. No sign-up.
+Answer: Five minutes at the end of the day. Who was on site, what got done, what held you up. When somebody asks in three months, you have it in writing.
+Q: What should a construction daily report include?
+A: Project, date, weather, crew and hours, work done with location, deliveries, equipment, delays with the reason, safety notes and a signature.
+Q: Who fills in the daily report?
+A: Usually the superintendent or the foreman, before leaving the site. One person each day, so there is one version.
+Q: Why record the weather?
+A: Because rain, heat and wind explain lost hours. If you ask for more time later, you need the days on paper.
+
+## Construction Estimate Template: Free Printable PDF
+URL: https://tools.gantry.work/construction-estimate-template.html
+Summary: Free construction estimate template with labor, materials, markup, tax and total. Fill it in, print on US Letter or A4, get it signed. No sign-up.
+Answer: List the labor and materials, add your markup, and hand over a clean estimate the client can sign. The total works itself out while you type.
+Q: What should a construction estimate include?
+A: Client and job address, a short description, labor and materials with quantities, markup, tax, total, what is not included, how long it is good for, payment steps and a signature.
+Q: Should I show the markup to the client?
+A: That is up to you. If you do not want to show it, put your markup inside the unit prices and leave the markup line at zero.
+Q: What is the difference between markup and margin?
+A: Markup is added to your cost. Margin is the part of the selling price you keep. A 15% markup gives about a 13% margin.
+
+## Work Order Form: Free Printable Template, PDF or Print
+URL: https://tools.gantry.work/work-order-template.html
+Summary: Free work order form you can fill in here: problem, tasks, parts, labor hours and total. Print it or save the template as PDF, US Letter or A4.
+Answer: This work order form puts one job on one page: what is broken, who fixes it, which parts went in and how long it took. Good for repairs, maintenance and cleaning jobs.
+Q: What is a work order?
+A: A page that asks for one job to be done and then records what was done: the problem, the place, the person, the parts, the hours and a signature.
+Q: What is the difference between a work order and an invoice?
+A: The work order is for the job. The invoice asks for the money. Copy the parts and hours from one to the other.
+Q: Can I use it for cleaning jobs?
+A: Yes. Put the rooms in the task list and leave the parts table empty.
+
+## Packing List Template and Packing Slip: Free Excel, PDF
+URL: https://tools.gantry.work/packing-list-template.html
+Summary: Free packing list template and packing slip template for goods in boxes. Fill in online and print, or take Excel, Word or a blank PDF. No sign-up.
+Answer: Here is a packing list template and packing slip template for goods in boxes, not for holiday luggage. A slip goes in the box, without prices. A list travels with a shipment and adds cartons, weights and sizes. Fill one in below and print it.
+Q: Is a packing slip the same as a packing list?
+A: People often use the two names for the same paper. When they are kept apart, the slip is the short one in the box, with items and quantities. The list describes a whole shipment, with cartons, weights and sizes.
+Q: Does a packing slip show prices?
+A: Usually not. Prices go on the invoice. Without prices, the person who opens the box does not see what was paid, which helps with gifts and orders shipped straight to a customer.
+Q: Is a packing list the same as an invoice?
+A: No. The United States trade site trade.gov says a packing list is not a substitute for a commercial invoice. The invoice states what is owed. The list states what is in each package.
+Q: Where do I put the packing slip?
+A: Inside the box, on top of the goods, or in a clear pouch on the outside. For exports, trade.gov says the packing list should be in the carton or package, and can be attached outside with a copy inside.
+Q: How do I work out the volume of cartons?
+A: Multiply length, width, height and the number of cartons. With inches, divide by 1,728 for cubic feet. With centimetres, divide by 1,000,000 for cubic metres. Two cartons of 16 x 12 x 10 inches are 2.22 cubic feet.
+Q: What is the difference between net and gross weight?
+A: Net weight is the goods alone. Gross weight is the goods plus carton and filling. In the example, net is 66 lb and gross is 73 lb.
+Q: Can I use the template in Google Sheets?
+A: Yes. Download the Excel file, put it in Google Drive and open it with Google Sheets. It has no macros. The formulas for still to come, totals and volume keep working.
+
+## Bill of Lading Template: Free BOL Form, PDF, Excel, Word
+URL: https://tools.gantry.work/bill-of-lading-template.html
+Summary: Free bill of lading template for truck loads. Fill in the BOL form online and print, or take a blank PDF, Excel or Word file. No sign-up needed.
+Answer: This bill of lading template is a straight bill of lading, short form, for a truck shipment. A bill of lading (BOL) is the carrier's receipt for your goods and the record of the deal to carry them. Fill it in below, print it, and both you and the driver sign.
+Q: Who fills in the bill of lading?
+A: Often the shipper prepares it and the driver checks and signs it. A broker or the carrier may send their own. For for-hire carriage between states or abroad, federal rules require the motor carrier to issue a receipt or bill of lading.
+Q: What is a straight bill of lading?
+A: A bill that names one consignee and is not negotiable. The carrier delivers to that consignee, and passing the paper on does not pass the right to the goods. An order bill is negotiable and can be endorsed to someone else.
+Q: What do prepaid, collect and third party mean?
+A: Prepaid: the shipper pays the freight. Collect: the consignee pays. Third party: someone else pays, for example a parent company or a broker, so write their name and address on the form.
+Q: What are NMFC and freight class?
+A: They are used to price shared truck loads, also called less than truckload. NMFC is the item number of a freight classification. Ask your carrier or broker for the right values, and leave them empty on a full truck load if they are not used.
+Q: Does the driver have to sign it?
+A: Get the signature. A signed and dated copy is your proof that the carrier took the freight, how much it was and on which day. Do not hand over goods against an unsigned paper.
+Q: Can I use this form for hazardous materials?
+A: Not on its own. Hazardous materials need shipping paper entries set by 49 CFR part 172 subpart C, such as the identification number, proper shipping name, hazard class, an emergency phone number and a shipper certification.
+Q: Is this an official bill of lading form?
+A: No. It is a plain template in our own words, not an official or industry standard form and not legal advice. Many carriers have their own form and terms, so ask yours.
+
+## Profit and Loss Statement Template: Free Excel, PDF
+URL: https://tools.gantry.work/profit-and-loss-template.html
+Summary: Free profit and loss statement template. Fill in your income statement online, print it, or take the Excel P&L template or a blank PDF. No sign-up.
+Answer: This profit and loss statement template, also called an income statement template, shows what you sold, what it cost and what stayed. Sales, less costs, leaves net profit. Fill in the example below, then print it, copy it or download it for Excel.
+Q: Is a P&L the same as an income statement?
+A: Yes. Profit and loss statement, P&L and income statement are names for the same report. It shows sales, costs and profit over a period.
+Q: What is the difference between gross profit and net profit?
+A: Gross profit is net sales less the cost of goods sold. Net profit is what is left after running costs, interest and tax too. In the example they are 96,000 and 14,400.
+Q: How often should a small business make one?
+A: Every month is a good habit, soon after the month ends. A year in one sheet then shows the seasons, and the Excel file has a sheet for that.
+Q: I sell services, not goods. What is my cost of goods sold?
+A: Put the direct cost of doing the work there, such as subcontractors or materials for a job. If you have none, leave it empty. Gross profit then equals net sales.
+Q: Is the owner's salary a cost?
+A: If a company pays a director through payroll, it is a running cost. If a sole owner takes money out of the business, it is drawings and belongs in equity, not on the P&L.
+Q: Can I use the template in Google Sheets?
+A: Yes. Download the Excel file, put it in Google Drive and open it with Google Sheets. It has no macros, and the formulas keep working.
+Q: Is anything I type sent to you?
+A: No. The figures stay in your browser and are saved on this device only. You can clear them with "Start empty".
+
+## Balance Sheet Template: Free Excel, PDF and Online
+URL: https://tools.gantry.work/balance-sheet-template.html
+Summary: Free balance sheet template that checks itself. Fill in a simple balance sheet online, print it, or take the Excel file or a blank PDF. No sign-up.
+Answer: This balance sheet template shows what your business owns, what it owes and what is left for the owner, on one date. Assets equal liabilities plus equity. Fill in the simple balance sheet below and see at once whether it balances.
+Q: What is a balance sheet in simple words?
+A: A list of what a business owns and owes on one date. The difference is the owner's share, called equity.
+Q: Why does my balance sheet not balance?
+A: Three common causes: this year's profit is missing or differs from your profit and loss statement, something was typed on one side only, or the owner's money in or out is missing. A difference that can be divided by 9 often means two digits were swapped.
+Q: What is the accounting equation?
+A: Assets = liabilities + equity. In the example, 86,000 = 40,000 + 46,000.
+Q: What is a good current ratio?
+A: Above 1 means you own more short term things than you owe within a year. The right level differs by trade, because stock can be slow to sell. Watch how yours moves over time.
+Q: Can equity be negative?
+A: Yes. It means the business owes more than it owns, often after losses or large sums taken out. Talk to an accountant soon if this happens.
+Q: Can I use the template in Google Sheets?
+A: Yes. Download the Excel file, put it in Google Drive and open it with Google Sheets. It has no macros, and the check cell keeps working.
+Q: Is anything I type sent to you?
+A: No. The figures stay in your browser and are saved on this device only. You can clear them with "Start empty".
+
+## Estimate Template: Free Word, Excel, PDF or Fill Online
+URL: https://tools.gantry.work/estimate-template.html
+Summary: Free estimate template for a job: fill it in online with labor and materials, print or save a PDF, or download Word, Excel or a blank form. No sign-up.
+Answer: This free estimate template is for trades, repair, cleaning, landscaping and freelance work. List your labor and materials, add tax, and the total is worked out. Fill it in below, print it or save a PDF, or download a Word, Excel or blank form.
+Q: Is an estimate the same as a quote?
+A: No. An estimate is a careful guess that can change. A quote is a price for a stated piece of work that you agree to keep until a date. If your price is fixed, call it a quote.
+Q: How long should an estimate be valid?
+A: Often 30 days, and shorter if material prices move fast. Write the date on the paper, not only the number of days.
+Q: Do I have to show my markup?
+A: This maker lets you choose. When hidden, the markup sits inside each material price. When shown, the customer sees cost prices and one markup line. Rules for your trade or contract may ask for more detail, so check them.
+Q: Can I charge more than the estimate?
+A: That depends on what you agreed and on local rules. The safe habit is to tell the customer before the cost goes up, write the new figure and get a yes in writing.
+Q: Should an estimate show a deposit?
+A: Say it in the payment terms, for example "30% to book the date". Ask for money only after the customer approves. Some places limit deposits for home work, so check the local rule.
+Q: Can I use the template in Google Sheets?
+A: Yes. Download the Excel file, put it in Google Drive and open it with Google Sheets. It has no macros.
+Q: What if the customer says yes?
+A: Keep the signed copy. When the work is done, press "Make it an invoice" on the maker: the lines go to the invoice maker in your browser. Check them there before you send it.
+
+## Profit Margin by Industry in Singapore 2024: Find Your Trade
+URL: https://tools.gantry.work/profit-margin-by-industry-singapore.html
+Summary: Find your trade and see what small and bigger firms in Singapore kept of every S$100 of sales in 2024. Official figures, free CSV, compare your shop.
+Answer: Profit margin by industry in Singapore, 2024: small retail firms were S$4.73 short on every S$100 of sales, while small optical and book shops kept S$5.97 . Find your trade and put your shop next to it.
+Q: What is the average profit margin of a small business in Singapore?
+A: In services, firms with sales up to S$10 million together were S$9.18 short on every S$100 of sales in 2024. Firms from S$10 to 100 million kept S$5.68 and those above S$100 million S$3.39. It is all firms added together, not the typical firm.
+Q: What is a good profit margin for a retail shop in Singapore?
+A: No official number says "good". Retail firms with sales up to S$10 million were S$4.73 short on every S$100 in 2024, and the biggest kept S$4.44. Counted the same way, with your own salary in the costs, a shop that keeps more than S$4.44 does better than the biggest firms together.
+Q: What is the wholesale profit margin in Singapore?
+A: Wholesale firms with sales up to S$10 million were S$4.79 short on every S$100 in 2024. From S$10 to 100 million they kept S$3.35, above S$100 million S$2.32. Goods are the largest cost.
+Q: Which trades keep the most?
+A: Among the smallest firms of each trade: appliance and aircon repair S$13.28, funeral services S$10.63 and optical and book shops S$5.97 out of every S$100. Among the biggest: clothing and shoe shops S$13.74, appliance and aircon repair S$12.87 and wholesalers of telecom and computers S$11.57. The size limits differ by trade.
+Q: Is this the same as net profit?
+A: No. It is sales minus day-to-day costs, with the wear of equipment counted. Interest, tax on profit and other income are not counted. So it will differ from the net profit in your accounts.
+Q: Why are so many small firms short?
+A: The tables do not say why. One thing to know: a salary that a company pays to its owner is part of the pay line. So a small company can be short while its owner still earns a living from it.
+Q: Are hawkers and factories in these figures?
+A: Factories and building firms are not in these tables. People who are not registered with ACRA, such as many hawkers and stall holders, are not in them either.
+
+## Expense Report Template: Free Excel, PDF and Word
+URL: https://tools.gantry.work/expense-report-template.html
+Summary: Free expense report template. Fill it in online, see what to pay back and which receipts are missing, then print, or take Excel, Word or a blank PDF.
+Answer: This free expense report template adds up what was spent for work and shows the amount to pay back. Company card costs and any cash advance are taken off. Missing receipts are counted. Fill it in below and print it, or take Excel, Word or a blank PDF.
+Q: What do I do when a receipt is lost?
+A: Ask the seller for a copy, or look in your email and card account. If you cannot get one, write down the date, seller, amount and business reason, add other proof such as a card statement, and tell your manager. Your company decides if it pays.
+Q: Does every cost need a receipt for US tax records?
+A: IRS Publication 463 says you must generally have receipts or similar proof. One of its exceptions is an expense, other than lodging, of less than $75. Your company rule can be stricter. The source link is below.
+Q: How long should receipts be kept?
+A: The IRS says to keep records that support a tax return until the period of limitations for it ends. That is often 3 years, and longer in some cases, such as 6 or 7 years. It says at least 4 years for employment tax records. Outside the United States, ask your tax office.
+Q: How soon should an employee send in expenses?
+A: Your company sets the date. For US accountable plans, IRS Publication 463 treats it as reasonable to account for an expense within 60 days and to return extra money within 120 days.
+Q: What is the difference between an expense report and an invoice?
+A: An expense report goes from a person to their company and asks to be paid back. An invoice goes from a business to a customer and asks to be paid for goods or work.
+Q: What is a per diem?
+A: A per diem is a fixed daily allowance for a trip instead of adding up each receipt, and the US General Services Administration publishes the rates for official government travel on gsa.gov.
+Q: Do company card costs go on an expense report?
+A: Yes, so that they are checked and recorded. They are not paid back to you, because the company has already paid them.
+Q: Can I use the template in Google Sheets?
+A: Yes. Download the Excel file, put it in Google Drive and open it with Google Sheets. It has no macros. The totals, drop-down lists and monthly summary keep working.
+
+## Mileage Log Template 2027: Free Excel, PDF, Online
+URL: https://tools.gantry.work/mileage-log-template.html
+Summary: Free mileage log template for 2027 at 76.5 cents a mile. Log trips online and print, or take Excel, Word or a blank PDF. 2026 rates too. No sign-up.
+Answer: This free mileage log template is ready for 2027, with the IRS business rate of 76.5 cents a mile. Type each trip: date, where, why and the miles. You get business miles, the amount, and tolls and parking apart. A template and calculation aid, not tax advice.
+Q: What is the 2027 mileage rate?
+A: For business use it is 76.5 cents a mile from January 1, 2027. The IRS announced it on December 28, 2026 in IR-2026-155 and Notice 2027-2.
+Q: What is the mileage rate for 2026?
+A: 2026 has two business rates: 72.5 cents a mile from January 1 to June 30, and 76 cents a mile from July 1 to December 31. Keep the two halves apart when you add up.
+Q: Is a mileage log on a phone enough?
+A: Publication 463 says a record prepared on a computer is considered adequate. It does not name phones. What counts is what the record shows and when you wrote it. The draft on this page stays in one browser, so keep a saved copy too.
+Q: Do I need odometer readings?
+A: Publication 463 asks for the miles of each business use and the total miles for the year. Its sample log has odometer columns. Readings at the start and end of the year are a simple way to show the total.
+Q: How often must I write trips down?
+A: At or near the time of the trip. Publication 463 says a log kept weekly, that accounts for use during that week, is timely.
+Q: How long should I keep the log?
+A: Generally 3 years from the date you file the return that claims the deduction. Publication 463 adds that records of business use of a car are kept for each year of its recovery period.
+Q: Can I deduct my commute?
+A: No. Driving between home and your main or regular place of work is commuting, however far it is, even if you work on the way. Home office and temporary work sites have their own rules in Publication 463.
+Q: Can my employer pay less than the IRS rate?
+A: The IRS calls the standard rate optional, and Publication 463 speaks of reimbursements that are more or less than it. The IRS pages we read do not say an employer must pay it. Your contract or state law may say more. This page did not check them.
+
+## IRS Mileage Rate 2027: 76.5 Cents a Mile + Calculator
+URL: https://tools.gantry.work/irs-mileage-rate-2027.html
+Summary: The IRS mileage rate for 2027 is 76.5 cents a mile for business. See medical, moving and charity rates, all years since 2011, and a free calculator.
+Answer: From January 1, 2027 the IRS mileage rate is 76.5 cents a mile for business, 22.5 cents for medical and for the moving groups it names, and 14 cents for charity.
+Q: What is the IRS mileage rate for 2027?
+A: For business use it is 76.5 cents a mile from January 1, 2027. Medical and moving are 22.5 cents and charity is 14 cents. The IRS announced it on December 28, 2026.
+Q: What is the mileage rate for 2026?
+A: 2026 has two business rates: 72.5 cents a mile from January 1 to June 30 and 76 cents from July 1 to December 31. Medical and moving were 20.5 and then 23.5 cents. Charity was 14 cents all year.
+Q: Which rate applies to a December 2026 trip paid back in January 2027?
+A: Use the date of the trip: 76 cents. Notice 2027-2 applies to costs paid or incurred on or after January 1, 2027, and a December drive is a 2026 cost. Your employer's policy decides what it really pays.
+Q: Does my employer have to pay 76.5 cents a mile?
+A: The IRS calls the standard rate optional, and Publication 463 speaks of reimbursements that are more or less than it. The IRS pages we read do not say an employer must pay it. Your contract or state law may say more. This page did not check them.
+Q: Does the mileage rate include gas?
+A: Yes. If you use the standard rate for your business car, you cannot also deduct gasoline, oil, repairs, insurance, registration fees, depreciation or lease payments. Business parking and tolls are extra.
+Q: Does the rate apply to electric cars?
+A: Yes. The IRS says the 2027 rates apply to fully electric and hybrid automobiles, as well as gasoline and diesel vehicles.
+Q: Can employees deduct miles their employer did not pay?
+A: Mostly not. Notice 2027-2 names exceptions, such as members of a reserve component of the Armed Forces, fee-basis state or local officials, certain performing artists and eligible educators.
+Q: Can the IRS change the rate during 2027?
+A: It can. It raised the rates from July 1, 2026, and it did the same in 2022 and 2011. Check the IRS page if you read this later in the year.
+
+## Gross Margin Calculator: GP % and Cost of Goods Sold
+URL: https://tools.gantry.work/gross-margin-calculator.html
+Summary: Type sales and cost of goods sold and see gross profit, gross margin and markup at once. Find the price for your GP %, and which products earn most.
+Answer: This gross margin calculator takes sales minus cost of goods sold (your gross profit, or GP) and divides it by sales. Sell $10,000, pay $6,200 for the goods, and your margin is 38%. Type your own numbers.
+Q: How do I calculate gross margin?
+A: Take your sales, subtract the cost of goods sold, then divide by sales. $10,000 of sales with $6,200 of cost leaves $3,800, and $3,800 / $10,000 is 38%.
+Q: What is the difference between gross profit and gross margin?
+A: Gross profit is an amount of money. Gross margin is that money as a share of sales. Here the gross profit is $3,800 and the gross margin is 38%.
+Q: What does GP mean?
+A: GP means gross profit. Pubs, restaurants and shops often say "our GP is 70" and mean a gross profit of 70% of the price before tax.
+Q: How do I calculate cost of goods sold?
+A: Opening stock plus purchases plus freight in, minus closing stock. Count stock at cost, not at selling price.
+Q: Do I include sales tax or VAT?
+A: No. Take the tax out of sales and prices first. The tax is collected for the government. If you can claim back the tax on your purchases, take it out of costs too.
+Q: Do wages belong in cost of goods sold?
+A: It depends on how your accounts are set up. Many shops and pubs count only the goods. Factories often count the workers who make the product. Pick one way and keep it, so that months compare. Ask your accountant which way your accounts use.
+Q: Can gross margin be over 100%?
+A: No. At 100% the goods cost you nothing. A markup can be over 100%: buy at $2, sell at $5, and the markup is 150% while the margin is 60%.
+Q: What is a good gross margin?
+A: There is no one number. It depends on the trade and on your rent and wages. Compare your own months, and compare with firms in your trade. For Singapore, the profit margin by industry page on this site shows official figures.
+
+## Work Schedule Template: Free Weekly Schedule Maker
+URL: https://tools.gantry.work/work-schedule-template.html
+Summary: Free work schedule template for a weekly employee schedule. Type shifts, see hours and pay, then print it, copy it to the group chat or take Excel.
+Answer: This free weekly schedule template fills in on your screen. Type shifts like 9-5: it adds up hours and pay, counts people on each day and shows the gaps. Then print one page, copy it for the group chat, or take it as Excel.
+Q: How far ahead should I post the schedule?
+A: Two weeks ahead is a good habit: people can plan childcare, classes and rides, and swaps happen early. Some US cities and states have advance notice rules. Oregon asks large employers (500 or more employees worldwide) in retail, hospitality and food service for a written schedule at least 14 calendar days ahead, and New York City asks fast food employers for 14 days. Check the rules where you are.
+Q: Is the work schedule template free?
+A: Yes. No sign-up, no email, no watermark. The page, the Excel file, the Word file and the blank PDFs are all free.
+Q: How do I use it in Google Sheets?
+A: Download the Excel file. Open sheets.new, choose File, Import, Upload, and drop the file in. The formulas that count hours work the same there.
+Q: How do I enter a night shift?
+A: Type it on the day it starts, for example 10p-6a or 22:00-06:00. The page knows that it ends the next morning, and counts all of its hours on the start day.
+Q: Are breaks taken off the hours?
+A: As set here: 30 unpaid minutes on every shift longer than 6 hours. Change the number, or switch it off if your breaks are paid. It is a setting, not a legal rule.
+Q: Is the pay total what I will really pay?
+A: No. It is plain hours x pay per hour. Overtime rates, tips, taxes and other items are not in it. Use it to see what a week costs before you post it.
+Q: Can I make a schedule for more than 15 people?
+A: This page takes 15, so that the print stays on one page. For a bigger team make one schedule per group, such as kitchen and floor.
+Q: Where do the names I type go?
+A: Nowhere. The schedule is kept in your browser on this device. The Excel file and the CSV are made in your browser too.
+
+## Inventory Turnover Ratio: Formula and Free Calculator
+URL: https://tools.gantry.work/inventory-turnover-ratio.html
+Summary: Free inventory turnover ratio calculator with the formula: turns per year, days your stock lasts, money a faster pace would free, and an Excel file.
+Answer: The inventory turnover ratio is how many times a year you sell and replace your stock: cost of goods sold divided by average inventory at cost. Days in stock is 365 divided by that ratio. Type three numbers below.
+Q: What is a good inventory turnover ratio?
+A: There is no one good number. Fresh food has to move in days, furniture can sit for months. First compare with your own ratio one year ago, with the same products. Then look at the US Census table above, which shows stock against monthly sales for a few kinds of business.
+Q: Do I use cost of goods sold or sales?
+A: Cost of goods sold. Stock is recorded at what you paid, so the top of the sum must be at cost too. With sales, the ratio looks higher than it is: with a 40% gross margin it looks 1.67 times too high.
+Q: How do I find cost of goods sold?
+A: Look at the line with that name in your profit and loss. Or add it up: stock at the start, plus what you bought, minus stock at the end, all at cost.
+Q: What is days inventory outstanding?
+A: It is the average number of days your stock waits before it is sold. It is also called days in inventory or days sales of inventory. For a full year it is 365 divided by the turnover ratio.
+Q: Can the turnover ratio be too high?
+A: Yes. A very high ratio can mean you keep too little, run out, and lose sales or pay for rush orders. Check how often you were out of stock before you push it higher.
+Q: My sales change a lot with the season. What then?
+A: Two numbers, start and end, can mislead. Add the stock at the end of each month to the stock at the start, and divide by the number of figures. For a year that is 13 figures. The By month sheet in the Excel file does this.
+Q: Is stock turnover the same as inventory turnover?
+A: Yes. Stock turn, stock turnover and inventory turns are other names for the same ratio.
+
+## Federal Holidays 2027: Dates, Banks, Mail and Calendar
+URL: https://tools.gantry.work/federal-holidays-2027.html
+Summary: All 11 federal holidays in 2027 with observed dates, the days banks and mail stay open, business days by month, paydays and a free calendar file.
+Answer: There are 11 federal holidays in 2027, and three are observed on another day: Juneteenth on Friday, June 18, Independence Day on Monday, July 5, and Christmas on Friday, December 24. Federal offices also close on Friday, December 31, for New Year's Day 2028.
+Q: Is Christmas Eve 2027 a federal holiday?
+A: Yes, but as Christmas Day. December 25, 2027 is a Saturday, so federal offices are closed on Friday, December 24. Christmas Eve on its own is not on the OPM list. Federal Reserve Banks are open that day, and the NYSE is closed.
+Q: On which day is Juneteenth observed in 2027?
+A: Federal offices observe it on Friday, June 18, because June 19 is a Saturday.
+Q: Are banks open on Friday, June 18, 2027?
+A: Federal Reserve Banks are open on June 18. The Board of Governors in Washington is closed. Check your own bank for its branch hours.
+Q: What about New Year's Day 2028?
+A: January 1, 2028 is a Saturday. Federal offices close on Friday, December 31, 2027. Federal Reserve Banks are open that day, and so is the NYSE.
+Q: Is Good Friday a federal holiday?
+A: No. It is not on the OPM list. The New York Stock Exchange is closed on Good Friday, March 26, 2027.
+Q: How many business days are in 2027?
+A: For federal offices there are 249: 261 weekdays minus 12 days off. Federal Reserve Banks have 252. Your own company may count differently.
+Q: Is the day after Thanksgiving a federal holiday?
+A: No. Friday, November 26, 2027 is not on the OPM list. The NYSE closes early that day, at 1:00 p.m. Eastern.
+Q: Is there an Inauguration Day holiday in 2027?
+A: No. It comes every fourth year. The next one is January 20, 2029, a Saturday, and it applies to federal employees in the Washington, DC area.
+
+## Business Days Calculator: Days Between Dates and Due Dates
+URL: https://tools.gantry.work/business-days-calculator.html
+Summary: Count business days between two dates, or add 10 or 30 business days to a date. US, UK and Singapore holidays, your own days off, and a free Excel file.
+Answer: This business days calculator counts the working days between two dates , or finds the date 10, 30 or 90 business days later. Weekends and public holidays for the United States, the UK or Singapore are left out.
+Q: Is Saturday a business day?
+A: In most offices, no. The usual business week is Monday to Friday. Some shops, warehouses and contracts count Saturday. Then choose "Sunday only" as the weekend.
+Q: Does the first day count?
+A: Usually not. "Within 10 business days of 4 January" normally starts counting on the next day. Some contracts count the first day. Turn on "Count the first day too" for those, and read the wording of your contract or rule.
+Q: How many business days are there in 2027?
+A: With Saturday and Sunday off: 249 in the United States with federal holidays, 253 in England and Wales, and 253 in Singapore. Before any holidays, 2027 has 261 weekdays.
+Q: What if a holiday falls on a Saturday?
+A: It depends on the country. For most US federal employees the Friday before is the holiday. The UK list gives a substitute weekday. The Singapore list gives no extra Monday for a Saturday holiday; ask your employer about a day off or pay.
+Q: What is the difference between business days and calendar days?
+A: Calendar days are all days, weekends and holidays too. Business days leave those out. 10 business days are about two weeks on the calendar, or more when a holiday is inside.
+Q: Do banks and private companies use the same holidays?
+A: Not always. The US list here is the federal one. Your company, your bank or your state may close on other days. Add them under "My own days off", or choose no holidays and type your own.
+Q: Is net 30 counted in business days?
+A: Net 30 normally means 30 calendar days from the invoice date. Only count business days if the invoice or the contract says so.
+Q: How do I count days between two dates by hand?
+A: Count all days after the start date up to the end date. Then take away the weekend days and the holidays that fall on weekdays. What is left are the business days.
+
+## Vacation Request Form and Time Off Request Form: Free PDF
+URL: https://tools.gantry.work/time-off-request-form.html
+Summary: Free time off request form and vacation request form. Fill it in online with days counted for you, then print, copy as a message, or take PDF or Excel.
+Answer: This free vacation request form and time off request form counts your working days and the date you are back. Fill it in, then print it or copy it as a message. Your manager gets a place to answer. Also as a fillable PDF, Word and an Excel tracker.
+Q: How do I ask for time off?
+A: Ask early and in writing. Give the kind of leave, the first and last day, the date you are back and who covers your work. Use the form above, or copy the message into email or chat, and keep the answer.
+Q: Can an employer refuse a vacation request?
+A: It depends on where you work. In the United Kingdom, GOV.UK says an employer can refuse a request but must give as much notice as the amount of leave asked for plus 1 day, and cannot refuse to let workers take the leave at all. In California, the state labor office says an employer may control when vacation is taken and how much at one time. Contracts and other places differ, and this page does not give their rules.
+Q: Do I have to say why I am sick?
+A: For planning, your manager mostly needs to know that you are away and when you expect to be back. Keep medical details off a form that others can read. Your company may ask for a doctor's note, so check its rule.
+Q: How far ahead should I ask for vacation?
+A: Follow your company rule. With no rule, ask as soon as you know the dates, and earlier for school holidays and the end of the year.
+Q: Do weekends and public holidays count as days off?
+A: This form counts only the working days you choose. It does not take off public holidays, because they differ by company and place. If one falls in your dates, type the right number of days.
+Q: Can I keep a time off tracker in Excel or Google Sheets?
+A: Yes. Download the tracker above. It has 300 request rows, the days left for 30 people and a week by week view of who is away. It has no macros.
+Q: What if nobody answers my request?
+A: Ask again in writing, with the date of your first request. No answer is not a yes, so wait before you pay for anything you cannot cancel.
+
+## Hourly to Salary Calculator and Salary to Hourly Calculator
+URL: https://tools.gantry.work/hourly-to-salary-calculator.html
+Summary: Turn pay per hour into a salary per year, month or two weeks, or a salary into pay per hour. Compare two job offers and see what a raise costs a year.
+Answer: This hourly to salary calculator multiplies your pay per hour by the hours a week and the paid weeks a year : $25 x 40 x 52 = $52,000 a year, before tax. Turn it round to get pay per hour from a salary.
+Q: How do I turn an hourly rate into a yearly salary?
+A: Multiply the pay per hour by the hours a week, then by the paid weeks a year. $25 x 40 x 52 = $52,000.
+Q: How do I turn a salary into an hourly rate?
+A: Divide the salary by the hours a week times the paid weeks. $52,000 / (40 x 52) = $25. With a monthly salary, multiply by 12 first.
+Q: Is the result before or after tax?
+A: Before tax. This page does not work out tax or other deductions, so the amount that reaches your bank is lower.
+Q: How do paid holidays and vacation count?
+A: If the days off are paid, keep 52 weeks. If they are not paid, take those weeks off. $25 x 40 x 50 = $50,000.
+Q: Is every two weeks the same as twice a month?
+A: No. Every two weeks is 26 pays a year, twice a month is 24. On $52,000 that is $2,000 against $2,166.67.
+Q: Why is a month more than four weeks of pay?
+A: A year has 52 weeks and 12 months, so a month is about 4.33 weeks. At $25 and 40 hours, four weeks are $4,000, and an average month is $4,333.33.
+Q: Can a higher salary pay less per hour?
+A: Yes. In the example above, the salary of $60,000 pays more in a year than $56,160, but less for each hour, because the week is longer.
+Q: Does a salaried person get overtime pay?
+A: It depends on the job and the place. This page does not decide that. The overtime calculator states the rules it has read, with their sources.
+
+## Hours Calculator: Work Hours Between Two Times
+URL: https://tools.gantry.work/hours-calculator.html
+Summary: Type start, end and break to get hours and minutes plus decimal hours, even over midnight. Add up several days or times. Free and quick on your phone.
+Answer: This work hours calculator takes the end time minus the start time, minus your break . 8:30 am to 5:00 pm with 30 minutes off is 8 hours, or 8.00 in decimal. Type your own times: the answer changes as you type, and a shift over midnight works by itself.
+Q: How do I count hours over midnight?
+A: If the end time is earlier than the start time, it is on the next day. Count to midnight, then add the rest: 10:00 pm to midnight is 2 hours, midnight to 6:00 am is 6 hours, together 8 h. The calculator does this by itself.
+Q: What is 7 hours 45 minutes in decimal?
+A: 7.75 hours. Divide the minutes by 60 and add the hours: 45 / 60 = 0.75.
+Q: How do I take off lunch?
+A: Type the break in minutes. It comes off the time between start and end: 8:00 am to 5:00 pm is 9 hours, minus 60 minutes is 8 h.
+Q: How many hours is 9 to 5?
+A: 9:00 am to 5:00 pm is 8 h, or 40 hours for 5 days. With a 30 minute lunch that comes off, it is 7 h 30 min a day and 37 h 30 min for 5 days.
+Q: Is 8.30 the same as 8:30?
+A: No. 8.30 hours is 8 hours and 0.30 of an hour, so 8 h 18 min. 8:30 is 8 and a half hours, or 8.50. In the start and end fields above, 8.30 is read as the clock time 8:30.
+Q: How do I add up hours and minutes?
+A: Add the hours and the minutes apart, then turn every 60 minutes into 1 hour. 7:45 + 7:45 = 14 hours 90 minutes = 15 h 30 min.
+Q: Why does my Excel total show a small number?
+A: The format h:mm starts again at zero after 24 hours, so 27:15 shows as 3:15. Give the total cell the format [h]:mm.
+Q: Does rounding change my hours?
+A: It can. With rounding to the nearest 15 minutes, 8:07 am counts as 8:00 am and 8:08 am counts as 8:15 am. Leave rounding on None to count every minute.
+
+## Percentage Calculator: Percent of a Number, Off, Change
+URL: https://tools.gantry.work/percentage-calculator.html
+Summary: Free percentage calculator that answers while you type: percent of a number, percent off, change, tax, tip, margin and commission, with each sum shown.
+Answer: This percentage calculator answers while you type. For example, 15% of 240 is 36 , because 15 / 100 x 240 = 36. Percent off, change, tax and tip too.
+Q: How do I calculate a percentage of a number?
+A: Divide the percent by 100, then multiply by the number. 15 / 100 x 240 = 36.
+Q: How do I find what percent one number is of another?
+A: Divide the part by the whole, then multiply by 100. 36 / 240 x 100 = 15%.
+Q: How do I work out a percent off a price?
+A: Multiply the price by 100 minus the percent, then divide by 100. 20% off 80 is 80 x 80 / 100 = 64.
+Q: Is 20% off and then 10% off the same as 30% off?
+A: No. It is 28% off. The second discount is taken from the lower price: 80 becomes 64, then 57.60.
+Q: How do I take sales tax or VAT out of a price?
+A: Divide the price by 1 plus the rate. With an example rate of 8%, 108 / 1.08 = 100 before tax, and 8 is tax.
+Q: What is the difference between margin and markup?
+A: Margin is the profit as a share of the selling price. Markup is the profit as a share of the cost. Cost 60 and price 100 is a 40% margin and a 66.67% markup.
+Q: Can a percentage be more than 100?
+A: Yes. 300 is 150% of 200. A rise of 100% means double.
+Q: What if the old number is 0?
+A: Then a change in percent has no meaning, because you cannot divide by 0. Give the two numbers instead.
