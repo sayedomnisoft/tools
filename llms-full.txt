@@ -2105,3 +2105,62 @@ Q: When is the first payday of 2027?
 A: It depends on your cycle. A Friday payroll: January 1 or January 8. Semimonthly on the 15th and last day: Friday, January 15. Monthly on the last business day: Friday, January 29.
 Q: When are W-2 forms due?
 A: For 2026 wages: Monday, February 1, 2027, because January 31 is a Sunday. Give employees their copies and file with the Social Security Administration by that day.
+
+## Pay Raise Calculator: Percent, Hourly and Salary Increase
+URL: https://tools.gantry.work/pay-raise-calculator.html
+Summary: See what a pay raise adds per year and per paycheck. Type a percent, an amount or your new pay. Hourly or salary, before taxes, with ready raise tables.
+Answer: To work out a pay raise, multiply your pay by the percent and add it on. Example: $20.00 an hour with a 3 percent raise is $20.00 x 1.03 = $20.60. At 40 hours a week and 52 weeks, that adds $1,248 a year before taxes.
+Q: How do I calculate a 3 percent raise?
+A: Multiply your pay by 1.03. $20.00 x 1.03 = $20.60 an hour. On a salary of $50,000 it is $50,000 x 1.03 = $51,500, which is $1,500 more a year before taxes.
+Q: How much is a $1 an hour raise per year?
+A: At 40 hours a week and 52 weeks, $1 more an hour is $1 x 2,080 = $2,080 a year before taxes. At 30 hours it is $1,560, and at 20 hours $1,040.
+Q: How do I find the percent of my raise?
+A: Take the new pay minus the old pay, divide by the old pay, and multiply by 100. From $22.00 to $23.00: $1 / $22 x 100 = 4.55%.
+Q: How much is a 5 percent raise on $50,000?
+A: $2,500 a year, so the new salary is $52,500 before taxes. With pay every two weeks, a paycheck goes from $1,923.08 to $2,019.23.
+Q: How do I work out what a raise adds to each paycheck?
+A: Work out the new and the old pay for one paycheck and take the difference. A year has 52 weekly, 26 two-week, 24 twice-a-month or 12 monthly paychecks. With unpaid weeks, use the paid weeks.
+Q: Does a raise compound?
+A: Yes, when the next raise is a percent of the new pay. Two raises of 3% on $20.00: first $20.60, then $21.22 an hour. Together that is 6.09%, not 6%.
+Q: Is a raise taxed more?
+A: US federal income tax uses brackets. Only the part of your taxable income above a bracket limit is taxed at the higher rate, not all of it. State tax, credits and benefits tied to income can work in other ways.
+
+## Cash Flow Statement Template: Free Excel, PDF and Online
+URL: https://tools.gantry.work/cash-flow-statement-template.html
+Summary: Free cash flow statement template. Fill it in online by the indirect or direct method, print it, or take the Excel file with a 12-month forecast.
+Answer: A cash flow statement template, also called a statement of cash flows, shows where your money came from and where it went in a period. It has three parts: operating, investing and financing activities. Fill in the example below, then print it or take the Excel file.
+Q: What are the three parts of a cash flow statement?
+A: Operating activities are the money from the day to day business. Investing activities are money spent on, or received from, equipment and other things that last for years. Financing activities are loans and money from or to the owner.
+Q: What is the difference between the direct and the indirect method?
+A: Only the operating part differs. The direct method lists money received and paid. The indirect method starts with net profit and adjusts it. Filled from the same books, both give the same figure.
+Q: Is depreciation cash?
+A: No. Depreciation spreads the price of equipment over the years you use it. The money left when you bought the equipment. That is why the indirect method adds it back to profit.
+Q: How do I calculate free cash flow?
+A: Take cash from operating activities and subtract the money spent on equipment. In the example it is 16,300 minus 0, which is 16,300.
+Q: Is a cash flow statement the same as a cash flow forecast?
+A: No. A statement shows what happened in a past period. A forecast shows what you expect to receive and pay in the coming months, so you can see a shortage early. The Excel file has both.
+Q: Why does my closing cash not match my bank balance?
+A: A line is missing or has the wrong direction. Check loan repayments, money the owner took out, new equipment and unpaid tax. Also check that the opening cash is the bank balance on the first day of the period.
+Q: Does a small company in Singapore need a cash flow statement?
+A: Under the Singapore Financial Reporting Standard for Small Entities, a complete set of financial statements includes a statement of cash flows. The standard allows the direct or the indirect method. Which standard your company uses and what it must file are separate questions, so ask your accountant.
+Q: Is anything I type sent to you?
+A: No. The figures stay in your browser and are saved on this device only. You can clear them with "Start empty".
+
+## SOP Template: Free Word and Excel, with 5 Examples
+URL: https://tools.gantry.work/sop-template.html
+Summary: Free SOP template in Word and Excel, an online maker and five filled examples. Write the steps, print or save as PDF today. No sign-up, no email.
+Answer: An SOP template helps you write down how one job is done, the same way every time. A standard operating procedure needs a title and number, a purpose, who does it and when, what you need, numbered steps with a check for each, what to do if something goes wrong, and a change history.
+Q: What are the parts of an SOP?
+A: Title, SOP number, version and start date, who wrote and approved it, purpose, who does the job and when, what is needed, numbered steps, what to do if something goes wrong, who to call, and a change history.
+Q: How long should an SOP be?
+A: As short as the job allows. One or two pages is a good aim. If you need more than about 15 steps, look for a natural break and make two procedures.
+Q: Who should write an SOP?
+A: The person who does the job well, together with the person who is responsible for it. One knows how it really works. The other can approve it and keep it current.
+Q: How often should an SOP be reviewed?
+A: Put a date on it, for example in six or twelve months. Look at it sooner when the tools, the supplier or the team change, or after a mistake that the SOP should have stopped.
+Q: What is the difference between an SOP and a work instruction?
+A: An SOP covers a whole job and who does it. A work instruction zooms in on one task inside that job and shows exactly how to do it.
+Q: Can I write an SOP in Excel?
+A: Yes. Excel works well when people tick the steps each time, such as opening or closing. Word is easier to read when the steps need more explanation. Both files on this page are free.
+Q: Do I need ISO 9001 to write an SOP?
+A: No. Any business can write and use an SOP without a certificate. If you want to be certified, or a customer asks for it, read that standard and ask the certification body which documents it expects.

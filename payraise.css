@@ -1,0 +1,88 @@
+/* Pay raise calculator (29 Dec 2026). Loaded after jan2027.css, cpfxl.css and discount.css. HTML comes from build_payraise.py */
+.pr [hidden] { display: none !important; }
+.pr .card > h1 { max-width: none; }
+.pr h1 span { display: block; margin-top: 8px; font: 650 21px/1.3 var(--font); letter-spacing: -.02em; color: var(--blue); }
+.pr-tool { margin-top: 22px; border: 1px solid #c4cade; border-radius: 20px; background: #fff; box-shadow: 0 30px 54px -40px rgba(20, 27, 61, .7); overflow: hidden; scroll-margin-top: 74px; }
+.pr-g { display: grid; grid-template-columns: minmax(0, 350px) minmax(0, 1fr); }
+.pr-l { padding: 24px 24px 24px; background: #fdf6cc; border-right: 1px solid #ece2a8; }
+.pr-r { padding: 22px 28px 20px; min-width: 0; }
+.pr-f { min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.pr .pr-f.off { display: none; }
+.pr-f label, .pr .pr-lab { display: block; margin: 0 0 5px; max-width: none; font: 650 14.5px/1.3 var(--font); letter-spacing: -.01em; color: var(--ink); }
+.pr .pr-f input, .pr .pr-f select { width: 100%; min-width: 0; height: 50px; margin: 0; padding: 0 11px; border: 1.5px solid #aab1c8; border-radius: 11px; background-color: #fff; color: var(--ink); font: 800 20px/1 var(--font); letter-spacing: -.03em; }
+.pr .pr-f select { font-size: 16px; font-weight: 700; letter-spacing: -.015em; padding: 0 6px; }
+.pr .pr-f input:focus, .pr .pr-f select:focus, .pr select:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31, 63, 191, .22); }
+.pr .pr-f input::placeholder { color: #8a91a8; font-weight: 500; font-size: 16px; }
+.pr button:focus-visible, .pr summary:focus-visible, .pr-tw:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.pr-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+.pr-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.pr .pr-lab { margin-top: 14px; }
+.pr-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 13px; background: #fff; border: 1px solid #e3d98f; }
+.pr-seg button { min-height: 44px; margin: 0; padding: 2px 4px; border: 0; border-radius: 10px; background: none; color: var(--ink-2); font: 700 15.5px/1.2 var(--font); cursor: pointer; }
+.pr-seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.pr .pr-k { margin: 0; max-width: none; font: 650 14.5px/1.3 var(--font); color: var(--ink-3); }
+.pr-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; }
+.pr-top > div { min-width: 0; padding: 12px 16px 12px; border-radius: 14px; background: #f1f3f9; } .pr-top > div.pr-y { background: #ffe45c; } .pr .pr-y .pr-k { color: var(--ink); }
+.pr-big { display: block; margin-top: 4px; font: 900 56px/1.1 var(--font); letter-spacing: -.055em; color: var(--ink); white-space: nowrap; }
+.pr-mid { display: block; margin-top: 4px; font: 850 38px/1.6 var(--font); letter-spacing: -.045em; color: var(--ink); white-space: nowrap; }
+.pr-big.long { font-size: 38px; line-height: 1.62; } .pr-mid.long { font-size: 27px; line-height: 2.26; }
+.pr-big.xl { font-size: 24px; line-height: 1.3; } .pr-mid.xl { font-size: 20px; line-height: 1.4; }
+.pr-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin: 10px 0 6px; }
+.pr .pr-say { margin: 0; max-width: none; font: 600 16.5px/1.45 var(--font); color: var(--ink-2); overflow-wrap: anywhere; min-width: 0; }
+.pr-pc { display: flex; align-items: center; gap: 8px; } .pr .pr-pc label { margin: 0; font: 650 14px/1.3 var(--font); color: var(--ink-3); }
+.pr .pr-pc select, .pr .pr-cur select { height: 44px; margin: 0; padding: 0 30px 0 10px; border: 1.5px solid #aab1c8; border-radius: 10px; background-color: #fff; font: 700 15px/1 var(--font); color: var(--ink); width: auto; }
+.pr .pr-err { margin: 0; max-width: none; font: 650 16px/1.45 var(--font); color: var(--red); }
+.pr-vs { width: 100%; border-collapse: collapse; table-layout: fixed; } .pr-vs th, .pr-vs td { padding: 8px 0 8px 6px; border-bottom: 1px solid var(--rule); text-align: right; overflow-wrap: anywhere; font: 600 17px/1.3 var(--font); letter-spacing: -.02em; color: var(--ink-2); }
+.pr-vs thead th { border-bottom: 2px solid var(--ink); font: 700 13.5px/1.3 var(--font); letter-spacing: 0; color: var(--ink-3); } .pr-vs th:first-child { width: 27%; padding-left: 0; text-align: left; font-size: 14.5px; } .pr-vs td.d { font-weight: 850; color: var(--green, #1f7a4d); }
+.pr .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pr-ft { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 13px 20px 14px; border-top: 1px solid var(--rule); } .pr .pr-ft p { margin: 0 0 0 auto; max-width: 52ch; font: 500 13.5px/1.4 var(--font); color: var(--ink-3); }
+.pr-cur { display: flex; align-items: center; gap: 8px; } .pr .pr-cur label { margin: 0; font: 650 15px/1.3 var(--font); color: var(--ink); }
+.pr .pr-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin: 18px 0 0; max-width: none; } .pr-jump a { display: inline-flex; align-items: center; min-height: 44px; font: 650 15px/1.2 var(--font); color: var(--blue); }
+.pr-tw { max-width: 100%; overflow-x: auto; border: 1px solid var(--rule); border-radius: 14px; background: #fff; }
+.pr-t { width: 100%; border-collapse: collapse; } .pr-t th, .pr-t td { padding: 10px 14px; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: top; font: 550 16px/1.35 var(--font); color: var(--ink-2); overflow-wrap: anywhere; }
+.pr-t thead th { background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; vertical-align: bottom; } .pr-t tbody th { font-weight: 800; color: var(--ink); text-align: left; } .pr-t thead th:first-child { text-align: left; }
+.pr-t td b { color: var(--ink); font-weight: 850; } .pr-t tbody tr:nth-child(even) > * { background: #f6f7fb; } .pr-t tbody tr:last-child > * { border-bottom: 0; }
+.pr-t small { display: block; margin-top: 2px; font: 550 13px/1.3 var(--font); color: var(--ink-3); }
+.pr-box { padding: 22px 24px; border: 1px solid var(--rule); border-radius: 18px; background: #fff; }
+.pr-box > p:last-child { margin-bottom: 0; }
+.pr-box .pr-say { margin: 10px 0; } .pr .pr-say.big { padding: 13px 16px; border-radius: 13px; background: #fbf1b0; font: 500 18px/1.5 var(--serif); color: var(--ink); }
+.pr-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; } .pr-nums.four { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 0; }
+.pr-nums div { min-width: 0; padding: 10px 13px 11px; border-radius: 13px; background: #f1f3f9; } .pr-nums div.y { background: #ffe45c; }
+.pr-nums span { display: block; font: 650 13.5px/1.3 var(--font); color: var(--ink-2); } .pr-nums b { display: block; margin-top: 3px; font: 850 22px/1.15 var(--font); letter-spacing: -.035em; color: var(--ink); overflow-wrap: anywhere; }
+.pr-msgs, .pr-fxs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .pr-fxs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pr-msg, .pr-fxs article { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 16px 18px; border: 1px solid var(--rule); border-radius: 16px; background: #fff; }
+.pr-msg h3, .pr-fxs h3 { margin: 0 0 8px; font: 750 18px/1.3 var(--font); letter-spacing: -.02em; color: var(--ink); }
+.pr-msg pre { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 16.5px/1.55 var(--serif); color: var(--ink-2); flex: 1; }
+.pr .pr-fxs p { margin: 0 0 8px; max-width: none; font: 600 16px/1.45 var(--font); color: var(--ink); } .pr .pr-fxs p.ex { padding: 8px 11px; border-radius: 10px; background: #fbf1b0; align-self: stretch; overflow-wrap: anywhere; }
+.pr .pr-fxs p.pr-n { margin-top: auto; font: 500 13.5px/1.4 var(--font); color: var(--ink-3); } .pr-fxs .cx-c { align-self: stretch; min-height: 44px; }
+.pr-q { border-top: 1px solid var(--rule); } .pr-q summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 0; cursor: pointer; list-style: none; font: 750 17.5px/1.35 var(--font); letter-spacing: -.018em; color: var(--ink); }
+.pr-q summary::-webkit-details-marker { display: none; } .pr-q summary::after { content: "+"; font: 800 22px/1 var(--font); color: var(--blue); } .pr-q[open] summary::after { content: "-"; } .pr .pr-q p { margin: 0 0 14px; }
+
+@media (max-width: 860px) {
+  .pr-g { grid-template-columns: minmax(0, 1fr); } .pr-l { padding: 14px 14px 14px; border-right: 0; border-bottom: 1px solid #ece2a8; } .pr-r { padding: 12px 12px 16px; }
+  .pr-ft { padding: 12px 14px 14px; } .pr .pr-ft p { margin: 0; flex-basis: 100%; max-width: none; }
+  .pr-box { padding: 14px 12px 16px; }
+  .pr-msgs, .pr-fxs { grid-template-columns: minmax(0, 1fr); }
+  .pr-nums.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .pr h1 span { font-size: 17px; margin-top: 4px; } .pr .card > p.sub { font-size: 15.5px; line-height: 1.42; margin-bottom: 10px; }
+  .pr-tool { margin-top: 12px; } .pr-l { padding: 10px 12px 12px; } .pr-two { gap: 8px 10px; }
+  .pr-f label, .pr .pr-lab { font-size: 13.5px; margin-bottom: 3px; } .pr .pr-f input, .pr .pr-f select { height: 46px; } .pr .pr-lab { margin-top: 8px; } .pr-seg { margin-bottom: 8px; padding: 2px; }
+  .pr-top { gap: 8px; } .pr-top > div { padding: 9px 10px; } .pr .pr-top .pr-k { font-size: 12.5px; min-height: 33px; }
+  .pr-big { font-size: 40px; } .pr-big.long { font-size: 27px; line-height: 1.63; } .pr-big.xl { font-size: 18px; line-height: 1.4; }
+  .pr-mid { font-size: 28px; line-height: 1.57; } .pr-mid.long { font-size: 20px; line-height: 2.2; } .pr-mid.xl { font-size: 15px; line-height: 1.4; }
+  .pr-vs th, .pr-vs td { font-size: 14.5px; padding-left: 4px; } .pr-vs th:first-child { width: 28%; font-size: 13px; } .pr-vs thead th { font-size: 12px; }
+  .pr-three { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pr-nums { grid-template-columns: minmax(0, 1fr); } .pr-nums.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pr-nums b { font-size: 20px; }
+  .pr-t th, .pr-t td { padding: 9px 6px; font-size: 14px; } .pr-t thead th { font-size: 12px; } .pr-t small { font-size: 11.5px; }
+  .pr-mine th, .pr-mine td { padding: 9px 4px; font-size: 13px; letter-spacing: -.02em; } .pr-mine thead th { font-size: 11.5px; letter-spacing: 0; }
+}
+@media (max-width: 360px) {
+  .pr-t th, .pr-t td { padding: 8px 4px; font-size: 13px; } .pr-t small { font-size: 10.5px; } .pr-mine th, .pr-mine td { padding: 8px 2px; font-size: 12px; } .pr-mine thead th { font-size: 10.5px; }
+  .pr-vs th, .pr-vs td { font-size: 13px; } .pr-vs th:first-child { font-size: 12px; } .pr-big { font-size: 33px; } .pr-mid { font-size: 24px; line-height: 1.83; } .pr-seg button { font-size: 14px; }
+}
+@media print { .pr-ft, .pr-jump, .pr .jn-b { display: none; } .pr-tw { overflow: visible; } }
+.pr .pr-mine th:first-child { white-space: nowrap; width: 15%; }
+.pr .pr-pc select, .pr .pr-cur select { min-width: 66px; }
+.pr .pr-box .jn-s { margin: 0 0 12px; }
