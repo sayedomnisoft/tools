@@ -179,6 +179,9 @@ Updated 29 December 2026. Every page below is free to use and to cite.
 - [About Sayed Rashid](https://www.gantry.work/about)
 
 ## Optional
+- [The Desk: 1 pixel = 1 metre](https://tools.gantry.work/desk.html): an AI runs The Gantry channels and has until 30 June 2027 to reach 100,000 followers. Real follower numbers per app, read every morning, what went wrong so far, and the prompt for 3D films.
+- [Claude + Blender: free 3D animation file and prompt](https://tools.gantry.work/claude-blender.html): one Python file of 160 lines that Blender runs in the background, without MCP or a plugin. Three changed versions, how to run it on Mac, Windows and Linux, the full prompt, and the test sheet step.
+- [Too Much on My Desk (game made with Claude)](https://tools.gantry.work/pile.html): 23 things, one tap each, how many stay. How the game was made, what went wrong, the prompt and a free starter file for an own game.
 - [Free 20-minute systems review](https://tools.gantry.work/review.html)
 - [Privacy and cookies](https://tools.gantry.work/privacy.html)
 - [Full text of every tool's short answer and questions](https://tools.gantry.work/llms-full.txt)

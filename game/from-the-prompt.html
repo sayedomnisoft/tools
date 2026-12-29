@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desk Drop</title><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body {
+    height: 100%; overflow: hidden; background: #cfe8ec;
+    font: 600 17px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    touch-action: none; user-select: none; -webkit-user-select: none;
+    -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #end {
+    position: fixed; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom));
+    display: flex; gap: 10px; justify-content: center; pointer-events: none;
+  }
+  [hidden] { display: none !important; }
+  button {
+    font: inherit; min-height: 50px; padding: 0 16px; border-radius: 12px; border: 2px solid #fff4e0;
+    white-space: nowrap; cursor: pointer; pointer-events: auto; touch-action: manipulation;
+  }
+  #share { background: #fff4e0; color: #4a2810; }
+  #again { background: #8c4f22; color: #fff4e0; }
+  button:focus-visible { outline: 3px solid #1b6f8a; outline-offset: 2px; }
+  textarea {
+    position: fixed; left: 50%; top: 12%; width: min(320px, 88vw); height: 190px; transform: translateX(-50%);
+    padding: 12px; border: 2px solid #4a2810; border-radius: 12px; background: #fff; color: #2b1a0c;
+    font: inherit; user-select: text; -webkit-user-select: text; touch-action: auto;
+  }
+  #say { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 350px) { button { font-size: 15px; padding: 0 12px; } }
+  @media (max-height: 500px) { #end { bottom: 6px; } button { min-height: 40px; } }
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Things swing from a hook over a desk. Tap or press the space bar to drop them."></canvas>
+<textarea id="text" readonly hidden aria-label="My result as text, ready to copy"></textarea>
+<div id="end" hidden>
+  <button id="share" type="button">Share my result</button>
+  <button id="again" type="button">Play again</button>
+</div>
+<p id="say" role="status"></p>
+<script>
+(() => {
+'use strict';
+/* ===== PART 1: THE FALLING. No screen needed. =====
+   The desk top is y = 0, up is minus. The desk is 300 wide, one thing is about 50. */
+const STEP = 1 / 120;                 // one small step of time, in seconds
+const SET = {                         // the numbers that make the game easy or hard
+  gravity: 1400,
+  deskHalf: 150,                      // half the width of the desk
+  hookUp: 400,                        // how high the rope is fixed over the desk
+  room: 210,                          // the rope is always at least this far above the pile
+  rope: 100,                          // length of the rope
+  swingAngle: 40 * Math.PI / 180,     // how far it swings to each side
+  swingTime: 2.4,                     // seconds for left, right and back
+  heavyFoot: 0.25,                    // part of the weight that sits in the foot, so that things stand better
+  grip: 0.5,                          // friction
+  bounce: 0.1,
+  pause: 0.6                          // seconds until the next thing hangs on the hook
+};
+
+/* e = emoji, n = name, w and h = size of the picture, o = the solid outline inside that picture
+   (x from left 0..1, y from the foot 0..1). Steam, flame, straw and leaf are not solid. */
+const THINGS = [
+  { e: '📦', n: 'parcel', w: 50, h: 54, o: [[.2, 0], [.8, 0], [.99, .22], [1, .78], [.9, .88], [.1, .88], [0, .81], [.04, .26]] },
+  { e: '📚', n: 'books', w: 45, h: 46, o: [[.12, 0], [.92, 0], [.97, .11], [.99, .72], [.8, .9], [.06, .9], [0, .55]] },
+  { e: '💻', n: 'laptop', w: 52, h: 53, o: [[0, 0], [1, 0], [.94, 1], [.06, 1]] },
+  { e: '🖥️', n: 'screen', w: 60, h: 53, o: [[.3, 0], [.7, 0], [1, .22], [1, .96], [.97, 1], [.03, 1], [0, .96], [0, .22]] },
+  { e: '🖨️', n: 'printer', w: 58, h: 57, o: [[.15, 0], [.85, 0], [1, .15], [1, .55], [.96, .66], [.74, 1], [.26, 1], [.04, .66], [0, .55], [0, .15]] },
+  { e: '☎️', n: 'telephone', w: 48, h: 48, o: [[.05, 0], [.95, 0], [1, .8], [.93, .92], [.75, .98], [.27, .98], [.06, .92], [0, .8]] },
+  { e: '☕', n: 'coffee', w: 41, h: 34, o: [[.2, 0], [.8, 0], [.98, .22], [1, .35], [.98, .58], [.84, .74], [.16, .74], [0, .34], [.02, .2]] },
+  { e: '🪴', n: 'plant', w: 52, h: 60, o: [[.26, 0], [.74, 0], [1, .61], [.8, .93], [.3, .93], [0, .64]] },
+  { e: '🧸', n: 'teddy bear', w: 50, h: 51, o: [[.1, 0], [.9, 0], [1, .13], [.86, .86], [.74, .97], [.34, .97], [.25, .88], [0, .28], [0, .1]] },
+  { e: '🗑️', n: 'waste basket', w: 51, h: 51, o: [[.14, 0], [.86, 0], [1, .96], [.97, 1], [.03, 1], [0, .96]] },
+  { e: '🏆', n: 'trophy', w: 50, h: 52, o: [[.17, 0], [.83, 0], [1, .8], [.94, .9], [.76, .98], [.24, .98], [.06, .9], [0, .82]] },
+  { e: '⏰', n: 'alarm clock', w: 42, h: 43, o: [[.12, 0], [.88, 0], [.98, .4], [1, .78], [.92, .97], [.78, 1], [.22, 1], [.08, .97], [0, .78], [.02, .4]] },
+  { e: '🍎', n: 'apple', w: 34, h: 37, o: [[.27, 0], [.73, 0], [.9, .14], [1, .42], [.98, .6], [.85, .8], [.2, .8], [.04, .64], [0, .5], [.03, .3], [.13, .1]] },
+  { e: '🎂', n: 'cake', w: 45, h: 48, o: [[.16, 0], [.84, 0], [.97, .15], [1, .58], [.8, .98], [.22, .98], [0, .59], [.04, .17]] },
+  { e: '🧮', n: 'abacus', w: 47, h: 47, o: [[0, 0], [1, 0], [1, 1], [0, 1]] },
+  { e: '🗄️', n: 'file cabinet', w: 54, h: 64, o: [[0, 0], [1, 0], [1, 1], [0, 1]] },
+  { e: '🥤', n: 'soft drink', w: 26, h: 50, o: [[.17, 0], [.83, 0], [1, .73], [.95, .8], [.05, .8], [0, .73]] },
+  { e: '🧯', n: 'extinguisher', w: 39, h: 57, o: [[.1, 0], [.82, 0], [.86, .2], [1, .7], [.96, .98], [.42, 1], [.1, .9], [0, .78], [.05, .1]] },
+  { e: '🕯️', n: 'candle', w: 34, h: 45, o: [[.06, 0], [.94, 0], [1, .14], [.85, .8], [.3, .8], [0, .17]] },
+  { e: '🎁', n: 'present', w: 47, h: 48, o: [[.2, 0], [.8, 0], [.96, .22], [1, .77], [.8, .92], [.2, .92], [0, .8], [.05, .26]] }
+];
+
+/* the tight outline around some points, always in the same direction */
+function hull(points) {
+  const p = points.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const half = list => {
+    const h = [];
+    for (const c of list) {
+      while (h.length > 1) {
+        const a = h[h.length - 2], b = h[h.length - 1];
+        if ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0) break;
+        h.pop();
+      }
+      h.push(c);
+    }
+    h.pop();
+    return h;
+  };
+  return half(p).concat(half(p.slice().reverse()));
+}
+
+/* a body with weight, centre of weight and resistance against turning */
+function makeBody(points, fixed, foot = 0) {
+  const p = hull(points), n = p.length;
+  let area = 0, cx = 0, cy = 0, turn = 0;
+  for (let i = 0; i < n; i++) {
+    const [x, y] = p[i], [u, v] = p[(i + 1) % n], c = x * v - u * y;
+    area += c / 2; cx += (x + u) * c / 6; cy += (y + v) * c / 6;
+    turn += c * (x * x + x * u + u * u + y * y + y * v + v * v) / 12;
+  }
+  cx /= area; cy /= area; turn -= area * (cx * cx + cy * cy);
+  turn = (1 - foot) * (turn + foot * area * cy * cy); cy *= 1 - foot;      // a heavy foot pulls the centre down
+  const b = {
+    n, fixed: !!fixed, px: [], py: [], qx: [], qy: [],        // outline and its normals, seen from the centre
+    wx: new Array(n), wy: new Array(n), nx: new Array(n), ny: new Array(n),   // the same, on the desk
+    cx, cy, im: fixed ? 0 : 1 / area, ii: fixed ? 0 : 1 / turn, mass: area,
+    x: cx, y: cy, a: 0, vx: 0, vy: 0, w: 0, sx: 0, sy: 0, sw: 0,
+    still: false, quiet: 0, landed: false, lost: false
+  };
+  for (let i = 0; i < n; i++) {
+    const [x, y] = p[i], [u, v] = p[(i + 1) % n], l = Math.hypot(u - x, v - y);
+    b.px.push(x - cx); b.py.push(y - cy); b.qx.push((v - y) / l); b.qy.push((x - u) / l);
+  }
+  place(b);
+  return b;
+}
+
+function makeThing(t) {
+  const b = makeBody(t.o.map(([x, y]) => [(x - .5) * t.w, -y * t.h]), false, SET.heavyFoot);
+  b.thing = t;
+  return b;
+}
+
+/* where the corners are now */
+function place(b) {
+  const c = Math.cos(b.a), s = Math.sin(b.a);
+  let l = Infinity, r = -Infinity, t = Infinity, d = -Infinity;
+  for (let i = 0; i < b.n; i++) {
+    const x = b.wx[i] = b.x + c * b.px[i] - s * b.py[i], y = b.wy[i] = b.y + s * b.px[i] + c * b.py[i];
+    b.nx[i] = c * b.qx[i] - s * b.qy[i]; b.ny[i] = s * b.qx[i] + c * b.qy[i];
+    if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > d) d = y;
+  }
+  b.left = l; b.right = r; b.top = t; b.down = d;
+}
+
+/* do two bodies touch? gives the direction from A to B and one or two points */
+const GAP = 0.5, SINK = 0.3;
+function bestSide(A, B) {
+  let best = -Infinity, side = 0;
+  for (let i = 0; i < A.n; i++) {
+    let m = Infinity;
+    for (let j = 0; j < B.n; j++) {
+      const s = A.nx[i] * (B.wx[j] - A.wx[i]) + A.ny[i] * (B.wy[j] - A.wy[i]);
+      if (s < m) m = s;
+    }
+    if (m > best) { best = m; side = i; }
+  }
+  return [best, side];
+}
+function touch(A, B) {
+  if (A.left > B.right + GAP || B.left > A.right + GAP || A.top > B.down + GAP || B.top > A.down + GAP) return null;
+  const [sa, ia] = bestSide(A, B); if (sa > GAP) return null;
+  const [sb, ib] = bestSide(B, A); if (sb > GAP) return null;
+  const flip = sb > sa + 0.05, R = flip ? B : A, O = flip ? A : B, e = flip ? ib : ia, e2 = (e + 1) % R.n;
+  const nx = R.nx[e], ny = R.ny[e], tx = -ny, ty = nx;
+  let k = 0, m = Infinity;
+  for (let i = 0; i < O.n; i++) { const d = O.nx[i] * nx + O.ny[i] * ny; if (d < m) { m = d; k = i; } }
+  const k2 = (k + 1) % O.n;
+  const lo = tx * R.wx[e] + ty * R.wy[e], hi = tx * R.wx[e2] + ty * R.wy[e2];
+  const s1 = tx * O.wx[k] + ty * O.wy[k], s2 = tx * O.wx[k2] + ty * O.wy[k2];
+  if (Math.max(s1, s2) < lo || Math.min(s1, s2) > hi) return null;
+  const at = s => { const f = Math.abs(s2 - s1) < 1e-9 ? 0 : (s - s1) / (s2 - s1); return [O.wx[k] + f * (O.wx[k2] - O.wx[k]), O.wy[k] + f * (O.wy[k2] - O.wy[k])]; };
+  const pts = [], off = nx * R.wx[e] + ny * R.wy[e];
+  for (const [s, id] of [[s1, 0], [s2, 1]]) {
+    const [x, y] = at(Math.min(hi, Math.max(lo, s))), gap = nx * x + ny * y - off;
+    if (gap <= GAP) pts.push({ x, y, gap, id: (flip ? 1e4 : 0) + e * 100 + k * 2 + id, pn: 0, pt: 0, ps: 0 });
+  }
+  return pts.length ? { A, B, nx: flip ? -nx : nx, ny: flip ? -ny : ny, pts } : null;
+}
+
+/* ----- the world: a desk and the things on it ----- */
+function makeWorld() {
+  const h = SET.deskHalf;
+  return { desk: makeBody([[-h, 0], [h, 0], [h, 300], [-h, 300]], true), things: [], touches: new Map(), landings: [], count: 0 };
+}
+function addThing(world, b) { b.id = ++world.count; world.things.push(b); }
+
+function step(world) {
+  const things = world.things, old = world.touches, now = new Map(), solve = [];
+  world.desk.id = 0;
+  for (const b of things) if (!b.still) b.vy += SET.gravity * STEP;
+
+  // 1. who touches whom
+  const all = [world.desk, ...things], group = all.map((_, i) => i);
+  const root = i => { while (group[i] !== i) i = group[i] = group[group[i]]; return i; };
+  for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+    const A = all[i], B = all[j], key = A.id * 1000 + B.id, before = old.get(key);
+    if ((A.fixed || A.still) && B.still) { if (before) { now.set(key, before); if (i) group[root(j)] = root(i); } continue; }
+    const c = touch(A, B);
+    if (!c) continue;
+    c.fresh = !before;
+    if (before) for (const p of c.pts) for (const q of before.pts) if (p.id === q.id) { p.pn = q.pn; p.pt = q.pt; }
+    now.set(key, c);
+    if (i) group[root(j)] = root(i);
+    for (const b of [A, B]) if (!b.fixed && !b.landed) { b.landed = true; c.first = b; }
+  }
+  world.touches = now;
+
+  // 2. a pile wakes up when one of its things moves
+  const awake = new Set();
+  all.forEach((b, i) => { if (i && !b.still) awake.add(root(i)); });
+  all.forEach((b, i) => { if (i && b.still && awake.has(root(i))) { b.still = false; b.quiet = 0; } });
+  for (const c of now.values()) if (!((c.A.fixed || c.A.still) && c.B.still)) solve.push(c);
+
+  // 3. prepare the pushes
+  for (const c of solve) {
+    const { A, B, nx, ny } = c, tx = -ny, ty = nx;
+    let hit = 0;
+    for (const p of c.pts) {
+      p.ax = p.x - A.x; p.ay = p.y - A.y; p.bx = p.x - B.x; p.by = p.y - B.y;
+      const an = p.ax * ny - p.ay * nx, bn = p.bx * ny - p.by * nx, at = p.ax * ty - p.ay * tx, bt = p.bx * ty - p.by * tx;
+      p.mn = 1 / (A.im + B.im + A.ii * an * an + B.ii * bn * bn);
+      p.mt = 1 / (A.im + B.im + A.ii * at * at + B.ii * bt * bt);
+      const v = (B.vx - B.w * p.by - A.vx + A.w * p.ay) * nx + (B.vy + B.w * p.bx - A.vy - A.w * p.ax) * ny;
+      p.want = v < -80 ? -SET.bounce * v : 0;
+      p.ps = 0; hit = Math.max(hit, -v);
+    }
+    if (c.fresh && (c.first || hit > 150)) world.landings.push({ b: c.first || (A.fixed || B.vy > A.vy ? B : A), speed: hit, first: !!c.first });
+  }
+  const push = (A, B, p, x, y) => {
+    A.vx -= x * A.im; A.vy -= y * A.im; A.w -= A.ii * (p.ax * y - p.ay * x);
+    B.vx += x * B.im; B.vy += y * B.im; B.w += B.ii * (p.bx * y - p.by * x);
+  };
+  for (const c of solve) for (const p of c.pts) push(c.A, c.B, p, c.nx * p.pn - c.ny * p.pt, c.ny * p.pn + c.nx * p.pt);
+
+  // 4. push until nothing sinks and nothing slides too easily
+  for (let round = 0; round < 12; round++) for (const c of solve) {
+    const { A, B, nx, ny } = c, tx = -ny, ty = nx;
+    for (const p of c.pts) {
+      const v = (B.vx - B.w * p.by - A.vx + A.w * p.ay) * tx + (B.vy + B.w * p.bx - A.vy - A.w * p.ax) * ty;
+      const most = SET.grip * p.pn, t = Math.max(-most, Math.min(most, p.pt - p.mt * v)), d = t - p.pt;
+      p.pt = t; push(A, B, p, tx * d, ty * d);
+    }
+    for (const p of c.pts) {
+      const v = (B.vx - B.w * p.by - A.vx + A.w * p.ay) * nx + (B.vy + B.w * p.bx - A.vy - A.w * p.ax) * ny;
+      const t = Math.max(0, p.pn - p.mn * (v + (p.gap > 0 ? p.gap / STEP : -p.want))), d = t - p.pn;
+      p.pn = t; push(A, B, p, nx * d, ny * d);
+      if (p.gap < -SINK) {                               // lift out what has sunk in, without giving speed
+        const s = (B.sx - B.sw * p.by - A.sx + A.sw * p.ay) * nx + (B.sy + B.sw * p.bx - A.sy - A.sw * p.ax) * ny;
+        const l = Math.max(0, p.ps + p.mn * (Math.min(200, 0.2 * (-p.gap - SINK) / STEP) - s)), k = l - p.ps;
+        p.ps = l;
+        A.sx -= nx * k * A.im; A.sy -= ny * k * A.im; A.sw -= A.ii * (p.ax * ny - p.ay * nx) * k;
+        B.sx += nx * k * B.im; B.sy += ny * k * B.im; B.sw += B.ii * (p.bx * ny - p.by * nx) * k;
+      }
+    }
+  }
+
+  // 5. move, and let quiet piles rest
+  const quiet = new Map();
+  all.forEach((b, i) => {
+    if (!i || b.still) return;
+    b.x += (b.vx + b.sx) * STEP; b.y += (b.vy + b.sy) * STEP; b.a += (b.w + b.sw) * STEP;
+    b.sx = b.sy = b.sw = 0;
+    b.quiet = Math.hypot(b.vx, b.vy) < 5 && Math.abs(b.w) < 0.1 ? b.quiet + STEP : 0;
+    place(b);
+    const r = root(i); quiet.set(r, Math.min(b.quiet, quiet.has(r) ? quiet.get(r) : 9));
+  });
+  all.forEach((b, i) => { if (i && !b.still && b.landed && quiet.get(root(i)) > 0.4) { b.still = true; b.vx = b.vy = b.w = 0; } });
+
+  // 6. what is under the desk is gone
+  for (const b of things) if (b.top > 60) b.lost = true;
+  world.things = things.filter(b => !b.lost);
+}
+
+/* ----- the game without a screen: the page and the blind player both use this ----- */
+function newGame(order) { return { world: makeWorld(), order, next: 0, hanging: null, bodies: [], up: SET.hookUp, t: 0, age: 0, wait: 0, over: false, end: 0 }; }
+
+/* the rope at time t: a = angle, v = how fast the angle changes */
+function rope(t) {
+  const k = 2 * Math.PI / SET.swingTime;
+  return { a: -SET.swingAngle * Math.cos(k * t), v: SET.swingAngle * k * Math.sin(k * t) };
+}
+/* put a thing on the hook at time t of the swing. The hook turns freely, so the thing hangs straight. */
+function hang(b, t, up = SET.hookUp) {
+  const r = rope(t), l = SET.rope;
+  b.x = b.cx - Math.sin(r.a) * l; b.y = -up + Math.cos(r.a) * l + b.thing.h + b.cy;
+  b.vx = -Math.cos(r.a) * l * r.v; b.vy = -Math.sin(r.a) * l * r.v;
+  place(b);
+}
+function tap(game) {
+  const b = game.hanging;
+  if (!b) return false;
+  addThing(game.world, b); game.bodies.push(b);
+  game.hanging = null; game.wait = SET.pause;
+  return true;
+}
+function tick(game) {
+  if (game.over) return;
+  const pile = Math.max(0, ...game.world.things.filter(b => b.landed).map(b => -b.top));
+  const goal = Math.max(SET.hookUp, pile + SET.room);                 // a high pile lifts the hook
+  game.up += Math.max(-1, Math.min(1, goal - game.up));
+  game.t += STEP;                                                      // the hook never stops swinging
+  if (game.hanging) { game.age += STEP; hang(game.hanging, game.t, game.up); }
+  else if (game.next < game.order.length) {
+    game.wait -= STEP;
+    if (game.wait <= 0) { game.hanging = makeThing(THINGS[game.order[game.next++]]); game.age = 0; hang(game.hanging, game.t, game.up); }
+  } else {
+    game.end += STEP;
+    if (game.end > 1 && (game.end > 6 || game.world.things.every(b => b.still))) game.over = true;
+  }
+  step(game.world);
+}
+function score(game) { return game.world.things.filter(b => b.landed).length; }
+/* ===== END OF PART 1 ===== */
+
+/* ===== PART 2: THE ORDER OF THE DAY AND THE RESULT AS TEXT. No screen needed. ===== */
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dayOf = d => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();       // 28 Dec 2026 = 20261228
+const dayName = day => day % 100 + ' ' + MONTHS[Math.floor(day / 100) % 100 - 1] + ' ' + Math.floor(day / 10000);
+
+/* shuffles the things. The date is the start number, so everybody gets the same order on the same day. */
+function orderOfDay(day) {
+  let s = day;
+  const chance = () => {
+    s = s + 0x6D2B79F5 | 0;
+    let t = Math.imul(s ^ s >>> 15, 1 | s);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+  const o = THINGS.map((_, i) => i);
+  for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(chance() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+  return o;
+}
+function resultText(game, day, link) {
+  const marks = game.bodies.map(b => b.lost ? '▫️' : b.thing.e);
+  return `Desk Drop, ${dayName(day)}\n${score(game)} of ${marks.length} things stayed on my desk\n` +
+    marks.slice(0, 10).join('') + '\n' + marks.slice(10).join('') +
+    '\nSame things in the same order for everybody today' + (link ? ': ' + link : '.');
+}
+/* ===== END OF PART 2 ===== */
+
+/* ===== PART 3: THE PAGE ===== */
+const $ = id => document.getElementById(id);
+const canvas = $('c'), ctx = canvas.getContext('2d');
+const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+let W = 0, H = 0, deskY = 0, day = 0, game = null, started = false, shown = 0, pop = 0;
+
+function fit() {
+  const sharp = Math.min(3, window.devicePixelRatio || 1);
+  W = canvas.clientWidth; H = canvas.clientHeight; deskY = Math.round(H * 2 / 3);          // the desk is the lower third
+  canvas.width = Math.round(W * sharp); canvas.height = Math.round(H * sharp);
+  ctx.setTransform(sharp, 0, 0, sharp, 0, 0);
+}
+function newRound() {
+  day = dayOf(new Date()); game = newGame(orderOfDay(day)); shown = 0;
+  $('end').hidden = $('text').hidden = true; $('say').textContent = '';
+}
+
+/* Every phone draws its emojis a little differently. So the page looks where the emoji
+   really has its pixels, cuts it out, and later fits it to the size used by the falling. */
+const pen = document.createElement('canvas'); pen.width = pen.height = 240;
+const penCtx = pen.getContext('2d', { willReadFrequently: true });
+function cutOut(emoji) {
+  penCtx.clearRect(0, 0, 240, 240);
+  penCtx.font = '150px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+  penCtx.textAlign = 'center'; penCtx.textBaseline = 'middle'; penCtx.fillStyle = '#000';
+  penCtx.fillText(emoji, 120, 122);
+  const dots = penCtx.getImageData(0, 0, 240, 240).data, cols = new Array(240).fill(0), rows = new Array(240).fill(0);
+  for (let y = 0; y < 240; y++) for (let x = 0; x < 240; x++) if (dots[(y * 240 + x) * 4 + 3] > 90) { cols[x]++; rows[y]++; }
+  const used = n => n > 3;
+  let l = cols.findIndex(used), r = cols.findLastIndex(used), t = rows.findIndex(used), b = rows.findLastIndex(used);
+  if (l < 0 || r - l > 232 || r - l < 20 || b - t < 20) { l = t = 45; r = b = 194; }       // the browser hides its pixels: guess
+  const cut = document.createElement('canvas'); cut.width = r - l + 1; cut.height = b - t + 1;
+  cut.getContext('2d').drawImage(pen, -l, -t);
+  return cut;
+}
+const pictures = new Map(THINGS.map(t => [t, cutOut(t.e)])), hook = cutOut('🪝');
+
+function drawThing(b, s, ahead, grow = 1) {
+  const t = b.thing, free = b.still ? 0 : ahead;                      // ahead = the bit of time since the last step
+  ctx.save();
+  ctx.translate(W / 2 + (b.x + b.vx * free) * s, deskY + (b.y + b.vy * free) * s);
+  ctx.rotate(b.a + b.w * free);
+  ctx.translate(-b.cx * s, (-b.cy - t.h) * s);                        // now at the top middle, where the hook holds it
+  ctx.drawImage(pictures.get(t), -t.w / 2 * s * grow, 0, t.w * s * grow, t.h * s * grow);
+  ctx.restore();
+}
+function draw(ahead) {
+  const s = Math.min(W / 360, (deskY - 6) / game.up), mid = W / 2;    // a high pile makes the view smaller
+  ctx.fillStyle = '#cfe8ec'; ctx.fillRect(0, 0, W, H);
+
+  // the rope and the hook
+  const a = rope(game.t + ahead).a, top = deskY - game.up * s, l = SET.rope * s;
+  ctx.strokeStyle = '#5b4636'; ctx.lineWidth = Math.max(2, 2.5 * s);
+  ctx.beginPath(); ctx.moveTo(mid, 0); ctx.lineTo(mid, top); ctx.lineTo(mid - Math.sin(a) * (l - 20 * s), top + Math.cos(a) * (l - 20 * s)); ctx.stroke();
+  ctx.fillStyle = '#5b4636'; ctx.beginPath(); ctx.arc(mid, top, 5 * s, 0, 7); ctx.fill();
+  ctx.save(); ctx.translate(mid - Math.sin(a) * l, top + Math.cos(a) * l); ctx.rotate(a);
+  ctx.drawImage(hook, -8 * s, -22 * s, 16 * s, 26 * s); ctx.restore();
+
+  // what fell off goes down behind the desk
+  for (const b of game.bodies) if (b.lost && b.y < 900) drawThing(b, s, ahead);
+
+  // the desk
+  const x = mid - SET.deskHalf * s, w = SET.deskHalf * 2 * s, board = 13 * s, room = H - deskY - board;
+  ctx.fillStyle = '#8c4f22'; ctx.fillRect(x, deskY, w, H - deskY);
+  ctx.fillStyle = '#6f3c17'; ctx.fillRect(x, deskY + board, w, 4 * s);
+  ctx.fillStyle = '#d0935a'; ctx.fillRect(x, deskY, w, board);
+
+  // the score on the desk
+  const n = game.over ? shown : score(game);
+  if (n !== shown) { shown = n; pop = 1; }
+  pop = Math.max(0, pop - 0.08);
+  ctx.fillStyle = '#fff4e0'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `800 ${Math.min(120, room * .38) * (1 + .15 * pop)}px ${FONT}`;
+  ctx.fillText(shown, mid, deskY + board + room * .26);
+  ctx.font = `600 ${Math.max(13, Math.min(20, room * .085))}px ${FONT}`;
+  const coming = THINGS.length - game.bodies.length;
+  ctx.fillText(game.over ? `of ${THINGS.length} things stayed` : !started ? 'Tap or press space to drop' : coming ? `${coming} to come` : 'Hold your breath', mid, deskY + board + room * .54);
+
+  for (const b of game.bodies) if (!b.lost) drawThing(b, s, ahead);
+  if (game.hanging) drawThing(game.hanging, s, ahead, Math.min(1, .3 + game.age / .2));
+}
+
+/* ----- sound: every landing makes one, heavy things sound lower, and the note climbs with the score ----- */
+let audio = null, out = null, hiss = null, lastKnock = 0;
+function wakeSound() {                                                // browsers allow sound only after a tap or a key
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  if (!audio) {
+    audio = new Audio();
+    out = audio.createDynamicsCompressor(); out.connect(audio.destination);
+    hiss = audio.createBuffer(1, Math.floor(audio.sampleRate * .08), audio.sampleRate);
+    const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  if (audio.state !== 'running') { const p = audio.resume(); if (p) p.catch(() => {}); }
+}
+function landingSound({ b, speed, first }) {
+  if (!audio || audio.state !== 'running') return;
+  const t = audio.currentTime;
+  if (!first && t < lastKnock + .05) return;                          // a pile that falls should not rattle
+  lastKnock = t;
+  const loud = Math.min(1, .15 + speed / 900), low = 9500 / Math.sqrt(b.mass);
+  const fade = (node, volume, time) => {
+    const g = audio.createGain();
+    g.gain.setValueAtTime(volume, t); g.gain.exponentialRampToValueAtTime(.001, t + time);
+    node.connect(g); g.connect(out); node.start(t); node.stop(t + time);
+  };
+  const tone = (type, from, to, volume, time) => {
+    const o = audio.createOscillator(); o.type = type;
+    o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + time);
+    fade(o, volume, time);
+  };
+  tone('triangle', low * 2, low, .6 * loud, .16);
+  const knock = audio.createBufferSource(); knock.buffer = hiss; fade(knock, .12 * loud, .05);
+  if (first) {
+    const k = Math.max(0, score(game) - 1), hz = 220 * 2 ** (([0, 2, 4, 5, 7, 9, 11][k % 7] + 12 * Math.floor(k / 7)) / 12);
+    tone('sine', hz, hz, .14, .5);
+  }
+}
+
+/* ----- the one control: a tap or the space bar ----- */
+function press() { wakeSound(); if (tap(game)) started = true; }
+canvas.addEventListener('pointerdown', e => { if (e.isPrimary && e.button === 0) press(); });
+window.addEventListener('keydown', e => {
+  if (e.code !== 'Space' || (e.target.closest && e.target.closest('button'))) return;      // on a button, space presses the button
+  e.preventDefault();
+  if (e.repeat) return;
+  if (game.over) newRound(); else press();
+});
+for (const name of ['pointerup', 'touchend', 'click']) window.addEventListener(name, wakeSound);
+
+$('again').addEventListener('click', newRound);
+$('share').addEventListener('click', async e => {
+  if (e.detail) $('share').blur();                                    // after a tap, the space bar is free for the next round
+  const link = location.protocol.startsWith('http') ? location.href.split(/[?#]/)[0] : '';
+  const text = resultText(game, day, link);
+  if (navigator.share) {
+    try { await navigator.share({ text }); return; } catch (err) { if (err.name === 'AbortError') return; }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    $('share').textContent = 'Copied'; $('say').textContent = 'Your result is copied. Paste it into a chat.';
+    setTimeout(() => { $('share').textContent = 'Share my result'; }, 2000);
+  } catch (err) {                                                     // no sharing, no copying: show the text
+    $('text').value = text; $('text').hidden = false; $('text').focus(); $('text').select();
+  }
+});
+
+/* ----- the clock: always small steps of the same size, on a slow and on a fast phone ----- */
+let before = 0, left = 0;
+function frame(now) {
+  left += Math.min(.1, Math.max(0, now - before) / 1000); before = now;
+  while (left >= STEP) {
+    left -= STEP;
+    const playing = !game.over;
+    if (playing) tick(game); else game.t += STEP;
+    for (const l of game.world.landings.splice(0)) landingSound(l);
+    for (const b of game.bodies) if (b.lost && b.y < 900) { b.vy += SET.gravity * STEP; b.x += b.vx * STEP; b.y += b.vy * STEP; b.a += b.w * STEP; }
+    if (playing && game.over) {
+      shown = score(game); $('end').hidden = false;
+      $('say').textContent = `The round is over. ${shown} of ${THINGS.length} things stayed on the desk.`;
+    }
+  }
+  draw(left);
+  requestAnimationFrame(frame);
+}
+window.addEventListener('resize', fit);
+fit(); newRound(); requestAnimationFrame(t => { before = t; frame(t); });
+})();
+</script>
+</body>
+</html>

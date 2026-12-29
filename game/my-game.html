@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My game</title>
+<script>
+// ============ CHANGE THIS PART, THEN SAVE AND RELOAD ============
+var THINGS = '🍔 🍕 🐱 🐶 🚀 🏆 🌵 ⚽ 🧋 🍌 👑 🐧 🦆 🎁 🧸 📦 🍉 🎂 🥁 🧀'.split(' ');   // your emojis, with a space between them
+var TITLE = 'How many stay on my desk?';
+var SIGN = 'THINGS ON MY DESK';
+var SKY = ['#3a92ee', '#def2ff'];    // colour at the top, colour at the bottom
+var DESK = '#c98a4b';                // colour of the desk
+var SIZE = 0.30;                     // how big the things are (the desk is 1.6 wide)
+var SPEED = 3.2;                     // seconds for one swing. Smaller = harder
+var FALL = 0.42;                     // how high the hook hangs above the pile
+// ============ THE REST CAN STAY AS IT IS ========================
+</script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+canvas{display:block;width:100vw;height:100vh;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" role="button" aria-label="Drop the next thing"></canvas>
+<script>
+// Falling things, written from scratch: every thing is a few convex shapes, contacts are solved in eight small steps per picture.
+// World: metres, y up, the desk top is y = 0. Nothing here knows about the page, so the same file runs in tests without a browser.
+var Pile = (function () {
+  'use strict';
+  var G = 9.8, DT = 1 / 60, SUB = 8, H = DT / SUB, MU = 1.1, SLOP = .003, LOW = .30, ITER = 5, BOUNCE = .04;
+
+  function soft(hz, zeta) { var o = 2 * Math.PI * hz, a = 2 * zeta + H * o, b = H * o * a, c = 1 / (1 + b); return [o / a, b * c, c]; }
+  var S1 = soft(30, 10), S0 = soft(60, 10);
+
+  function convex(v) { // corners against the clock, with the outward direction of every side
+    return { v: v, n: v.map(function (p, i) { var q = v[(i + 1) % v.length], x = q[1] - p[1], y = p[0] - q[0], l = Math.hypot(x, y) || 1; return [x / l, y / l]; }) };
+  }
+  function make(name, shape) { // middle of mass, mass and turning mass of a thing
+    var A = 0, X = 0, Y = 0, I = 0;
+    shape.p.forEach(function (p) { p.forEach(function (a, i) { var b = p[(i + 1) % p.length], q = a[0] * b[1] - b[0] * a[1]; A += q / 2; X += q * (a[0] + b[0]) / 6; Y += q * (a[1] + b[1]) / 6; I += q * (a[0] * a[0] + a[0] * b[0] + b[0] * b[0] + a[1] * a[1] + a[1] * b[1] + b[1] * b[1]) / 12; }); });
+    X /= A; Y /= A; I -= A * (X * X + Y * Y);
+    var lo = 1e9; shape.p.forEach(function (p) { p.forEach(function (c) { lo = Math.min(lo, c[1]); }); }); var d = (Y - lo) * LOW; Y -= d; I += A * d * d; // toys with a heavy foot fall over less
+    var b = { name: name, ox: X, oy: Y, im: 1 / A, ii: 1 / I, x: 0, y: 0, a: 0, vx: 0, vy: 0, w: 0, top: 0, low: 0, wide: 0 };
+    b.parts = shape.p.map(function (p) { return convex(p.map(function (c) { return [c[0] - X, c[1] - Y]; })); });
+    b.parts.forEach(function (p) { p.v.forEach(function (c) { b.top = Math.max(b.top, c[1]); b.low = Math.min(b.low, c[1]); b.wide = Math.max(b.wide, Math.abs(c[0])); }); });
+    return b;
+  }
+  function solid(x0, x1, y0, y1) { return { name: '', im: 0, ii: 0, x: 0, y: 0, a: 0, vx: 0, vy: 0, w: 0, parts: [convex([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])] }; }
+
+  function place(b) { // where the corners are now
+    var c = Math.cos(b.a), s = Math.sin(b.a); b.hi = -1e9;
+    b.parts.forEach(function (p) {
+      var a = 1e9, d = -1e9, e = 1e9, f = -1e9;
+      p.w = p.v.map(function (v) { var x = b.x + c * v[0] - s * v[1], y = b.y + s * v[0] + c * v[1]; if (x < a) a = x; if (x > d) d = x; if (y < e) e = y; if (y > f) f = y; return [x, y]; });
+      p.m = p.n.map(function (n) { return [c * n[0] - s * n[1], s * n[0] + c * n[1]]; }); p.b = [a, e, d, f]; if (f > b.hi) b.hi = f;
+    });
+  }
+  function gap(P, Q) { // the side of P that Q is furthest away from
+    var best = -1e9, k = 0;
+    for (var i = 0; i < P.w.length; i++) { var n = P.m[i], v = P.w[i], d = 1e9; for (var j = 0; j < Q.w.length; j++) { var e = (Q.w[j][0] - v[0]) * n[0] + (Q.w[j][1] - v[1]) * n[1]; if (e < d) d = e; } if (d > best) { best = d; k = i; } }
+    return [best, k];
+  }
+  function touch(P, Q, near) { // up to two contact points between two shapes
+    var a = gap(P, Q); if (a[0] > near) return null; var b = gap(Q, P); if (b[0] > near) return null;
+    var flip = b[0] > a[0] + 5e-4, R = flip ? Q : P, I = flip ? P : Q, k = flip ? b[1] : a[1], n = R.m[k], v = R.w[k], u = R.w[(k + 1) % R.w.length], t = [-n[1], n[0]], m = 1e9, j = 0;
+    I.m.forEach(function (q, i) { var d = q[0] * n[0] + q[1] * n[1]; if (d < m) { m = d; j = i; } });
+    var e = I.w[j], f = I.w[(j + 1) % I.w.length], lo = v[0] * t[0] + v[1] * t[1], hi = u[0] * t[0] + u[1] * t[1], s1 = e[0] * t[0] + e[1] * t[1], s2 = f[0] * t[0] + f[1] * t[1], pts = [];
+    if (Math.max(s1, s2) < lo - near || Math.min(s1, s2) > hi + near) return null;
+    [[e, s1, f, s2], [f, s2, e, s1]].forEach(function (q, i) {
+      var p = q[0], s = q[1], o = q[2], z = q[3], c = Math.max(lo, Math.min(hi, s));
+      if (c !== s && Math.abs(z - s) > 1e-9) { var r = Math.max(0, Math.min(1, (c - s) / (z - s))); p = [p[0] + (o[0] - p[0]) * r, p[1] + (o[1] - p[1]) * r]; }
+      var d = (p[0] - v[0]) * n[0] + (p[1] - v[1]) * n[1]; if (d <= near) pts.push({ x: p[0] - n[0] * d / 2, y: p[1] - n[1] * d / 2, d: d, id: (flip ? 1e4 : 0) + k * 100 + j * 2 + i });
+    });
+    return pts.length ? { nx: flip ? -n[0] : n[0], ny: flip ? -n[1] : n[1], pts: pts } : null;
+  }
+
+  function World(shapes) { this.shapes = shapes; this.reset(); }
+  World.prototype = {
+    reset: function () {
+      this.desk = solid(-.8, .8, -.12, 0); this.box = solid(-1.0, 1.0, -6, -.70); this.fixed = [this.desk, this.box]; this.things = []; this.old = {}; this.calm = 0; this.hits = []; this.fell = null; this.n = 0; this.id = 0; this.time = 0;
+      this.fixed.forEach(place);
+    },
+    drop: function (name, x, y, a) { // y = height of the foot of the thing
+      var b = make(name, this.shapes[name]); b.x = x + b.ox; b.y = y + b.oy; b.a = a || 0; b.key = ++this.id; b.down = false; place(b); this.things.push(b); this.calm = 0; return b;
+    },
+    height: function () { var h = 0; this.things.forEach(function (b) { if (b.down && !b.gone && b.hi > h) h = b.hi; }); return h; },
+    step: function () {
+      var T = this.things, C = [], self = this, old = this.old, now = {}, i, j, k; this.time += DT; this.hits = [];
+      var fresh = T.some(function (b) { return !b.down && !b.gone; }); if (this.calm > 40 && !fresh) return;
+      var hold = this.calm > 40; // the pile sleeps until the new thing touches it
+      function pair(A, B) {
+        var near = .02 + Math.hypot(B.vx - A.vx, B.vy - A.vy) * DT; A.parts.forEach(function (P, p) {
+          B.parts.forEach(function (Q, q) {
+            var u = P.b, v = Q.b; if (u[0] > v[2] + near || v[0] > u[2] + near || u[1] > v[3] + near || v[1] > u[3] + near) return;
+            var m = touch(P, Q, near); if (!m) return; m.a = A; m.b = B; m.tx = -m.ny; m.ty = m.nx;
+            m.pts.forEach(function (c) {
+              c.ax = c.x - A.x; c.ay = c.y - A.y; c.bx = c.x - B.x; c.by = c.y - B.y; c.adj = c.d - ((c.bx - c.ax) * m.nx + (c.by - c.ay) * m.ny);
+              var an = c.ax * m.ny - c.ay * m.nx, bn = c.bx * m.ny - c.by * m.nx, at = c.ax * m.ty - c.ay * m.tx, bt = c.bx * m.ty - c.by * m.tx, im = A.im + B.im;
+              c.nm = 1 / (im + A.ii * an * an + B.ii * bn * bn); c.tm = 1 / (im + A.ii * at * at + B.ii * bt * bt);
+              c.key = (A.key || 0) + '/' + B.key + '/' + p + '/' + q + '/' + c.id + (A === self.box ? 'b' : ''); var o = old[c.key]; c.jn = o ? o[0] : 0; c.jt = o ? o[1] : 0; c.mx = 0;
+              c.rv = (B.vx - B.w * c.by - A.vx + A.w * c.ay) * m.nx + (B.vy + B.w * c.bx - A.vy - A.w * c.ax) * m.ny;
+            }); C.push(m);
+          });
+        });
+      }
+      function pairs() { C = []; for (i = 0; i < T.length; i++) { if (T[i].gone) continue; for (k = 0; k < 2; k++) if (!hold || !T[i].down) pair(self.fixed[k], T[i]); for (j = 0; j < i; j++) if (!T[j].gone && (!hold || !T[i].down || !T[j].down)) pair(T[j], T[i]); } }
+      pairs();
+      if (hold && C.some(function (m) { return m.pts.some(function (c) { return c.d < .006; }); })) { this.calm = 0; hold = false; T.forEach(function (b) { if (b.down) b.vx = b.vy = b.w = 0; }); pairs(); }
+      T.forEach(function (b) { b.on = false; }); C.forEach(function (m) { if (m.pts.some(function (c) { return c.d < .004; })) m.a.on = m.b.on = true; });
+      var M = T.filter(function (b) { return !b.gone && (!hold || !b.down); }); T.forEach(function (b) { b.dx = b.dy = b.da = 0; }); this.fixed.forEach(function (b) { b.dx = b.dy = b.da = 0; });
+      function push(m, c, jx, jy) { var A = m.a, B = m.b; A.vx -= A.im * jx; A.vy -= A.im * jy; A.w -= A.ii * (c.ax * jy - c.ay * jx); B.vx += B.im * jx; B.vy += B.im * jy; B.w += B.ii * (c.bx * jy - c.by * jx); }
+      function solve(bias) {
+        C.forEach(function (m) {
+          var A = m.a, B = m.b, S = A.im === 0 ? S0 : S1, ca = Math.cos(A.da), sa = Math.sin(A.da), cb = Math.cos(B.da), sb = Math.sin(B.da);
+          m.pts.forEach(function (c) {
+            var dx = B.dx - A.dx + cb * c.bx - sb * c.by - ca * c.ax + sa * c.ay, dy = B.dy - A.dy + sb * c.bx + cb * c.by - sa * c.ax - ca * c.ay, s = dx * m.nx + dy * m.ny + c.adj, b = 0, ms = 1, is = 0;
+            if (s > 0) b = s / H; else if (bias) { b = Math.max(S[0] * Math.min(0, s + SLOP), -3); ms = S[1]; is = S[2]; }
+            var vx = B.vx - B.w * c.by - A.vx + A.w * c.ay, vy = B.vy + B.w * c.bx - A.vy - A.w * c.ax, l = -c.nm * ms * (vx * m.nx + vy * m.ny + b) - is * c.jn, n = Math.max(0, c.jn + l); l = n - c.jn; c.jn = n; if (n > c.mx) c.mx = n; push(m, c, l * m.nx, l * m.ny);
+          });
+          m.pts.forEach(function (c) {
+            var vx = B.vx - B.w * c.by - A.vx + A.w * c.ay, vy = B.vy + B.w * c.bx - A.vy - A.w * c.ax, l = -c.tm * (vx * m.tx + vy * m.ty), f = MU * c.jn, n = Math.max(-f, Math.min(f, c.jt + l)); l = n - c.jt; c.jt = n; push(m, c, l * m.tx, l * m.ty);
+          });
+        });
+      }
+      for (k = 0; k < SUB; k++) {
+        M.forEach(function (b) { b.vy -= G * H; b.vx *= 1 - .05 * H; b.w *= 1 - (b.on ? 12 : .6) * H; });
+        C.forEach(function (m) { m.pts.forEach(function (c) { push(m, c, c.jn * m.nx + c.jt * m.tx, c.jn * m.ny + c.jt * m.ty); }); });
+        for (j = 0; j < ITER; j++) solve(true);
+        M.forEach(function (b) { b.x += b.vx * H; b.y += b.vy * H; b.a += b.w * H; b.dx += b.vx * H; b.dy += b.vy * H; b.da += b.w * H; });
+        solve(false); solve(false);
+      }
+      C.forEach(function (m) { m.pts.forEach(function (c) { // a small bounce, and who touches what for the first time
+        if (c.rv < -.9 && c.mx > 0) { var A = m.a, B = m.b, v = (B.vx - B.w * c.by - A.vx + A.w * c.ay) * m.nx + (B.vy + B.w * c.bx - A.vy - A.w * c.ax) * m.ny, l = -c.nm * (v + BOUNCE * c.rv), n = Math.max(0, c.jn + l); l = n - c.jn; c.jn = n; push(m, c, l * m.nx, l * m.ny); }
+        if (c.mx > 0) { if (c.rv < -.5) self.hits.push({ x: c.x, y: c.y, v: -c.rv, b: m.b, a: m.a }); now[c.key] = [c.jn, c.jt]; [[m.a, m.b], [m.b, m.a]].forEach(function (q) { if (!q[0].down && q[0].im && (q[1] === self.desk || q[1].down)) { q[0].down = true; self.landed = q[0]; } }); }
+      }); });
+      this.old = hold ? old : now; var e = 0;
+      M.forEach(function (b) { place(b); e = Math.max(e, Math.abs(b.vx), Math.abs(b.vy), Math.abs(b.w) * .2); if (b.y < -.22 && !b.off) { b.off = true; if (!self.fell) self.fell = b; } if (b.y < -7) b.gone = true; });
+      this.calm = !fresh && e < .018 ? this.calm + 1 : hold ? this.calm : 0;
+      this.n = T.filter(function (b) { return b.down && !b.off; }).length;
+    }
+  };
+  return { World: World, make: make, DT: DT };
+})();
+
+// ---- every emoji becomes a picture and an outline
+var shapes = {}, pics = {};
+THINGS.forEach(function (e, i) {
+  var P = 220, c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); c.width = c.height = P;
+  x.font = '150px system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, P / 2, P / 2);
+  var d = x.getImageData(0, 0, P, P).data, pts = [], a, b, y, bottom = 0;
+  for (y = 0; y < P; y++) { for (a = 0; a < P && d[(y * P + a) * 4 + 3] < 90; a++); if (a === P) continue; for (b = P - 1; d[(y * P + b) * 4 + 3] < 90; b--); pts.push([a, y], [b, y]); bottom = y; }
+  if (pts.length < 6) pts = [[60, 60], [160, 60], [160, 160], [60, 160]];
+  var h = hull(pts), k = SIZE / 150; while (h.length > 10) h.splice(smallest(h), 1);
+  shapes[e + i] = { p: [h.map(function (p) { return [(p[0] - P / 2) * k, (bottom - p[1]) * k]; }).reverse()] };
+  pics[e + i] = { c: c, k: k, ox: -P / 2 * k, oy: bottom * k, h: (bottom - pts[0][1]) * k };
+});
+function cross(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+function hull(p) { p = p.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }); function half(q) { var h = []; q.forEach(function (v) { while (h.length > 1 && cross(h[h.length - 2], h[h.length - 1], v) <= 0) h.pop(); h.push(v); }); h.pop(); return h; } return half(p).concat(half(p.slice().reverse())); }
+function smallest(h) { var m = 1e9, k = 0; h.forEach(function (p, i) { var a = Math.abs(cross(h[(i + h.length - 1) % h.length], p, h[(i + 1) % h.length])); if (a < m) { m = a; k = i; } }); return k; }
+
+// ---- the round
+var world = new Pile.World(shapes), order, at, state, hook, wait, time = 0, best = 0, shake = 0;
+function start() { world.reset(); order = THINGS.map(function (e, i) { return e + i; }).sort(function () { return Math.random() - .5; }); at = 0; next(); }
+function next() { state = 'aim'; hook = { name: order[at], t: 0, x: 0, y: world.height() + FALL }; }
+function tap() { if (state === 'over') return start(); if (state !== 'aim' || hook.t < .3) return; world.drop(hook.name, hook.x, hook.y, 0); at++; state = 'fall'; wait = 0; beep(520, 300, .09, .15); }
+function step() {
+  time += Pile.DT; if (state === 'aim') { hook.t += Pile.DT; hook.x = (at % 2 ? 1 : -1) * .66 * Math.cos(hook.t / SPEED * 2 * Math.PI); hook.y += (world.height() + FALL - hook.y) * .1; }
+  world.step(); world.hits.forEach(function (h) { if (h.v > 1 && time - (h.b.last || -1) > .15) { h.b.last = time; beep(170, 60, .13, Math.min(.5, h.v / 8)); } });
+  world.things.forEach(function (b) { if (b.off && !b.told) { b.told = true; beep(880, 170, .5, .2); } });
+  if (state === 'fall') { var b = world.things[world.things.length - 1]; wait += Pile.DT; if ((b.down || b.off) && wait > .8 || wait > 2.4) { if (at < order.length) next(); else { state = 'end'; wait = 0; } } }
+  if (state === 'end' && (wait += Pile.DT) > 2.5) { state = 'over'; best = Math.max(best, world.n); }
+}
+
+// ---- the picture
+var cv = document.getElementById('c'), g = cv.getContext('2d'), cam = 0;
+function draw() {
+  var d = Math.min(3, devicePixelRatio || 1), w = innerWidth, h = innerHeight; if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); } if (cv.height !== Math.round(h * d)) cv.height = Math.round(h * d);
+  var s = Math.min(w / 2.2, h / 3.2), want = Math.max(0, world.height() + FALL + SIZE * 1.5 - (h * .68 - 70) / s); cam += (want - cam) * .07; var gy = h * .68 + cam * s; g.setTransform(d, 0, 0, d, 0, 0);
+  var q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, SKY[0]); q.addColorStop(1, SKY[1]); g.fillStyle = q; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#b57b3f'; g.fillRect(w / 2 - s, gy + .7 * s, 2 * s, h); g.fillStyle = '#e8c58d'; g.fillRect(w / 2 - .08 * s, gy + .7 * s, .16 * s, h);                                    // the box below
+  g.fillStyle = '#f4f4f6'; g.fillRect(w / 2 - .76 * s, gy, .05 * s, .7 * s); g.fillRect(w / 2 + .71 * s, gy, .05 * s, .7 * s); g.fillStyle = DESK; g.fillRect(w / 2 - .8 * s, gy, 1.6 * s, .06 * s);   // the desk
+  g.fillStyle = '#20264a'; g.fillRect(w / 2 - .62 * s, gy + .11 * s, 1.24 * s, .44 * s); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.font = '900 ' + .25 * s + 'px system-ui'; g.fillText(world.n, w / 2, gy + .27 * s); g.fillStyle = '#ffe14a'; g.font = '800 ' + .068 * s + 'px system-ui'; g.fillText(SIGN, w / 2, gy + .465 * s);
+  function put(n, x, y, a, cx, cy) { var p = pics[n], z = p.c.width * p.k * s; g.save(); g.translate(w / 2 + x * s, gy - y * s); g.rotate(-a); g.drawImage(p.c, (p.ox - cx) * s, -(p.oy - cy) * s, z, z); g.restore(); }
+  world.things.forEach(function (b) { if (!b.gone) put(b.name, b.x, b.y, b.a, b.ox, b.oy); });
+  if (state === 'aim') { var up = Math.max(0, .3 - hook.t) * 4, top = gy - (hook.y + up + pics[hook.name].h) * s; g.strokeStyle = '#1b2348'; g.lineWidth = 2; g.beginPath(); g.moveTo(w / 2 + hook.x * s, 0); g.lineTo(w / 2 + hook.x * s, top); g.stroke(); put(hook.name, hook.x, hook.y + up, 0, 0, 0); }
+  var big = Math.min(w / 11, 54); g.fillStyle = '#fff'; g.font = '900 ' + big + 'px system-ui'; if (at === 0 && state === 'aim') { g.fillText(TITLE, w / 2, 90, w - 30); g.font = '800 ' + big * .6 + 'px system-ui'; g.fillText('Tap to drop', w / 2, 90 + big * 1.2); }
+  if (state === 'over') { g.fillText(world.n + ' of ' + THINGS.length, w / 2, 60); g.font = '800 ' + big * .55 + 'px system-ui'; g.fillText('Best: ' + best + '. Tap to play again', w / 2, 60 + big); }
+}
+
+// ---- sound, made on the spot
+var AC; function beep(f0, f1, len, vol) { if (!AC) return; var o = AC.createOscillator(), v = AC.createGain(), t = AC.currentTime; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(v); v.connect(AC.destination); o.start(t); o.stop(t + len); }
+function wake() { var C = window.AudioContext || window.webkitAudioContext; if (!AC && C) AC = new C(); }
+
+cv.addEventListener('click', function () { wake(); tap(); });
+addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); wake(); if (!e.repeat) tap(); } });
+var last = 0, rest = 0; start();
+requestAnimationFrame(function loop(t) { requestAnimationFrame(loop); rest += Math.min(.1, (t - last) / 1000); last = t; while (rest > Pile.DT) { step(); rest -= Pile.DT; } draw(); });
+</script>
+</body>
+</html>

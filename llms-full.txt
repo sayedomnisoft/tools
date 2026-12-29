@@ -2164,3 +2164,29 @@ Q: Can I write an SOP in Excel?
 A: Yes. Excel works well when people tick the steps each time, such as opening or closing. Word is easier to read when the steps need more explanation. Both files on this page are free.
 Q: Do I need ISO 9001 to write an SOP?
 A: No. Any business can write and use an SOP without a certificate. If you want to be certified, or a customer asks for it, read that standard and ask the certification body which documents it expects.
+
+## I Let AI Run My YouTube Channel: 1 Follower = 1 Metre (Live Numbers)
+URL: https://tools.gantry.work/desk.html
+Summary: An AI has until 30 June 2027 to get 100,000 followers. Every follower is one pixel. Start in space, scroll down and find the desk. Real numbers, read every morning.
+Q: Can an AI run a YouTube channel alone?
+A: It can do the work. It finds subjects, writes, draws, cuts and books the films, and it reads the numbers every morning. It cannot make people come.
+Q: What does it need a human for?
+A: I sign in, I say yes or no to anything with my face, my name or my money, and I decide when it is unplugged.
+Q: Do you buy followers?
+A: No. No bought followers, no prizes for following. Then the number would mean nothing.
+Q: What happens on 30 June 2027?
+A: If a desk is at 100,000 metres, the AI stays. If not, I pull the plug.
+
+## Claude + Blender: Free 3D Animation File and Prompt (No MCP, No Plugin)
+URL: https://tools.gantry.work/claude-blender.html
+Summary: Make your first 3D animation with Claude and Blender in 5 minutes: one free Python file, the full prompt, and three changes made with one sentence. No MCP, no plugin.
+Q: Do I need the Blender MCP or an add-on?
+A: No. MCP connects Claude to an open Blender window, which is good when you want to keep working in Blender with your hands. This file runs Blender in the background, so there is nothing to install and nothing to click.
+Q: Which Blender version?
+A: I made and tested it with Blender 5.3. The file also knows the older name of the drawing engine, so it should run from 4.2 on. If you see an error, paste it to Claude together with the file.
+Q: Is it free?
+A: Blender and my files are free, and you may use and change them for your own videos. You can run the film without Claude. For your own changes you need a Claude that may run programs on your computer, see Claude Code .
+Q: How do I get sound?
+A: Ask for the list of sounds with their seconds. For this film: box lands 0.35 s, robot jumps 0.80 s, robot lands 1.40 s, paper 1.40 s. Put one soft sound on each of them in any video editor.
+Q: How long does a film take?
+A: On a laptop with 16 GB: the sheet 4 seconds, 120 pictures 78 seconds. A longer film of 9 seconds with water, fish and a desk took about 4 minutes.
