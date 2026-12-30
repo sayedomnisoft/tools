@@ -2318,6 +2318,8 @@ Q: Is it free?
 A: Yes. You need no account. There is no limit on how long you can use a barcode you made here, and the picture has no watermark.
 Q: Can I use the barcode on products I sell?
 A: In your own shop, yes, with your own numbers. For products sold in other shops or online marketplaces you need numbers from GS1. This page draws the bars for a number you already have. It does not give you a registered number.
+Q: How much does a UPC barcode cost?
+A: GS1 US charges $30 for one number, once, with no yearly fee. A pack of 10 numbers is $250 and $50 every year, a pack of 100 is $750 and $150 every year (read on December 30, 2026). Drawing and printing the bars is free on this page.
 Q: UPC or EAN?
 A: UPC-A has 12 digits and is the usual code in the US and Canada. EAN-13 has 13 digits and is common in the rest of the world. Use the number you were given. If you only need labels for your own shelves, use Code 128.
 Q: Why does the scanner not read it?
@@ -2358,3 +2360,18 @@ Q: How long is a check good for?
 A: Under UCC 4-404, a bank does not have to pay a check (other than a certified check) that is presented more than six months after its date. It may still pay it in good faith. State versions can differ.
 Q: What do I write in the memo?
 A: A short note about what you are paying for, such as "March rent" or an invoice number. The memo can stay empty.
+
+## Sales Tax Calculator: Add It or Take It Out (Reverse)
+URL: https://tools.gantry.work/sales-tax-calculator.html
+Summary: Sales tax calculator: add tax to a price or take it out of a total (reverse). Price, tax and total to the cent, state rates, receipt and Excel file.
+Answer: This sales tax calculator works both ways. To add tax, multiply the price by the rate. To take tax out of a total (reverse sales tax), divide the total by 1 plus the rate. At 7.25%, $100.00 becomes $107.25, rounded to the cent.
+Q: How do I take sales tax out of a total?
+A: Divide the total by 1 plus the rate. At 7.25%, divide by 1.0725: $107.25 divided by 1.0725 is $100.00, so the tax is $7.25. Do not take 7.25% off the total.
+Q: How do I find the sales tax rate from a receipt?
+A: Divide the tax by the price before tax, then multiply by 100. $7.25 of tax on $100.00 is 7.25%. Use only the taxable items. Because the tax is rounded to a cent, the result on a small receipt can be a little off.
+Q: Is sales tax worked out before or after a discount?
+A: It depends on who gives the discount and on your state. New York says a store coupon generally lowers the tax, and a maker's (manufacturer's) coupon generally does not. Ask your state tax office. Source: New York tax bulletin on coupons, read on December 30, 2026.
+Q: Which states have no state sales tax?
+A: Five: Alaska, Delaware, Montana, New Hampshire and Oregon. Local taxes or other taxes can still apply there, so check the address.
+Q: Do I charge the state rate or the rate of the city?
+A: In most states the rate is the state rate plus the county, city or district rates for that sale. Which address counts depends on your state. Look up the exact rate at your state tax office before you charge it.
