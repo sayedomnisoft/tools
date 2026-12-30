@@ -1,0 +1,16 @@
+/* "Or let them fill it in online" box on form pages (30 Dec 2026), written by places_jotform.py. */
+.onl { display: grid; grid-template-columns: minmax(0, 1fr) 172px; column-gap: 34px; align-items: center; margin: 40px 0 34px; padding: 30px 34px 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--blue-wash); }
+.dc-s > .onl { margin: 0; }
+.onl h2, .cx .onl h2, .flag .onl h2 { margin: 0 0 10px; padding: 0; border: 0; font: 800 28px/1.12 var(--font); letter-spacing: -.035em; color: var(--ink); text-wrap: balance; }
+.onl p, .dc .dc-s .onl p { margin: 0 0 18px; max-width: 58ch; font: 400 17px/1.55 var(--serif); color: var(--ink-2); }
+.onl a.cta.cta { display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 52px; margin: 0; padding: 0 24px; border-radius: 13px; font: 750 17.5px/1.2 var(--font); letter-spacing: -.015em; text-align: center; }
+.onl p.onl-free, .dc .dc-s .onl p.onl-free { margin: 0 0 16px; font: 700 16px/1.4 var(--font); color: var(--ink); }
+.onl p.onl-s, .dc .dc-s .onl p.onl-s { margin: 16px 0 0; max-width: 72ch; font: 400 13.5px/1.55 var(--font); color: var(--ink-2); }
+.onl svg { display: block; width: 172px; height: auto; }
+@media (max-width: 720px) {
+  .onl { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 20px; border-radius: 18px; }
+  .onl h2, .cx .onl h2, .flag .onl h2 { font-size: 24px; }
+  .onl svg { width: 150px; margin: 20px auto 0; }
+  .onl a.cta.cta { display: flex; width: 100%; }
+}
+@media print { .onl { display: none !important; } }
