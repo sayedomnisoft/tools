@@ -1,0 +1,99 @@
+/* Sales tax calculator page (30 Dec 2026). HTML comes from build_salestax.py */
+.st [hidden] { display: none !important; }
+.st .pccard > .sub { max-width: 74ch; }
+.st-card { box-sizing: border-box; padding: 16px 18px 18px; border: 1px solid var(--rule); border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
+.st-modes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; margin-bottom: 12px; }
+.st-m { min-height: 52px; padding: 0 10px; border: 2px solid var(--blue); border-radius: 12px; background: #fff; color: var(--blue); font: 800 19px/1.2 var(--font); cursor: pointer; }
+.st-m.st-small { border-width: 1px; font-size: 14px; }
+.st-m[aria-pressed=true] { background: var(--blue); color: #fff; }
+.st-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.st-in { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 10px; }
+.st label span { display: block; margin: 0 0 4px; font: 700 14px/1.3 var(--font); color: var(--ink-2); }
+.st .st-in input, .st .st-foot input { display: block; box-sizing: border-box; width: 100%; min-width: 0; height: 52px; margin: 0; padding: 0 12px; border: 2px solid var(--blue); border-radius: 10px; background: #fff; color: var(--ink); font: 800 23px/1.2 var(--font); }
+.st p.st-msg { margin: 6px 0 0; font: 500 13.5px/1.4 var(--font); color: var(--ink-2); }
+.st p.st-msg.bad { color: #c4303a; font-weight: 700; font-size: 15px; }
+.st dl { margin: 0; }
+.st dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; padding: 7px 14px; border-bottom: 1px solid var(--rule); }
+.st dt { font: 650 15px/1.3 var(--font); color: var(--ink-2); }
+.st dd { margin: 0; font: 850 25px/1.2 var(--font); color: var(--ink); overflow-wrap: anywhere; }
+.st dl > div.st-tot { border: 0; border-radius: 12px; background: #fbf1b0; }
+.st dl > .st-tot dd { font-size: 32px; font-weight: 900; }
+.st-b { min-height: 44px; min-width: 58px; padding: 0 14px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--blue); font: 700 14px/1.2 var(--font); cursor: pointer; }
+.st-b:hover { border-color: var(--blue); } .st-b:disabled { color: var(--ink-3); cursor: default; }
+.st-b.st-main { background: var(--blue); border-color: var(--blue); color: #fff; } .st-b.st-main:disabled { opacity: .5; }
+.st-copy { width: 100%; margin-top: 8px; }
+.st-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; margin-bottom: 14px; } .st .st-files a { text-decoration: none; }
+.st .dc-s h2 { font: 800 27px/1.15 var(--font); letter-spacing: -.03em; color: var(--ink); margin: 0 0 12px; }
+.st .dc-s h3 { font: 750 17px/1.3 var(--font); color: var(--ink); margin: 0 0 4px; }
+.st-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; }
+.st-two > div { padding: 14px 16px; border-radius: 14px; border: 2px solid #c4303a; background: #fff; }
+.st-two > div.st-good { border-color: #1f7a4d; }
+.st .dc-s .st-two p { margin: 0; }
+.st .dc-s .st-two p.st-big { font: 900 32px/1.3 var(--font); color: #c4303a; } .st .dc-s .st-two .st-good p.st-big { color: #1f7a4d; }
+.st .dc-s .st-rec { margin-bottom: 12px; }
+.st .dc-s .st-rec ol { margin: 0 0 8px; padding: 0; list-style: none; }
+.st .dc-s .st-rec li { display: grid; grid-template-columns: minmax(0, 1fr) 80px 120px 92px 110px; gap: 8px; align-items: center; margin: 0 0 8px; max-width: none; }
+.st .st-rec li input:not([type=checkbox]) { box-sizing: border-box; width: 100%; min-width: 0; height: 44px; margin: 0; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); font: 500 16px/1.2 var(--font); }
+.st-rec li label { display: flex; align-items: center; gap: 6px; min-height: 44px; font: 600 14px/1 var(--font); color: var(--ink-2); }
+.st-rec li input[type=checkbox] { width: 22px; height: 22px; margin: 0; }
+.st-rec output { text-align: right; font: 750 16px/1.3 var(--font); color: var(--ink); overflow-wrap: anywhere; } .st-rec output.bad { color: #c4303a; }
+.st-foot { display: grid; grid-template-columns: 160px minmax(0, 360px); justify-content: space-between; align-items: start; gap: 16px; margin: 14px 0 10px; }
+.st-warn { padding: 12px 16px; border-radius: 12px; background: #fbf1b0; }
+.st-t { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; color: var(--ink); }
+.st-t th, .st-t td { padding: 6px 10px; border-bottom: 1px solid var(--rule); font: 500 15.5px/1.35 var(--font); text-align: left; vertical-align: middle; }
+.st-t tbody tr:last-child > * { border-bottom: 0; }
+.st-t thead th { background: #141b3d; color: #fff; font-weight: 750; font-size: 13.5px; }
+.st-t tbody th { font-weight: 750; }
+.st-states th span:not(.st-vh) { display: block; font: 500 12.5px/1.35 var(--font); color: var(--ink-3); }
+.st-states td.st-r { font-weight: 850; font-size: 17px; white-space: nowrap; }
+.st-states td a { display: inline-block; padding: 12px 0; white-space: nowrap; font-size: 14px; }
+.st-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.st-qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.st-q caption { text-align: left; padding: 0 0 4px; font: 800 16px/1.3 var(--font); color: var(--ink); }
+.st-q th, .st-q td { text-align: right; padding: 5px 8px; font-size: 14.5px; }
+.st .dc-s ul.st-fx { margin: 0 0 12px; padding: 0; list-style: none; }
+.st .dc-s .st-fx li { display: grid; grid-template-columns: 250px minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; margin: 0; max-width: none; padding: 10px 0; border-top: 1px solid var(--rule); }
+.st-fx li b { display: block; font: 750 15.5px/1.3 var(--font); color: var(--ink); } .st-fx li span { display: block; font: 500 13px/1.4 var(--font); color: var(--ink-3); }
+.st-fx code { padding: 9px 12px; border-radius: 9px; background: #f1f3f9; font: 500 14px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; }
+.st .st-fq summary { min-height: 44px; box-sizing: border-box; padding-block: 10px; }
+.st #gantry-trust { margin-inline: min(0px, calc(50% - min(540px, 50vw - 24px))); }
+#calc, #receipt, #states { scroll-margin-top: 12px; }
+#sheet { display: none; }
+@media (max-width: 760px) {
+  .st-grid, .st-two { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .st-qs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st .dc-s .st-rec li { grid-template-columns: 62px minmax(0, 1fr) auto; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  .st-rec li .st-n { grid-column: 1 / -1; }
+  .st-rec output { grid-column: 1 / -1; } .st-rec output:empty { display: none; }
+  .st-foot { grid-template-columns: minmax(0, 1fr); }
+  .st .dc-s .st-fx li { grid-template-columns: minmax(0, 1fr) auto; } .st-fx li > div { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .st .pccard > .sub { font-size: 15px; line-height: 1.45; }
+  .st-card { padding: 10px; }
+  .st-modes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-bottom: 8px; }
+  .st-m { min-height: 46px; font-size: 17px; }
+  .st-m.st-small { grid-column: 1 / -1; grid-row: 2; min-height: 44px; }
+  .st dl > div { padding: 4px 10px; } .st dd { font-size: 21px; } .st dl > .st-tot dd { font-size: 27px; }
+  .st-t th, .st-t td { padding: 5px 6px; font-size: 14px; }
+  .st-states .st-b { min-width: 46px; padding: 0 8px; }
+  .st-qs { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 359px) {
+  .st-t.st-states th, .st-t.st-states td { padding: 5px 3px; font-size: 13px; overflow-wrap: anywhere; }
+  .st-states td.st-r { font-size: 14px; } .st-states td a { font-size: 12.5px; }
+  .st .st-states .st-b { min-width: 40px; padding: 0 5px; }
+}
+@media print {
+  @page { margin: 15mm; }
+  body:has(> #sheet) > *:not(#sheet) { display: none !important; }
+  body:has(> #sheet) { background: #fff; margin: 0; padding: 0; min-height: 0; display: block; }
+  body:has(> #sheet) > #sheet { display: block; color: #000; font-family: Arial, sans-serif; }
+  #sheet h2 { margin: 0 0 6pt; font: 800 22pt/1.2 Arial, sans-serif; }
+  #sheet p { margin: 0 0 12pt; font: 400 11pt/1.3 Arial, sans-serif; color: #000; }
+  #sheet table { width: 100%; border-collapse: collapse; }
+  #sheet th, #sheet td { border-bottom: .6pt solid #888; padding: 5pt 4pt; font: 400 11pt/1.3 Arial, sans-serif; text-align: right; overflow-wrap: anywhere; }
+  #sheet th:first-child, #sheet td:first-child { text-align: left; }
+  #sheet thead th { font-weight: 700; border-bottom: 1.4pt solid #000; }
+  #sheet .s-t { width: 55%; margin: 10pt 0 0 45%; }
+}

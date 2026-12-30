@@ -83,3 +83,7 @@
   #sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 .bc #gantry-trust { margin-inline: min(0px, calc(50% - min(540px, 50vw - 24px))); }
+
+.bc #cost p { margin-top: 16px; }
+.bc #cost h2 + p { margin-top: 10px; }
+.bc #cost h3 { margin: 24px 0 10px; }
