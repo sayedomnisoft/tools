@@ -1,4 +1,4 @@
-/* Automation platform cost: n8n vs Make vs Zapier. Prices read 22 Dec 2026 (see the page's source list).
+/* Automation platform cost: n8n vs Make vs Zapier. Zapier and Make read 30 Dec 2026, n8n and servers 22 Dec 2026 (see the page's source list).
    Runs in the browser; also loaded by node when the page is built, so the worked examples use the same sums. */
 (function (root) {
   'use strict';
@@ -6,7 +6,7 @@
   // Zapier Professional, US$ a month: [tasks, billed yearly, billed monthly]
   var ZAP = [[750, 19.99, 29.99], [1500, 39, 58.5], [2000, 49, 73.5], [5000, 89, 133.5], [10000, 129, 193.5], [20000, 189, 283.5], [50000, 289, 433.5], [100000, 489, 733.5], [200000, 769, 1149], [300000, 1069, 1599], [400000, 1269, 1899], [500000, 1499, 2199], [750000, 1999, 2999], [1000000, 2199, 3299], [1500000, 2999, 4499], [1750000, 3199, 4799], [2000000, 3389, 5099]];
   // Make Core, US$ a month: [credits, billed yearly, billed monthly]
-  var MAKE = [[10000, 9, 10.59], [20000, 16, 18.82], [40000, 29, 34.12], [80000, 55, 64.71], [150000, 99, 116.47]];
+  var MAKE = [[10000, 9, 10.59], [20000, 16, 18.82], [40000, 29, 34.12], [80000, 55, 64.71], [150000, 99, 116.47], [300000, 182.16, 214.31]];
   // n8n Cloud, EUR a month: [executions, billed yearly, billed monthly, plan]
   var N8N = [[2500, 20, 24, 'Starter'], [10000, 50, 60, 'Pro'], [50000, 120, 144, 'Pro, 50,000 runs']];
 
@@ -32,8 +32,7 @@
     else if ((t = pick(MAKE, credits))) {
       m.cost = t[col]; m.plan = 'Core, ' + fmt(t[0]) + ' credits';
       if (credits <= 1000) m.note = 'The free plan allows 2 active scenarios only.';
-      else if (t[0] > 10000 || !yr) m.note = 'This price was last read in September 2026. Check it on Make before you buy.';
-    } else { m.cost = null; m.plan = 'Above 150,000 credits: not priced here'; m.note = 'Check the larger tiers on Make.'; }
+    } else { m.cost = null; m.plan = 'Above 300,000 credits: Pro plan or higher'; m.note = 'Check the larger tiers on Make.'; }
     out.push(m);
 
     var n = { key: 'n8ncloud', name: 'n8n Cloud', uses: fmt(total) + ' executions' };
