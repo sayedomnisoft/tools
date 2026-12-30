@@ -1624,10 +1624,14 @@ A: Yes, but you swap the circles. Make has Microsoft 365 Email and Microsoft 365
 Q: Is it safe to put customer details through Make?
 A: Customer names and emails will pass through Make and your Google account, so treat them like any other system that holds personal data. Give access only to people who need it, and delete what you no longer use.
 
-## n8n vs Make vs Zapier Pricing: Monthly Cost Calculator
+## Zapier Pricing Calculator: Cost a Month vs Make and n8n
 URL: https://tools.gantry.work/n8n-vs-make-vs-zapier-cost-calculator.html
-Summary: Compare Zapier, Make.com and n8n Cloud pricing for your own runs and steps, plus a self-hosted n8n estimate. Prices checked 22 Dec 2026.
+Summary: Zapier pricing for your own number of tasks: from US$19.99 a month for 750 to US$129 for 10,000. See what the same work costs in Make and n8n.
 Answer: Job, one workflow Zapier Make n8n Cloud n8n own server WhatsApp order to a sheet Read the message, add a row, send a reply. 300 runs, 3 steps US$39 US$9 about US$21.41 US$12 Invoice reminder Find the overdue invoice, send the email, log it. 150 runs, 3 steps US$19.99 US$0 about US$21.41 US$12 Website lead to CRM Check for a duplicate, create the contact and deal, alert sales, send a reply. 1,500 runs, 5 steps US$129 US$9 about US$21.41 US$12 A month, paid yearly, US dollars before GST. Assumed volumes. The WhatsApp case uses a webhook, so it needs a paid Zapier plan. WhatsApp message charges are extra: work those out here .
+Q: How much does Zapier cost a month?
+A: The Professional plan costs US$19.99 a month for 750 tasks, US$49 for 2,000 and US$129 for 10,000 when you pay yearly. Paid monthly it is US$29.99, US$73.50 and US$193.50. Team starts at US$69 for 2,000 tasks.
+Q: Is Zapier free?
+A: There is a free plan with 100 tasks a month and two-step Zaps: one trigger and one action. Webhooks, premium apps and longer Zaps need a paid plan.
 Q: Is n8n cheaper than Zapier?
 A: For most business workflows, yes. n8n counts one execution for a whole run, while Zapier counts a task for each action. 2,000 runs with 5 actions is 10,000 Zapier tasks, US$129 a month billed yearly, against 2,000 n8n Cloud executions on the €20 Starter plan.
 Q: What is the difference between a task, a credit and an execution?
@@ -2190,3 +2194,20 @@ Q: How do I get sound?
 A: Ask for the list of sounds with their seconds. For this film: box lands 0.35 s, robot jumps 0.80 s, robot lands 1.40 s, paper 1.40 s. Put one soft sound on each of them in any video editor.
 Q: How long does a film take?
 A: On a laptop with 16 GB: the sheet 4 seconds, 120 pictures 78 seconds. A longer film of 9 seconds with water, fish and a desk took about 4 minutes.
+
+## Xero Pricing UK: Plans, VAT and Payroll Cost Calculator
+URL: https://tools.gantry.work/xero-pricing-calculator-uk.html
+Summary: Xero pricing UK: £7, £18, £39, £55 or £70 a month plus VAT. Find the plan that covers your invoices, bills and payroll, and see your full monthly bill.
+Answer: Xero pricing in the UK is £7, £18, £39, £55 or £70 a month, excluding VAT. Your plan depends on whether you are VAT registered, how many invoices and bills you have, who is on payroll or claims expenses, and whether you need foreign currency or projects.
+Q: How much is Xero a month in the UK?
+A: Simple is £7, Ignite £18, Grow £39, Comprehensive £55 and Ultimate £70 a month, excluding VAT. With 20% VAT that is £8.40, £21.60, £46.80, £66 and £84. Extras such as payroll can add to the bill.
+Q: What is the cheapest Xero plan?
+A: Simple, at £7 a month excluding VAT. It is only for businesses that are not VAT registered. It has 10 invoices a month, no bills and no payroll. A VAT registered business starts at Ignite, £18.
+Q: Does Xero charge per user?
+A: There is no fee for each user who logs in. There are charges per person for extras: payroll, expense claims and projects, above what your plan includes.
+Q: Is payroll included in Xero?
+A: From Grow, for 1 person. Comprehensive includes 5 people and Ultimate 10. On Ignite payroll is optional at £1.50 a person. Simple has no payroll.
+Q: Can I change Xero plans later?
+A: Yes. You can upgrade at any time. After an upgrade you can move down to a cheaper plan again after 1 month.
+Q: Is there a free trial?
+A: Xero's UK page offered one month free on 30 December 2026. Check the offer on the page before you start, because offers change.
