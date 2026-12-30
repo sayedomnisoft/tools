@@ -269,7 +269,7 @@ A: It includes published onboarding fees where a vendor lists them as required, 
 
 ## Overdue Invoice Reminder Writer (Free)
 URL: https://tools.gantry.work/invoice-chaser.html
-Summary: Upload your aged receivables from Xero or QuickBooks and get a ready-to-send payment reminder for every late customer. Free, no signup, stays in your browser.
+Summary: Type in one late invoice and get three payment reminder emails: friendly, firm and final, with the day to send each. Or upload your whole list. Free.
 Answer: A polite overdue invoice reminder names the invoice number, the amount, the due date and how to pay, then asks one question. Stay friendly for the first two weeks, ask for a payment date after that, and say what happens next only in the final reminder. Before sending, check for payments received and open disputes. How this tool sets the tone, by the customer's oldest overdue invoice: Days overdue Example subject line What the message does 1 to 14: friendly Friendly reminder: INV-1018 from Example Trading Assumes an oversight and offers to fix a problem with the invoice 15 to 44: firm Overdue: S$6,500.00 outstanding with Example Trading Asks for a payment date by the end of the week 45 or more: final Final reminder: S$2,800.00 overdue with Example Trading Asks for payment within 7 days and says new orders may go on hold Example figures. Last checked 15 December 2026 against the messages the tool writes.
 Q: How do I write a polite overdue invoice reminder?
 A: Name the invoice number, the amount, the due date and how to pay, then ask one question. Assume an oversight in the first message: say that the customer can ignore it if payment is on the way, and offer to fix anything wrong with the invoice.
@@ -2228,3 +2228,133 @@ Q: What happens after the 3 months?
 A: The 50% off ends and you pay the full price. For example, Plus goes from $70 to $140 a month.
 Q: What costs less than QuickBooks?
 A: It depends on your size. For 3 people and 40 invoices a month, Xero Growing is $59 and FreshBooks Plus with 2 team members is $65, against $85 for QuickBooks Essentials. For one user, QuickBooks has Free and Lite at $20, FreshBooks Lite is $23 and Xero Early is $27. The limits differ, so check them.
+
+## 90 Days From Today: 30, 45, 60, 90 or 180 Days (Calculator)
+URL: https://tools.gantry.work/days-from-today.html
+Summary: See the date 30, 45, 60, 90, 120 or 180 days from today, with the weekday. Count business days, add a calendar reminder, get a free 2027 PDF and Excel.
+Answer: To find the date 90 days from today, count 90 calendar days, starting with tomorrow as day 1. The answer below uses the date on your device.
+Q: What is 90 days from today?
+A: Count 90 calendar days, with tomorrow as day 1. Weekends and holidays count.
+Q: Does today count?
+A: Usually not. Today is day 0 and tomorrow is day 1. Some contracts count the first day. Then the last day is one day earlier.
+Q: Is 90 days the same as 3 months?
+A: Not always. Months have 28 to 31 days, so 3 months can be 89 to 92 days.
+Q: What is 90 business days from today?
+A: It is much later than 90 calendar days, about 18 weeks, because weekends and holidays do not count.
+Q: How many weeks is 45 days?
+A: 45 days is 6 weeks and 3 days.
+
+## Julian Date Calendar 2027 and Today's Julian Date (Free PDF)
+URL: https://tools.gantry.work/julian-date-calendar.html
+Summary: Today's Julian date and the full 2027 Julian date calendar: convert batch codes both ways, find best before dates, and get the free PDF and Excel files.
+Answer: A Julian date, as printed on batch codes, is the number of the day in the year. In 2027, Jan 1 is 001 and Dec 31 is 365. See today's Julian date below, turn a code into a date, or get the whole year as a free PDF or Excel file.
+Q: What is today's Julian date?
+A: It is the number of today in the year, from 001 on Jan 1. The box at the top of this page reads the date from your own device and shows the number.
+Q: How do I read a 4-digit code?
+A: The first digit is the last digit of the year. The other three are the day. 7011 is day 011 of a year that ends in 7, for example Jan 11, 2027. The same code was also used for Jan 11, 2017.
+Q: What is day 100 in 2027?
+A: Day 100 of 2027 is Saturday, Apr 10, 2027.
+Q: Is this the Julian calendar?
+A: No. The Julian calendar is the old calendar of Julius Caesar. Today it runs 13 days behind the calendar we use. A batch code uses our normal calendar and only counts the days of the year.
+Q: Is it the astronomers' Julian Date?
+A: No. Astronomers count days without a break from 4713 BC. At noon Universal Time on Jan 1, 2027 their Julian Date is 2461407. A batch code starts again at 001 every year.
+Q: Does every company use the same code?
+A: No. Some add a line number or letters, and some put the year last. If a code does not fit, ask the maker.
+
+## 2027 Calendar with Week Numbers: What Week Is It? (Free PDF)
+URL: https://tools.gantry.work/calendar-with-week-numbers.html
+Summary: What week is it? See today's week number, the 2027 calendar with week numbers (ISO or US), a date converter, and free PDF and Excel files.
+Q: What week is it now?
+A: The yellow box at the top of this page shows it, taken from the date on your own device. Switch between ISO week and US week there.
+Q: How many weeks are in 2027?
+A: There are 52 ISO weeks in ISO year 2027, from January 4, 2027 to January 2, 2028. With US numbering (WEEKNUM) the calendar year 2027 has 53 numbered weeks, and week 1 is only January 1 and 2.
+Q: When does week 1 of 2027 start?
+A: ISO week 1 of 2027 starts on Monday, January 4, 2027. US week 1 starts on Friday, January 1, 2027.
+Q: Why does Excel show another week number?
+A: WEEKNUM(date) counts the US way: week 1 holds January 1 and weeks start on Sunday. For ISO weeks use ISOWEEKNUM(date) or WEEKNUM(date,21). For Monday, March 22, 2027, ISOWEEKNUM gives 12 and WEEKNUM gives 13.
+Q: Which years have 53 weeks?
+A: ISO years with 53 weeks from 2026 to 2037: 2026, 2032 and 2037. All other years in that range have 52. With WEEKNUM every year reaches at least 53, and 2028 reaches 54.
+Q: What is week 12 of 2027?
+A: ISO week 12 is Mon, Mar 22 to Sun, Mar 28, 2027. US week 12 is Sun, Mar 14 to Sat, Mar 20, 2027.
+
+## How Many Weeks in a Year? 52 Weeks, Work Days and Pay Periods
+URL: https://tools.gantry.work/how-many-weeks-in-a-year.html
+Summary: A year has 52 weeks and 1 day, a leap year 52 weeks and 2 days. See work days, work hours, pay periods and weeks left, 2025 to 2032.
+Q: How many weeks are in 2027?
+A: 2027 has 365 days: 52 weeks and 1 day. It starts and ends on a Friday. In the ISO week count, ISO year 2027 has 52 weeks.
+Q: How many work weeks are in a year?
+A: A year has 52 weeks. Take away vacation and holidays. With 2 weeks of vacation and 12 holidays in 2027, a Monday to Friday job has 239 work days, or 47.8 work weeks.
+Q: How many work days are in 2027?
+A: 2027 has 261 weekdays. 12 US federal holidays fall on or are observed on a weekday in 2027, which leaves 249 work days. Many companies give other holidays.
+Q: How many weeks are in a leap year?
+A: 52 weeks and 2 days, 366 days in all. 2028 and 2032 are leap years.
+Q: Why do some years have 53 weeks?
+A: A week number belongs to a whole week. In the ISO count a year has 53 weeks when it starts on a Thursday, or is a leap year that starts on a Wednesday. From 2025 to 2032 that happens in 2026 and 2032.
+Q: How many Fridays are in 2027?
+A: 53. January 1, 2027 and December 31, 2027 are both Fridays.
+
+## Military Time Chart and Converter, with Minutes to Decimal
+URL: https://tools.gantry.work/military-time-chart.html
+Summary: Military time chart and converter: 0000 to 2300 in 12-hour time, how to say it, and minutes to decimal for time cards. Free PDF and Excel files.
+Answer: This military time chart shows every hour from 0000 to 2300 in 12-hour time and how to say it. After noon, take away 12: 1600 is 4:00 PM. Type any time below to convert it, with decimal hours for your time card.
+Q: What is 1600 in military time?
+A: 1600 is 4:00 PM. Take 12 away from 16. You say "sixteen hundred hours".
+Q: Is midnight 0000 or 2400?
+A: Both mean midnight. 0000 is the start of a day and 2400 is the end of a day. Clocks show 0000. Use 2400 only to say that something ends at midnight.
+Q: How do I say 0905?
+A: One common way is "zero nine oh five hours". Many people also say "oh nine oh five".
+Q: What is 30 minutes in decimal?
+A: 30 minutes is 0.50 of an hour, because 30 divided by 60 is 0.5. So 7 hours 30 minutes is 7.50 hours.
+Q: How do I add up military times?
+A: Do not add them like normal numbers, because an hour has 60 minutes, not 100. Turn each time into decimal hours first. For hours worked, take the start from the end, then take away the break.
+Q: Is military time the same as the 24-hour clock?
+A: Both count the hours of the day from 0 to 23. The usual difference is how they are written and said: military time has no colon (1625, not 16:25) and people often add the word "hours".
+
+## Barcode Generator: Free Barcodes and Label Sheets to Print
+URL: https://tools.gantry.work/barcode-generator.html
+Summary: Free barcode generator for Code 128, EAN-13, UPC-A, Code 39 and ITF-14. Download SVG or PNG, or print full label sheets from your list of products.
+Answer: This free barcode generator draws your barcode as you type. Choose Code 128, EAN, UPC, Code 39 or ITF-14, then download a sharp SVG or PNG. For shelves and products, paste a list and print a whole sheet of labels with names and prices. Everything stays in your browser, nothing is sent.
+Q: Is it free?
+A: Yes. You need no account. There is no limit on how long you can use a barcode you made here, and the picture has no watermark.
+Q: Can I use the barcode on products I sell?
+A: In your own shop, yes, with your own numbers. For products sold in other shops or online marketplaces you need numbers from GS1. This page draws the bars for a number you already have. It does not give you a registered number.
+Q: UPC or EAN?
+A: UPC-A has 12 digits and is the usual code in the US and Canada. EAN-13 has 13 digits and is common in the rest of the world. Use the number you were given. If you only need labels for your own shelves, use Code 128.
+Q: Why does the scanner not read it?
+A: Check four things. Print at 100%, not "fit to page". Keep the white space on both sides. Use black on white, on matte paper if you can. Make the label bigger or the code shorter. Some scanners also have a type switched off: see the scanner manual.
+Q: Can I print barcodes from Excel?
+A: Yes. Select the code, name and price columns in Excel, copy them, and paste them into the label list above. Set the code column to Text first, so Excel keeps the zeros at the front and does not shorten long numbers.
+
+## Freight Class Calculator: Density and Class from Size and Weight
+URL: https://tools.gantry.work/freight-class-calculator.html
+Summary: Freight class calculator for LTL pallets: type size and weight, get density and class from the 13-step scale. Up to 10 rows, free PDF and Excel.
+Answer: This freight class calculator turns the size and weight of a pallet into density and freight class. Multiply length, width and height in inches, divide by 1,728 for cubic feet, then divide pounds by cubic feet. The density scale gives the class.
+Q: What is freight class?
+A: A number that less-than-truckload (LTL) carriers use to group goods when they price a shipment. The classes come from the National Motor Freight Classification (NMFC), published by the NMFTA. On the density scale a lower number goes with denser freight, from class 400 down to class 50.
+Q: How do I work out the density?
+A: Measure length, width and height in inches at the longest points. Multiply the three and divide by 1,728 to get cubic feet. Divide the weight in pounds by the cubic feet. A 48 x 40 x 48 inch pallet of 500 pounds has 53.33 cubic feet and 9.38 pounds per cubic foot.
+Q: What changed in 2025?
+A: On July 19, 2025 a 13-step density scale replaced the earlier 11-step scale. It added classes 50 and 55 at the dense end. About 2,000 item listings moved to classes based on density.
+Q: Is the class only about density?
+A: No. The classification looks at four things: density, stowability, handling and liability. Many goods have their own item number and class. Ask your carrier for the item number of your goods.
+Q: Do I count the pallet?
+A: Yes. Put the pallet in the height and in the weight. Measure to the longest points, also when a box or wrap sticks out over the edge.
+Q: What is class 50, 70 and 100?
+A: On the density scale, class 50 is 50 pounds per cubic foot or more. Class 70 is 15 but less than 22.5. Class 100 is 8 but less than 10. The table shows the other steps.
+
+## How to Write a Check: Type the Amount, Get It in Words
+URL: https://tools.gantry.work/how-to-write-a-check.html
+Summary: How to write a check in six steps. Type the amount and get it in words for the check line, with a sample check, a table, and free PDF and Excel files.
+Answer: How to write a check: fill in the date, the payee, the amount in numbers, the amount in words and a memo, then sign. Type your amount below to get the words for the check line.
+Q: How do I write a check with cents?
+A: Write the dollars in words, then "and", then the cents as a fraction of 100. $45.07 is "Forty-five and 07/100". In the box, write 45.07.
+Q: How do I write 1,500 on a check?
+A: In the box write 1,500.00. On the words line write "One thousand five hundred and 00/100". "Fifteen hundred and 00/100" names the same amount.
+Q: What if the numbers and the words are different?
+A: Under UCC 3-114, words prevail over numbers. Do not count on that to fix a mistake: write VOID across the check and write a new one.
+Q: Can I write a check to myself?
+A: Yes, you can write your own name after "Pay to the order of" and sign as usual. How you can deposit or cash it depends on your bank, so ask there first.
+Q: How long is a check good for?
+A: Under UCC 4-404, a bank does not have to pay a check (other than a certified check) that is presented more than six months after its date. It may still pay it in good faith. State versions can differ.
+Q: What do I write in the memo?
+A: A short note about what you are paying for, such as "March rent" or an invoice number. The memo can stay empty.
