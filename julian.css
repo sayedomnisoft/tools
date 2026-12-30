@@ -1,0 +1,90 @@
+/* Julian date calendar page (30 Dec 2026). HTML comes from build_julian.py */
+.jd [hidden] { display: none !important; }
+.jd .pccard > .sub { max-width: 74ch; }
+.jd-now { margin-top: 6px; padding: 18px 24px 20px; border-radius: 18px; background: #fbf1b0; }
+.jd .jd-now p { margin: 0; max-width: none; color: var(--ink); }
+.jd .jd-now .jd-day { font: 650 18px/1.35 var(--font); }
+.jd .jd-now .jd-big { margin: 2px 0 6px; font: 800 38px/1.15 var(--font); letter-spacing: -.035em; }
+.jd-big b { font: 900 76px/1 var(--font); letter-spacing: -.05em; vertical-align: -4px; }
+.jd .jd-now .jd-ways { font: 500 14.5px/1.45 var(--font); margin-bottom: 8px; }
+.jd ul.jd-codes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.jd .jd-codes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 8px; margin: 0; padding: 8px 8px 8px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--rule); max-width: none; }
+.jd-codes span { grid-column: 1 / -1; font: 600 12px/1.3 var(--font); color: var(--ink-3); }
+.jd-codes b { font: 850 23px/1.2 var(--font); color: var(--ink); overflow-wrap: anywhere; }
+.jd-cp { min-height: 44px; min-width: 62px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--blue); font: 700 13.5px/1 var(--font); cursor: pointer; }
+.jd-cp:hover { border-color: var(--blue); } .jd-cp:disabled { color: var(--ink-3); cursor: default; }
+.jd-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; margin-bottom: 14px; } .jd .jd-files a { text-decoration: none; }
+.jd-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.jd-card { padding: 18px 20px 20px; border: 1px solid var(--rule); border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
+.jd .dc-s .jd-card h3 { margin: 0 0 12px; font: 750 19px/1.3 var(--font); color: var(--ink); }
+.jd .dc-s h2 { font: 800 27px/1.15 var(--font); letter-spacing: -.03em; color: var(--ink); margin: 0 0 12px; }
+.jd .jd-card label { display: block; margin: 0 0 4px; font: 650 13.5px/1.3 var(--font); color: var(--ink-2); }
+.jd .jd-card input, .jd .jd-card select { display: block; box-sizing: border-box; width: 100%; min-width: 0; height: 48px; margin: 0 0 10px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 650 17px/1.2 var(--font); }
+.jd .jd-card input[type=date] { -webkit-appearance: none; appearance: none; text-align: left; }
+.jd .jd-card p.jd-res { margin: 4px 0 10px; max-width: none; font: 500 18px/1.45 var(--font); color: var(--ink); } .jd-res b { font-weight: 900; background: #ffe45c; padding: 0 6px; border-radius: 6px; }
+.jd .jd-card p.jd-res.bad { color: #c4303a; font-weight: 650; }
+.jd .jd-card p.jd-note { margin: 8px 0 0; max-width: none; font: 500 14px/1.45 var(--font); color: var(--ink-2); }
+.jd .jd-card ul.jd-codes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.jd-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
+.jd-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+.jd-label { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; padding: 14px 16px; border: 2px dashed #cdbf77; border-radius: 14px; background: #fffbe2; }
+.jd-label span { grid-column: 1 / -1; font: 700 13px/1.3 var(--font); color: var(--ink-2); }
+.jd-label b { font: 900 34px/1.2 var(--font); letter-spacing: -.03em; color: var(--ink); }
+.jd-label small { grid-column: 1; grid-row: 3; font: 550 14px/1.4 var(--font); color: var(--ink-2); }
+.jd-label .jd-cp { grid-column: 2; grid-row: 2 / 4; }
+.jd-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 0 0 10px; }
+.jd-years { display: flex; gap: 6px; } .jd .jd-years button[aria-pressed="true"] { background: #141b3d; border-color: #141b3d; color: #fff; }
+.jd .dc-s > p.jd-hint { display: none; margin: 0 0 6px; font: 650 13.5px/1.3 var(--font); color: var(--ink-2); }
+.jd-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; background: #fff; position: relative; }
+.jd-g { width: 100%; border-collapse: separate; border-spacing: 0; color: var(--ink); text-align: center; }
+.jd-g th, .jd-g td { padding: 5px 4px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); font: 500 15px/1.35 var(--font); text-align: center; }
+.jd-g thead th { background: #141b3d; color: #fff; font-weight: 750; }
+.jd-g tbody th { position: sticky; left: 0; background: #f1f3f9; font-weight: 800; z-index: 1; }
+.jd-g thead th:first-child { position: sticky; left: 0; z-index: 2; }
+.jd-g tbody tr:nth-child(5n) th, .jd-g tbody tr:nth-child(5n) td { border-bottom-color: #aab1c8; }
+.jd-g td.jd-no { background: #f1f3f9; }
+.jd-g td.jd-td { background: #c4303a; color: #fff; font-weight: 900; }
+.jd-split { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+.jd-split > div { padding: 12px 18px; border-radius: 14px; background: #fbf1b0; }
+.jd-split > div.eq { background: #141b3d; }
+.jd-split b { display: block; font: 900 36px/1.15 var(--font); letter-spacing: -.02em; color: var(--ink); } .jd-split span { display: block; font: 600 13.5px/1.4 var(--font); color: var(--ink-2); }
+.jd-split .eq b, .jd-split .eq span { color: #fff; }
+.jd .dc-s ol.jd-ol { margin: 0; padding-left: 22px; } .jd .dc-s .jd-ol li { margin: 0 0 8px; max-width: 64ch; }
+.jd .dc-s ul.jd-fx { margin: 0; padding: 0; list-style: none; }
+.jd .dc-s .jd-fx li { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; margin: 0; max-width: none; padding: 10px 0; border-top: 1px solid var(--rule); }
+.jd-fx li b { display: block; font: 750 15.5px/1.3 var(--font); color: var(--ink); } .jd-fx li span { display: block; font: 500 13px/1.4 var(--font); color: var(--ink-3); }
+.jd-fx code { padding: 9px 12px; border-radius: 9px; background: #f1f3f9; font: 500 13.5px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; }
+.jd .jd-fq summary { min-height: 44px; box-sizing: border-box; padding-block: 10px; }
+#sheet { display: none; }
+
+@media (max-width: 760px) {
+  .jd-two, .jd-in, .jd-out { grid-template-columns: minmax(0, 1fr); }
+  .jd .jd-now ul.jd-codes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jd .dc-s .jd-fx li { grid-template-columns: minmax(0, 1fr) auto; } .jd-fx li > div { grid-column: 1 / -1; }
+  .jd .dc-s > p.jd-hint { display: block; }
+  .jd-g { min-width: 640px; } .jd-g tbody th, .jd-g thead th:first-child { width: 40px; }
+  .jd-g th, .jd-g td { padding: 6px 2px; font-size: 15.5px; }
+}
+@media (max-width: 480px) {
+  .jd-now { padding: 14px 14px 16px; }
+  .jd .jd-now .jd-big { font-size: 27px; } .jd-big b { font-size: 60px; }
+  .jd .jd-codes li { grid-template-columns: minmax(0, 1fr); padding: 8px 10px; }
+  .jd .jd-codes .jd-cp { margin-top: 4px; }
+  .jd-card { padding: 16px 14px; }
+  .jd .jd-files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  body:has(> #sheet) > *:not(#sheet) { display: none !important; }
+  body:has(> #sheet) { background: #fff; margin: 0; padding: 0; min-height: 0; display: block; }
+  body:has(> #sheet) > #sheet { display: block; color: #000; font-family: Arial, sans-serif; text-align: center; }
+  #sheet p { margin: 0; max-width: none; color: #000; }
+  #sheet .s-h { font: 800 22pt/1.2 Arial, sans-serif; } #sheet .s-s { font: 400 10pt/1.4 Arial, sans-serif; margin-bottom: 5pt; }
+  #sheet table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  #sheet th, #sheet td { border: .6pt solid #777; padding: 0; height: 20pt; font: 500 14.5pt/20pt Arial, sans-serif; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #sheet th { font-weight: 800; background: #e8eaf2; }
+  #sheet td.jd-no { background: #d5d8e2; }
+  #sheet tbody tr:nth-child(5n) th, #sheet tbody tr:nth-child(5n) td { border-bottom: 1.6pt solid #000; }
+  #sheet .s-f { margin-top: 5pt; font: 400 8.5pt/1.3 Arial, sans-serif; }
+  @page { margin: 9mm; }
+}
+.jd #gantry-trust { margin-inline: min(0px, calc(50% - min(540px, 50vw - 24px))); }
