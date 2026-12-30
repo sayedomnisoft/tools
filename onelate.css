@@ -1,0 +1,45 @@
+/* One late invoice, three emails: see onelate.js (30 Dec 2026) */
+.ol-wrap { container-type: inline-size; }
+.ol { --ol-ink: #141b3d; --ol-ink2: #474f6e; --ol-line: #cdd1dc; --ol-rule: #e3e5ec; --ol-blue: #1f3fbf; --ol-canary: #fbf1b0; --ol-cline: #e3d36b; --ol-red: #c4303a; --ol-green: #1f7a4d; --ol-orange: #b04a08; display: grid; gap: 22px; color: var(--ol-ink); font-family: "Schibsted Grotesk", system-ui, sans-serif; text-align: left; }
+.ol *, .ol *::before { box-sizing: border-box; }
+.ol p, .ol h3 { margin: 0; }
+.ol-in { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.ol .ol-hint { font-size: 15px; line-height: 1.45; color: var(--ol-ink2); }
+.ol .ol-f { display: grid; gap: 6px; margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--ol-ink); }
+.ol .ol-f input { width: 100%; min-width: 0; height: 50px; margin: 0; padding: 0 14px; border: 1.5px solid var(--ol-cline); border-radius: 10px; background: var(--ol-canary); color: var(--ol-ink); font: 600 17px/1.2 "Schibsted Grotesk", system-ui, sans-serif; -webkit-appearance: none; appearance: none; text-align: left; }
+.ol .ol-f input:focus, .ol .ol-amt select:focus { outline: 3px solid var(--ol-blue); outline-offset: 1px; }
+.ol .ol-amt { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.ol .ol-amt b { font-size: 17px; font-weight: 800; }
+.ol .ol-amt select { width: auto; height: 50px; margin: 0; padding: 0 8px; border: 1.5px solid var(--ol-line); border-radius: 10px; background: #fff; color: var(--ol-ink); font: 700 16px/1.2 "Schibsted Grotesk", system-ui, sans-serif; }
+.ol .ol-safe { font-size: 14px; line-height: 1.45; color: var(--ol-ink2); }
+.ol-out { min-width: 0; }
+.ol-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ol .ol-t { display: grid; gap: 3px; width: auto; min-height: 62px; margin: 0; padding: 10px 12px; border: 1px solid var(--ol-line); border-bottom: 0; border-radius: 12px 12px 0 0; background: #f4f4ef; color: var(--ol-ink2); font: 600 14px/1.25 "Schibsted Grotesk", system-ui, sans-serif; text-align: left; cursor: pointer; }
+.ol .ol-t b { font-size: 17px; font-weight: 800; letter-spacing: -.01em; color: var(--ol-ink2); }
+.ol .ol-t:hover { background: #fff; }
+.ol .ol-t[aria-selected="true"] { background: #fff; color: var(--ol-ink); box-shadow: 0 1px 0 #fff; position: relative; z-index: 1; }
+.ol .ol-t.ol-k1[aria-selected="true"] b { color: var(--ol-green); }
+.ol .ol-t.ol-k2[aria-selected="true"] b { color: var(--ol-orange); }
+.ol .ol-t.ol-k3[aria-selected="true"] b { color: var(--ol-red); }
+.ol .ol-t:focus-visible, .ol .ol-b:focus-visible, .ol .ol-mail:focus-visible { outline: 3px solid var(--ol-blue); outline-offset: 2px; }
+.ol-mail { padding: 20px 20px 18px; border: 1px solid var(--ol-line); border-radius: 0 0 14px 14px; background: #fff; box-shadow: 0 24px 40px -32px rgba(20,27,61,.55); }
+.ol .ol-to { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding-bottom: 12px; border-bottom: 1px solid var(--ol-rule); font-size: 14.5px; line-height: 1.4; color: var(--ol-ink2); }
+.ol .ol-to em { font-style: normal; }
+.ol .ol-to b { color: var(--ol-ink); }
+.ol .ol-to span { margin-left: auto; }
+.ol .ol-sub { margin: 14px 0 10px; font: 800 19px/1.3 "Schibsted Grotesk", system-ui, sans-serif; letter-spacing: -.015em; color: var(--ol-ink); overflow-wrap: anywhere; }
+.ol .ol-body p { margin: 0 0 11px; font: 400 16.5px/1.52 "Source Serif 4", Georgia, serif; color: var(--ol-ink); overflow-wrap: anywhere; max-width: 62ch; }
+.ol mark { padding: 0 .14em; margin: 0 -.06em; border-radius: 3px; background: var(--ol-canary); color: inherit; }
+.ol .ol-body i { font-style: normal; color: #636a88; }
+.ol .ol-att { padding-top: 12px; border-top: 1px solid var(--ol-rule); font-size: 14.5px; line-height: 1.4; color: var(--ol-ink2); }
+.ol-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.ol .ol-b { display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 46px; margin: 0; padding: 0 16px; border: 1.5px solid var(--ol-ink); border-radius: 11px; background: #fff; color: var(--ol-ink); font: 700 15.5px/1.2 "Schibsted Grotesk", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.ol .ol-b:hover { background: var(--ol-ink); color: #fff; }
+.ol .ol-say { min-height: 22px; margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: var(--ol-green); font-weight: 600; }
+.ol-next { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 10px; padding: 16px 18px; border: 1px solid #eadf9a; border-radius: 14px; background: #fffdf0; }
+.ol .ol-next p { flex: 1 1 260px; font-size: 15.5px; line-height: 1.5; color: var(--ol-ink2); }
+.ol .ol-next p b { color: var(--ol-ink); }
+.ol .ol-next a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border-radius: 11px; background: var(--ol-ink); color: #fff; font: 700 15.5px/1.2 "Schibsted Grotesk", system-ui, sans-serif; text-decoration: none; }
+.ol .ol-next a:hover { background: var(--ol-blue); }
+@container (min-width: 780px) { .ol { grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); gap: 34px; } }
+@container (max-width: 420px) { .ol .ol-t { padding: 9px 9px; font-size: 13.5px; } .ol .ol-t b { font-size: 16px; } .ol-mail { padding: 16px 15px; } .ol .ol-to span { margin-left: 0; } .ol .ol-b { flex: 1 1 100%; } }
