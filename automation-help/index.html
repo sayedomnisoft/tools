@@ -44,8 +44,8 @@
   .opt.sel { border-color: var(--blue); background: var(--blue-wash); }
   .quiz-note { font-size: 12.5px; line-height: 1.5; color: var(--ink-3); margin: 12px 0 0; }
   #res[hidden], #gate[hidden] { display: none; }
-  #res h1 { font-size: 26px; }
-  #res h1:focus { outline: none; }
+  #res #resH { font-size: 26px; line-height: 1.08; letter-spacing: -0.032em; margin: 0 0 14px; }
+  #res #resH:focus { outline: none; }
   #res .sub { margin-bottom: 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
   .chips span { font-size: 12px; line-height: 1.3; color: var(--ink); border: 1px solid var(--line); border-radius: 20px; padding: 4px 10px; }
@@ -202,7 +202,7 @@
 
   <div id="res" hidden>
     <div class="pill">YOUR FIX</div>
-    <h1 id="resH" tabindex="-1"></h1>
+    <h2 id="resH" tabindex="-1"></h2>
     <p class="sub" id="resSub"></p>
     <div class="chips" id="resChips" aria-label="Your answers"></div>
     <div class="fix" id="fixBox"></div>
