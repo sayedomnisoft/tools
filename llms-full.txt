@@ -2211,3 +2211,20 @@ Q: Can I change Xero plans later?
 A: Yes. You can upgrade at any time. After an upgrade you can move down to a cheaper plan again after 1 month.
 Q: Is there a free trial?
 A: Xero's UK page offered one month free on 30 December 2026. Check the offer on the page before you start, because offers change.
+
+## QuickBooks Online Pricing: Plans, Users and Payroll Cost
+URL: https://tools.gantry.work/quickbooks-online-pricing-calculator.html
+Summary: QuickBooks Online pricing: $38, $85, $140 or $340 a month, plus Free and Lite plans. Find the plan for your users and see the full bill with payroll.
+Answer: QuickBooks Online pricing runs $38, $85, $140 or $340 a month, plus a Free plan and Lite at $20. Your plan depends on how many people log in, accountant access, invoices and bank connections, and whether you need inventory, project profit or budgets. Payroll is extra.
+Q: How much is QuickBooks Online a month?
+A: At full price: Free $0, Lite $20, Simple Start $38, Essentials $85, Plus $140 and Advanced $340. Payroll and sales tax come on top.
+Q: Is there a free version of QuickBooks?
+A: Yes. The Free plan costs $0 for 1 user, with 2 invoices a month, 1 bank connection and no accountant access. Intuit says: "Not a trial. Just free."
+Q: How much is QuickBooks payroll?
+A: Workforce Payroll is $50 a month plus $7 per employee. Premium is $88 plus $13. Elite is $134 plus $17. For 4 employees that is $78, $140 and $202 a month.
+Q: How many users are included?
+A: Free, Lite and Simple Start include 1 user. Essentials includes 3, Plus 5 and Advanced 25. Accountant access is extra to that count: 2 accountants from Simple Start, and 3 on Advanced.
+Q: What happens after the 3 months?
+A: The 50% off ends and you pay the full price. For example, Plus goes from $70 to $140 a month.
+Q: What costs less than QuickBooks?
+A: It depends on your size. For 3 people and 40 invoices a month, Xero Growing is $59 and FreshBooks Plus with 2 team members is $65, against $85 for QuickBooks Essentials. For one user, QuickBooks has Free and Lite at $20, FreshBooks Lite is $23 and Xero Early is $27. The limits differ, so check them.
